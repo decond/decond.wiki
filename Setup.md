@@ -36,7 +36,7 @@ Here is a step-by-step setup instruction. Assume the downloaded release file is 
    compile the decond program.
 
    ##### Download and install Anaconda (Python distribution)
-12. Download [Anaconda](http://continuum.io/downloads#34); remember to download the version of Python 3+.
+12. Download [Anaconda](http://continuum.io/downloads#34) and follow the instructions on that page; remember to download the version of Python 3+.
 
 
 Hopefully everything is fine. A symbolic link to the decond binary `decompose_mpi` can be found in `$HOME/decond-0.3.0/bin`.
