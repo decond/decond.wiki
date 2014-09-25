@@ -7,25 +7,36 @@ Here is a step-by-step setup instruction. Assume the downloaded release file is 
 
 2. `cd $HOME/decond-0.3.0/fortran/lib/xdrfile-1.1.1-d`  
    cd to the directory of the customized XTC library
+
 3. `./configure --prefix=$HOME/local/xdrfile-1.1.1-d F77=ifort CC=icc CXX=icpc`  
    hint: `./configure --help` would show you the available options
+
 4. `make -j 8`  
    compile XTC library with 8 cores (`-j 8` is not necessary but it makes the process faster)
+
 5. `make install`  
    install the library to the prefix directory assigned previously
+
 6. `make test 2> /dev/null`  
    test the install; you should see `Testing basic xdrfile library: PASSED`
 
    ##### Compile and install the HDF5 library and tools
 
 7. Source can be downloaded from [here](http://www.hdfgroup.org/HDF5/release/obtainsrc.html).
-8. Instructions working in progress...
+
+8. _Instructions working in progress..._
 
    ##### Compile the decond program
 
 9. `cd $HOME/decond-0.3.0/fortran/`
+
 10. Modify the `Makefile` accordingly
-11. `make`
-   compile
+
+11. `make`  
+   compile the decond program.
+
    ##### Download and install Anaconda (Python distribution)
-11. Download from [here](http://continuum.io/downloads#34), remember to download the version of Python 3+.
+12. Download [Anaconda](http://continuum.io/downloads#34); remember to download the version of Python 3+.
+
+
+Hopefully everything is fine. A symbolic link to the decond binary `decompose_mpi` can be found in `$HOME/decond-0.3.0/bin`.
