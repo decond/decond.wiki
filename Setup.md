@@ -24,7 +24,7 @@ Here is a step-by-step setup instruction. Assume the downloaded release file is 
 
 7. Source can be downloaded from [here](http://www.hdfgroup.org/HDF5/release/obtainsrc.html).
 
-8. _Instructions working in progress..._
+8. Please compile the parallel version, we need `h5pfc` (_more instructions working in progress..._)
 
    ##### Compile the decond program
 
