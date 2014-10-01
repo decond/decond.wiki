@@ -1,4 +1,4 @@
-Simply run the program without any argument will show you the usage of this program.
+Simply run the program without any argument will show the help message:
 
 ```
 $ ./decompose_mpi
