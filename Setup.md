@@ -30,7 +30,7 @@ Here is a step-by-step setup instruction. Assume the downloaded release file is 
 
 9. `cd $HOME/decond-0.3.0/fortran/`
 
-10. Modify the `Makefile` accordingly
+10. Modify the `Makefile` accordingly to assign which compiler to use, tell the compiler where to find the libraries, and where to find the `h5pfc` compiler.
 
 11. `make`  
    compile the decond program.
