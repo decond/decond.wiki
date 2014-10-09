@@ -40,4 +40,4 @@ The program then needs to know the topology of the system. There are two modes f
   - `-pm topfile.top c4 1 ntf2 5401`: 216 [C4mim][NTf2] \(atoms 1 to 5400 are [C4mim], 5401 to 8640 are [NTf2])
 
 
-- **-pm**
+- **-pm** *...work in progress...*
