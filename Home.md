@@ -1,4 +1,4 @@
 * [[Setup|Setup]]
-* Guide
+* Usage
   - [[decompose|decompose]]
 * [[Notes|Notes]]
