@@ -1,4 +1,4 @@
-Simply run the program without any argument will show the help message:
+Simply run the program `decompose_mpi` without any argument will show the help message:
 
 ```
 $ ./decompose_mpi
@@ -25,3 +25,12 @@ $ ./decompose_mpi
    -d <numDomain_r> <numDomain_c>:
     manually assign the MPI decomposition pattern
 ```
+
+Details of each option and argument is given below.
+
+First, the program needs to know the topology of the system. There are two modes for this: topology automatic mode (`-pa`) and topology manual mode (`-pm`). They are mutually exclusive; only one can be given at a time.
+
+- **-pm** `<topfile.top> <molecule1> <start_index1> [<molecule2> <start_index2>...]`  
+  In this mode, 
+
+- **-pa**
