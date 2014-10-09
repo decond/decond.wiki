@@ -26,13 +26,18 @@ $ ./decompose_mpi
     manually assign the MPI decomposition pattern
 ```
 
-Details of each option and argument is given below.
+Each option and argument is explained below.
 
-First, the program takes two necessary positional arguments
+The program takes two necessary positional arguments `<infile.trr>` and `<numFrameToRead>`, which are the input trajectory file and the number of frames to read, respectively.
 
-The program needs to know the topology of the system. There are two modes for this: topology automatic mode (`-pa`) and topology manual mode (`-pm`). They are mutually exclusive; only one can be given at a time.
+The program then needs to know the topology of the system. There are two modes for this: topology automatic mode (`-pa`) and topology manual mode (`-pm`). They are mutually exclusive; only one can be given at a time. Each of them takes different set of arguments.
 
 - **-pm** `<topfile.top> <molecule1> <start_index1> [<molecule2> <start_index2>...]`  
-  In this mode, the program reads the Gromacs topology file `<topfile.top>` for the number of molecules in the system and the mass and charge of each atom.
+  In this mode, the program reads the topology file `<topfile.top>` for the number of molecules in the system and the mass and charge of each atom. `<molecule1>` is the name of the molecule of which the velocity correlation is going to be calculated.
+
+  Example:
+  - `-pm topfile.top Na 1 Cl 11`
+  - `-pm topfile.top c4 1 ntf2 11`
+
 
 - **-pa**
