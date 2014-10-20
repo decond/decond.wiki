@@ -15,5 +15,5 @@ When the system is large, one can estimate the necessary running time for the de
  loop r =           3  of           48 , c =           1  of           54
  time for this loop (sec):  8.946895599365234E-002
 ```
-It means the program will have to run 48 x 54 loops, and each loop takes about 0.09 seconds. Thus it is estimated that the program takes a total of 233 seconds (48 x 54 x 0.09) to carry out the decomposition. Note that the time for reading and writing the data is not included.
+It means the program will have to run 48 x 54 loops, and each loop takes about 0.09 seconds. Thus it is estimated that the program will take a total of 233 seconds (48 x 54 x 0.09) to carry out the decomposition. Note that the time for reading and writing the data is not included.
 
