@@ -4,7 +4,7 @@ At the end of the standard output, it shows the total running time of the progra
 ```
 time for the whole program (sec):   260.635081052780
 ```
-When the system is large, one can estimate the necessary running time for the decomposition work before the program actually finishes, by terminating the program in the middle of a run and see the standard output. If enough time is given (the program needs some time to read and distribute the data before it can actually start the decomposition), the output should contain the following information:
+When the system is large, one can estimate the necessary running time for the decomposition before the program actually finishes, by terminating the program in the middle of a run and see the standard output. If enough time is given (the program needs some time to read and distribute the data before it can actually start the decomposition), the output should contain the following information:
 ```
  loop r =           1  of           48 , c =           1  of           54
  time for this loop (sec):  7.242703437805176E-002
