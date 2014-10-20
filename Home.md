@@ -1,1 +1,1 @@
-Please use the sidebar on the right to navigate this wiki.
+Please use the sidebar on the right to navigate through this wiki.
