@@ -1,7 +1,9 @@
 * [[Setup|Setup]]
 * Usage
-  - [[decompose|decompose]]
+  - [[decompose]]
     * [[input|decompose]]
-    * [[output|corr.h5]]
+    * output
+      - [[standard output]]
+      - [[corr.h5]]
   - Analyzing tools
 * [[Notes|Notes]]
