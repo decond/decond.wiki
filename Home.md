@@ -1,6 +1,6 @@
 * [[Setup|Setup]]
 * Usage
-  - `decompose`
+  - Decompose
     * [[Input|decompose input]]
     * Output
       - [[Standard output|decompose standard output]]
