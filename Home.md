@@ -5,5 +5,5 @@
     * output
       - [[standard output|decompose standard output]]
       - [[corr.h5|decompose h5 output]]
-  - Analyzing tools
+  - analyzing tools
 * [[Notes|Notes]]
