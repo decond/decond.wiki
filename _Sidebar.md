@@ -5,7 +5,7 @@
     * Output
       - [[Standard output|decompose standard output]]
       - [[HDF5 output|decompose HDF5 output]]
-  - Analyzing tools
+  - [[Analyzing tools]]
     * [[calCesaro.py]]
     * [[fitCesaro.py]]
     * [[plotFit.py]]
