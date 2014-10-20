@@ -1,6 +1,6 @@
 The standard output of `decompose` can be used to confirm the input and to estimate the execution time of the program.
 
-At the end of the standard output, it shows the total running time of the program
+At the end of the standard output, it shows the total running time of the program:
 ```
 time for the whole program (sec):   260.635081052780
 ```
