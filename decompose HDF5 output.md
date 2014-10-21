@@ -2,7 +2,7 @@ By default, `decompose` generates an output file named as `corr.h5`. The file ex
 
 One can use the tool [h5ls](http://www.hdfgroup.org/HDF5/doc/RM/Tools.html#Tools-Ls) to examine the structure of an h5 file.
 
-For example, `h5ls corr.h5` may give the following results
+For example, the command `h5ls corr.h5` may give the following results
 ```
 nCorr                    Dataset {6, 5001}
 rBins                    Dataset {410}
