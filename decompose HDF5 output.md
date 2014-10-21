@@ -10,7 +10,7 @@ rho                      Dataset {4, 410}
 sdCorr                   Dataset {4, 410, 5001}
 timeLags                 Dataset {5001}
 ```
-which means that the `corr.h5` file contains five datasets. `Dataset {m1, m2, ... mn}` represents an n-dimensional array with dimensions m1, m2, ... mn.
+which means that the `corr.h5` file contains five datasets, where `Dataset {m1, m2, ... mn}` represents an n-dimensional array with dimensions m1, m2, ... mn.
 
 - `timeLags`: the correlation time axis for `nCorr` and `sdCorr`
 - `rBins`: the pair distance axis for `rho` and `sdCorr`
