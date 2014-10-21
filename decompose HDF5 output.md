@@ -15,10 +15,12 @@ which means that the `corr.h5` file contains five datasets. `Dataset {m1, m2, ..
 - `timeLags`: the correlation time axis for `nCorr` and `sdCorr`
 - `rBins`: the pair distance axis for `rho` and `sdCorr`
 - `rho`: the pair distribution function (sort of, the `rho` here is actually rho*V*dv)  
-Corresponding equation in the [paper][Tu2014] ![Imgur](http://i.imgur.com/dO7pJis.png)
-- `nCorr`  
+![Imgur](http://i.imgur.com/dO7pJis.png)
+- `nCorr`:  
 ![Imgur](http://i.imgur.com/HCQQJEW.png)
-- `sdCorr`  
+- `sdCorr`:  
 ![Imgur](http://i.imgur.com/ZJ7RlHf.png)
+
+Those equations are given in the [paper][Tu2014]:  
 
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
