@@ -12,5 +12,13 @@ timeLags                 Dataset {5001}
 ```
 which means that the `corr.h5` file contains five datasets. `Dataset {m1, m2, ... mn}` represents an n-dimensional array with dimensions m1, m2, ... mn.
 
+- `timeLags`: the correlation time axis for `nCorr` and `sdCorr`
+- `rBins`: the pair distance axis for `rho` and `sdCorr`
+- `rho`: the pair distribution function (sort of, the `rho` here is actually rho*V*dv)  
+Corresponding equation in the [paper][Tu2014] ![Imgur](http://i.imgur.com/dO7pJis.png)
+- `nCorr`  
+![Imgur](http://i.imgur.com/HCQQJEW.png)
+- `sdCorr`  
+![Imgur](http://i.imgur.com/ZJ7RlHf.png)
 
-![CI-CIL](http://i.imgur.com/9EGbMgr.png)
+[Tu2014]: http://dx.doi.org/10.1063/1.4890741
