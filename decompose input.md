@@ -1,4 +1,4 @@
-Simply run the program `decompose_mpi` without any argument will show the help message:
+Run the program `decompose_mpi` without any argument will show the help message:
 
 ```
 $ ./decompose_mpi
