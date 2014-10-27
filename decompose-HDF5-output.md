@@ -14,7 +14,7 @@ which means that the `corr.h5` file contains five datasets, where `Dataset {m1, 
 
 - `timeLags`: the correlation time axis for `nCorr` and `sdCorr`
 - `rBins`: the pair distance axis for `rho` and `sdCorr`
-- `rho`: the pair distribution function (sort of, the `rho` here is actually rho*V*dv)  
+- `rho`: related to the pair distribution function (the `rho` in `corr.h5` is actually rho*V*dv)  
 ![Imgur](./assets/tu2014-eq13.png)
 - `nCorr`:  
 ![Imgur](./assets/tu2014-eq7.png)
