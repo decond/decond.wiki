@@ -9,7 +9,8 @@ Here is a step-by-step setup instruction. Assume the downloaded release file is 
    cd to the directory of the customized XTC library
 
 3. `./configure --prefix=$HOME/local/xdrfile-1.1.1-d F77=ifort CC=icc CXX=icpc`  
-   hint: `./configure --help` would show you the available options
+   hint: `./configure --help` would show you the available options  
+   for FX10: `./configure --prefix=$HOME/(destination dir) CC=fccpx CXX=FCCpx CFLAGS=-Kfast CXXFLAGS=-Kfast --host=sparc64-unknown-linux-gnu`
 
 4. `make -j 8`  
    compile XTC library with 8 cores (`-j 8` is not necessary but it makes the process faster)
