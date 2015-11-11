@@ -21,7 +21,7 @@ For example, the command `h5ls -r corr.c5` may give the following results
 /volume                  Dataset {SCALAR}
 ```
 
-- `timeLags`: the correlation time axis for `nCorr` and `sdCorr`
+- `timeLags`: the correlation time axis for `nCorr` and `decCorr`
 - `/spatialDec/decBins`: the pair distance axis for `rho` and `sdCorr`
 - `/spatialDec/decPairCount`: related to the pair distribution function
 ![Imgur](./assets/tu2014-eq13.png)
