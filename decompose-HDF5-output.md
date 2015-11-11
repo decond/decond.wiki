@@ -23,7 +23,7 @@ For example, the command `h5ls -r corr.c5` may give the following results
 
 - `timeLags`: the correlation time axis for `nCorr` and `sdCorr`
 - `/spatialDec/decBins`: the pair distance axis for `rho` and `sdCorr`
-- `/spatialDec/decPairCount`: related to the pair distribution function (the `decPairCount` in `corr.c5` is equivalent to rho*V*dv)  
+- `/spatialDec/decPairCount`: related to the pair distribution function
 ![Imgur](./assets/tu2014-eq13.png)
 - `nCorr`:  
 ![Imgur](./assets/tu2014-eq7.png)  
