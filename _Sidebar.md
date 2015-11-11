@@ -3,8 +3,8 @@
   - Decompose
     * [[Input|Decond input]]
     * Output
-      - [[Standard output|Decond standard output]]
-      - [[Decond HDF5 output|Decond HDF5 output]]
+      - [[Standard output|decond standard output]]
+      - [[Decond HDF5 output|decond HDF5 output]]
   - [[Analyzing tools]]
     * [[calCesaro.py]]
     * [[fitCesaro.py]]
