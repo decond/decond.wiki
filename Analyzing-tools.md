@@ -2,5 +2,5 @@ _Note: the instructions of the analysis tools are for v.0.4.x. They are subject 
 
 ***
 
-Starting from v0.4.0
+Starting from v0.4.0 
 The analyzing tools are unified to one `dec.py`, which is symbolic linked to `/bin/dec`. Type `dec help` to see more details.
