@@ -3,7 +3,7 @@
   - Decompose
     * [[Input|decompose input]]
     * Output
-      - [[Standard output|decompose standard output]]
+      - [[Standard output|Decond standard output]]
       - [[Decond HDF5 output|Decond HDF5 output]]
   - [[Analyzing tools]]
     * [[calCesaro.py]]
