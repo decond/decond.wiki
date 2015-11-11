@@ -28,7 +28,7 @@ For example, the command `h5ls -r corr.c5` may give the following results
 - `nCorr`:  
 ![Imgur](./assets/tu2014-eq7.png)  
 ![Imgur](./assets/tu2014-eq8.png)
-- `sdCorr`:  
+- `/spatialDec/decPairCount`:  
 ![Imgur](./assets/tu2014-eq14.png)
 
 Those equations are given in the [paper][Tu2014]:  
