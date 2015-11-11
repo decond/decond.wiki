@@ -1,7 +1,7 @@
 * [[Setup|Setup]]
 * Usage
   - Decompose
-    * [[Input|decompose input]]
+    * [[Input|Decond input]]
     * Output
       - [[Standard output|Decond standard output]]
       - [[Decond HDF5 output|Decond HDF5 output]]
