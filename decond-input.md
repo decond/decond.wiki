@@ -5,21 +5,31 @@ $ ./decond
 usage: $ decond <trrfile> <logfile> <numFrameToRead> <-pa | -pm ...> [options]
 options:
   -pa <topfile.top> <molecule1> <start_index1> [<molecule2> <start_index2>...]:
-   read parameters from topology file. ignored when -pm is given"
+   read parameters from topology file. ignored when -pm is given
+
   -pm <molecule1> <charge1> <number1> [<molecule2> <charge2> <number2>...]:
-   manually assign parameters for single-atom-molecule system"
-  -o <outfile>: output filename. default = corr.h5"
+   manually assign parameters for single-atom-molecule system
+
+  -o <outfile>: output filename. default = corr.h5
+
   -skiptrr <skip>: skip=1 means no frames are skipped, which is default.
-             skip=2 means reading every 2nd frame."
+             skip=2 means reading every 2nd frame.
+
   -skipeng <skip>: skip=1 means no frames are skipped, which is default.
-             skip=2 means reading every 2nd frame."
-  -l <maxlag>: maximum time lag in frames. default = <numFrameToRead - 1>"
-  -sd: do spatial decomposition. default no sd."
+             skip=2 means reading every 2nd frame.
+
+  -l <maxlag>: maximum time lag in frames. default = <numFrameToRead - 1>
+
+  -sd: do spatial decomposition. default no sd.
+
   -ed <engtraj.dat>: do energy decomposition. default no ed.
+
   -sbwidth <sBinWidth(nm)>: spatial-decomposition bin width. default = 0.01.
                             only meaningful when -sd is given.
+
   -ebwidth <eBinWidth(kcal/mol)>: energy-decomposition bin width. default = 0.1
                                   only meaningful when -ed is given.
+
   -d <numDomain_r> <numDomain_c>:
    manually assign the MPI decomposition pattern
 ```
