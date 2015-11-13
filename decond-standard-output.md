@@ -1,4 +1,4 @@
-The standard output of `decompose` can be used to confirm the input and to estimate the execution time of the program.
+The standard output of `decond` can be used to confirm the input and to estimate the execution time of the program.
 
 At the end of the standard output, it shows the total running time of the program, for example:
 ```
