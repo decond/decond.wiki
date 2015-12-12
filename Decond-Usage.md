@@ -1,4 +1,4 @@
-The arguments `decond` accepts are as follows:
+`decond` accepts the following arguments:
 
 ```
 $ decond <trrfile> <logfile> <numFrameToRead> <-pa | -pm ...> [options]
