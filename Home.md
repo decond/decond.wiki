@@ -25,9 +25,9 @@ The general setup process is:
 
 Using
 =====
-
+[[Decond Usage]]
 
 Citing
-=====
+======
 - [J. Chem. Phys. 141, 044126 (2014)](http://dx.doi.org/10.1063/1.4890741)
 - [J. Chem. Phys. 141, 244507 (2014)](http://dx.doi.org/10.1063/1.4904382)
