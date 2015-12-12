@@ -31,7 +31,3 @@ Citing
 ==========
 - [J. Chem. Phys. 141, 044126 (2014)](http://dx.doi.org/10.1063/1.4890741)
 - [J. Chem. Phys. 141, 244507 (2014)](http://dx.doi.org/10.1063/1.4904382)
-
-FAQ
-==========
-- [What is the difference between `<numFrameToRead>` and `<maxlag>` in `decond` arguments?](https://github.com/kmtu/decond/wiki/What-is-the-difference-between-numFrameToRead-and-maxlag%3F)
