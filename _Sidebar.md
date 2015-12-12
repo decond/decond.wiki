@@ -1,7 +1,7 @@
 * [[Setup|Setup]]
 * Usage
   - Decond
-    * [[Input|Decond input]]
+    * [[Input|Decond usage]]
     * Output
       - [[standard output|decond standard output]]
       - [[corr.c5 | corr.c5]]
