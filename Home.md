@@ -1,5 +1,5 @@
 Overview
-========
+==========
 Decond calculates the decomposed electrical conductivity of ionic systems by decomposing the [Green-Kubo formula](https://www.wikiwand.com/en/Green%E2%80%93Kubo_relations). The time correlation functions of velocities of ions needed by the formula is provided by molecular dynamics simulations (MD). Currently only the trajectories of [GROMACS](http://www.gromacs.org/) is supported.
 
 Decond mainly consists of two parts:
@@ -24,10 +24,14 @@ The general setup process is:
     - Set the PYTHONPATH to include the decond package: `export PYTHONPATH=<decond_directory>/python:$PYTHONPATH`. The `dec` script should then be ready to use in the `bin` directory.
 
 Using
-=====
+==========
 [[Decond Usage]]
 
 Citing
-======
+==========
 - [J. Chem. Phys. 141, 044126 (2014)](http://dx.doi.org/10.1063/1.4890741)
 - [J. Chem. Phys. 141, 244507 (2014)](http://dx.doi.org/10.1063/1.4904382)
+
+FAQ
+==========
+- [What is the difference between `<numFrameToRead>` and `<maxlag>` in `decond` arguments?](https://github.com/kmtu/decond/wiki/Difference-between-numFrameToRead-and-maxlag)
