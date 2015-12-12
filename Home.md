@@ -34,4 +34,4 @@ Citing
 
 FAQ
 ==========
-- [What is the difference between `<numFrameToRead>` and `<maxlag>` in `decond` arguments?](https://github.com/kmtu/decond/wiki/Difference-between-numFrameToRead-and-maxlag)
+- [What is the difference between `<numFrameToRead>` and `<maxlag>` in `decond` arguments?](https://github.com/kmtu/decond/wiki/What-is-the-difference-between-numFrameToRead-and-maxlag%3F)
