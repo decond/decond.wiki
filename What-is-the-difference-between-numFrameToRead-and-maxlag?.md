@@ -1,1 +1,1 @@
-`decond` accepts a positional argument `<numFrameToRead>` and an optional argument `-l <maxlag>`.
+`decond` accepts a positional argument `<numFrameToRead>` and an optional argument `-l <maxlag>`. Their difference is explained here.
