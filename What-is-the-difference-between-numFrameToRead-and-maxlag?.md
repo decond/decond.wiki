@@ -1,1 +1,0 @@
-`decond` accepts a positional argument `<numFrameToRead>` and an optional argument `-l <maxlag>`. What is the difference?
