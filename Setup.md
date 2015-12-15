@@ -1,4 +1,4 @@
-## Note: This page is outdated and not maintained anymore. Please refer to the [Wiki homepage](https://github.com/decond/decond/wiki#installing) for updated information about how to setup Decond.
+## Note: This page is outdated and not maintained anymore. Please refer to the [Wiki homepage](https://github.com/decond/decond/wiki#installing) for updated information about how to install Decond.
 
 Here is a step-by-step setup instruction. Assume the downloaded release file is `v0.3.0.tar.gz`, and it is downloaded to $HOME, which is also the current directory. 
 
