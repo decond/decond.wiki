@@ -4,10 +4,10 @@ Decond provides a slightly customized version of [XTC Library](http://www.gromac
 1. `cd <decond>/fortran/lib/xdrfile-1.1.4-d`  
    `cd` to the directory of the customized XTC library
 
-2. `./configure --prefix=<install dir> F77=ifort CC=icc`  
+2. `./configure --prefix=$HOME/local F77=ifort CC=icc`  
    Please adjust the arguments of `prefix`, `F77`, and `CC` accordingly.  
    Hint: `./configure --help` would show all available options.  
-   For FX10: `./configure --prefix=<install dir> CC=fccpx CXX=FCCpx CFLAGS=-Kfast CXXFLAGS=-Kfast --host=sparc64-unknown-linux-gnu`
+   For FX10: `./configure --prefix=$HOME/local CC=fccpx CXX=FCCpx CFLAGS=-Kfast CXXFLAGS=-Kfast --host=sparc64-unknown-linux-gnu`
 
 3. `make -j 8`  
    Compile XTC library with 8 cores (`-j 8` is not necessary but it makes the progress faster)
