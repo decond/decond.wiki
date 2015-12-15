@@ -22,3 +22,4 @@ FFTWLINK = $(FFTWDIR)/lib/libfftw3.a
 1. `cd <decond>/fortran/`
 2. Modify the `Makefile` accordingly to assign which compiler to use, tell Make how to execute the `h5pfc` command, and where to find the libraries.
 3. `make` to start compiling.
+4. `decond` should now be ready to use in the `<decond>/bin` directory
