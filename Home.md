@@ -20,7 +20,7 @@ The general setup process is:
     - Compile and install [FFTW library](http://www.fftw.org/), if it is not available on your system already.
     - Manually edit the file `fortran/Makefile` to suit your environment and then compile with `make`, `decond` should then be ready to use in the `bin` directory. ([[Details...|Makefile]])
 2. For the Python script (`dec`):
-    - Download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (remember to download the Python 3+ version)
+    - Download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version)
     - Set the PYTHONPATH to make the decond package searchable in Python: `export PYTHONPATH=<decond_directory>/python:$PYTHONPATH`. The `dec` script should then be ready to use in the `bin` directory.
 
 Using
