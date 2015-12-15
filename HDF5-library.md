@@ -7,7 +7,7 @@ If the server does not have PHDF5 installed already, users have to install it. O
 
 2. Extract the downloaded file and `cd` to the directory.
 
-3. `./configure --prefix=<install dir> --enable-fortran --enable-hl --enable-parallel CC=mpicc FC=mpif90`  
+3. `./configure --prefix=$HOME/local --enable-fortran --enable-hl --enable-parallel CC=mpicc FC=mpif90`  
    Please adjust the arguments of `prefix`, `CC`, and `FC` accordingly. Note that `CC` and `FC` must be MPI compilers.
 
 4. `make -j 8`  
