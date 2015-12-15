@@ -1,0 +1,19 @@
+Decond provides a slightly customized version of [XTC Library](http://www.gromacs.org/Developer_Zone/Programming_Guide/XTC_Library) in `<decond>/fortran/lib/xdrfile-1.1.4-d/`, which modifies the part of the library that are used in Decond so that it can read double-precision trr files.
+
+
+1. `cd <decond>/fortran/lib/xdrfile-1.1.4-d`  
+   `cd` to the directory of the customized XTC library
+
+2. `./configure --prefix=<destination dir> F77=ifort CC=icc CXX=icpc`  
+   Hint: `./configure --help` would show you the available options.  
+   For FX10: `./configure --prefix=<destination dir> CC=fccpx CXX=FCCpx CFLAGS=-Kfast CXXFLAGS=-Kfast --host=sparc64-unknown-linux-gnu`
+
+3. `make -j 8`  
+   Compile XTC library with 8 cores (`-j 8` is not necessary but it makes the progress faster)
+
+4. `make install`  
+   Install the library to the prefix directory assigned previously.
+
+5. `make test 2> /dev/null`  
+   Test the install; you should see `Testing basic xdrfile library: PASSED`.
+
