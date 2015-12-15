@@ -1,6 +1,6 @@
 Decond provides a slightly customized version of [XTC Library](http://www.gromacs.org/Developer_Zone/Programming_Guide/XTC_Library) in `<decond>/fortran/lib/xdrfile-1.1.4-d/`, which modifies the part of the library that are used in Decond so that it can read double-precision trr files.
 
-### Installing:
+### Installing
 1. `cd <decond>/fortran/lib/xdrfile-1.1.4-d`  
    `cd` to the directory of the customized XTC library
 
