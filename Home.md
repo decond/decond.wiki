@@ -18,7 +18,7 @@ Note: throughout the wiki, `<decond>` will be used to denote the directory where
     - Compile and install the customized XTC library, which is included in this repository at `<decond>/fortran/lib/xdrfile-1.1.4-d`. ([[Details...|XTC Library]])
     - Compile and install the Parallel [HDF5 library](https://www.hdfgroup.org/HDF5/), if it is not available on your system already. ([[Details...|HDF5 library]])
     - Compile and install [FFTW library](http://www.fftw.org/), if it is not available on your system already. ([[Details...|FFTW library]])
-    - Manually edit the file `<decond>/fortran/Makefile` to suit your environment and compile with `make`, `decond` should then be ready to use in the `bin` directory. ([[Details...|Makefile]])
+    - Manually edit the file `<decond>/fortran/Makefile` to suit your environment and compile with `make`, `decond` should then be ready to use in the `<decond>/bin` directory. ([[Details...|Makefile]])
 2. For the Python script (`dec`):
     - Download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version)
     - Set the environment variable `PYTHONPATH=<decond>/python:$PYTHONPATH` to make the decond package searchable in Python. To set it automatically, add the following line in `~/.bashrc`:
