@@ -81,7 +81,7 @@ Currently, only MD files from Gromacs are supported.
 
 
 ### Run `decond`
-The syntax for `decond` command is
+`decond` reads in the given MD files and output decomposed correlation data in HDF5 format. The syntax for `decond` command is
 ```
 decond <trrfile> <logfile> <numFrameToRead> <-pa pa_options... | -pm pm_options...> [options..]
 ```
