@@ -9,32 +9,33 @@ The Decond package mainly consists of two parts:
 
 In addition, several Python scripts (`plot-*.py`) that demonstrate how to read and plot the analysis results are included. Users can create their own plotting scripts based on these examples.
 
-> Throughout the wiki, decond will refer to the Fortran binary `decond`; Decond will refer to the whole Decond package including `decond` and `dec`.
+> Throughout the wiki, "decond" will refer to the Fortran binary `decond`, while "Decond" will refer to the whole Decond package including `decond` and `dec`.
 
 Installing
 ==========
-First, download the latest Decond from https://github.com/decond/decond/releases and extract the files to the directory where you want Decond to be installed, let's call the directory `<Decond>`. For example,
+### Download the package
+Download the latest Decond from https://github.com/decond/decond/releases and extract the files to the directory where you want Decond to be installed, let's call the directory `<Decond>`. For example,
 ```
 wget https://github.com/decond/decond/archive/v0.4.2.tar.gz
-
+tar -zxvf v0.4.2
+mv decond-0.4.2/* <Decond>/
 ```
+Note that `<Decond>` should be replaced with the real directory path that the user chose, such as `$HOME/Decond`.
 
-Or if you know Git, you can directly run
+Or if you know [Git](https://git-scm.com/), you can simply run `git clone` to clone the whole repository to `<Decond>`.
 ```shell
-git git@github.com:decond/decond.git <Decond>
+git clone https://github.com/decond/decond.git <Decond>
 ```
-to clone the whole repository to the directory.
 
-> `<Decond>` will be used to denote the directory where the Decond package is installed.
+### Compile the Fortran binary `decond`
+- Compile and install the customized XTC library, which is included in this repository at `<Decond>/fortran/lib/xdrfile-1.1.4-d`. ([[Details...|XTC Library]])
+- Compile and install the Parallel [HDF5 library](https://www.hdfgroup.org/HDF5/), if it is not available on your system already. ([[Details...|HDF5 library]])
+- Compile and install [FFTW library](http://www.fftw.org/), if it is not available on your system already. ([[Details...|FFTW library]])
+- Manually edit the file `<Decond>/fortran/Makefile` to suit your environment and compile with `make`, `decond` should then be ready to use in the `<Decond>/bin` directory. ([[Details...|Makefile]])
 
-1. For the Fortran binary (`decond`):
-    - Compile and install the customized XTC library, which is included in this repository at `<Decond>/fortran/lib/xdrfile-1.1.4-d`. ([[Details...|XTC Library]])
-    - Compile and install the Parallel [HDF5 library](https://www.hdfgroup.org/HDF5/), if it is not available on your system already. ([[Details...|HDF5 library]])
-    - Compile and install [FFTW library](http://www.fftw.org/), if it is not available on your system already. ([[Details...|FFTW library]])
-    - Manually edit the file `<Decond>/fortran/Makefile` to suit your environment and compile with `make`, `decond` should then be ready to use in the `<Decond>/bin` directory. ([[Details...|Makefile]])
-2. For the Python script (`dec`):
-    - Download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version)
-    - Set the environment variable `PYTHONPATH=<decond>/python:$PYTHONPATH` to let the Decond Python package searchable in Python. To make it be set automatically in the future, add the following line to `~/.bashrc`:
+### Prepare Python environment for `dec`
+- Download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version)
+- Set the environment variable `PYTHONPATH=<decond>/python:$PYTHONPATH` to let the Decond Python package searchable in Python. To make it be set automatically in the future, add the following line to `~/.bashrc`:
 
       ```shell
       export PYTHONPATH=<Decond>/python:$PYTHONPATH
