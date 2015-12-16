@@ -28,13 +28,19 @@ git clone https://github.com/decond/decond.git <Decond>
 ```
 
 ### Compile the Fortran binary `decond`
-- Compile and install the customized XTC library, which is included in this repository at `<Decond>/fortran/lib/xdrfile-1.1.4-d`. ([[Details...|XTC Library]])
-- Compile and install the Parallel [HDF5 library](https://www.hdfgroup.org/HDF5/), if it is not available on your system already. ([[Details...|HDF5 library]])
-- Compile and install [FFTW library](http://www.fftw.org/), if it is not available on your system already. ([[Details...|FFTW library]])
-- Manually edit the file `<Decond>/fortran/Makefile` to suit your environment and compile with `make`, `decond` should then be ready to use in the `<Decond>/bin` directory. ([[Details...|Makefile]])
+1. Prepare the dependent libraries
+   - Customized XTC library  
+     It is included at `<Decond>/fortran/lib/xdrfile-1.1.4-d`. ([[Details...|XTC Library]])
+   - Parallel [HDF5 library](https://www.hdfgroup.org/HDF5/)  
+     It may already be available on your system. ([[Details...|HDF5 library]])
+   - [FFTW library](http://www.fftw.org/)  
+     It may already be available on your system. ([[Details...|FFTW library]])
+
+2. Manually edit the file `<Decond>/fortran/Makefile` to suit your environment and compile with `make`, `decond` should then be ready to use in the `<Decond>/bin` directory. ([[Details...|Makefile]])
 
 ### Prepare Python environment for `dec`
-- Download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version)
+- The easiest way is to download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version.)  
+  Alternatively, you can install [SciPy](http://www.scipy.org/) and [h5py](http://www.h5py.org/) yourself. `dec` depends on these two packages. 
 - Set the environment variable `PYTHONPATH=<decond>/python:$PYTHONPATH` to let the Decond Python package searchable in Python. To make it be set automatically in the future, add the following line to `~/.bashrc`:
 
       ```shell
