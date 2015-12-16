@@ -58,10 +58,7 @@ git clone https://github.com/decond/decond.git <Decond>
 
 Using
 ==========
-There are three stages when using Decond:
-
-1. Prepare MD files
------
+### Prepare MD files
 Currently, only MD files from Gromacs are supported.
 - Trajectory  
   `decond` reads GROMACS `trr` file for both positions and velocities. So don't forget to set both [nstxout][mdp_out] and [nstvout][mdp_out] when generating trajectories.
@@ -79,16 +76,16 @@ Currently, only MD files from Gromacs are supported.
 
 [mdp_out]: http://manual.gromacs.org/online/mdp_opt.html#out
 
-2. Run `decond`
------
+
+### Run `decond`
 ```
 decond <trrfile> <logfile> <numFrameToRead> <-pa pa_options... | -pm pm_options...> [options..]
 ```
 [[Decond Usage]]
 
 
-3. Analyze with `dec`
------
+### Analyze with `dec`
+
 
 Citing
 ==========
