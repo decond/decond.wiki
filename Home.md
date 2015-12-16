@@ -21,13 +21,13 @@ Note: throughout the wiki, `<decond>` will be used to denote the directory where
     - Manually edit the file `<decond>/fortran/Makefile` to suit your environment and compile with `make`, `decond` should then be ready to use in the `<decond>/bin` directory. ([[Details...|Makefile]])
 2. For the Python script (`dec`):
     - Download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version)
-    - Set the environment variable `PYTHONPATH=<decond>/python:$PYTHONPATH` to make the decond package searchable in Python. To set it automatically, add the following line in `~/.bashrc`:
+    - Set the environment variable `PYTHONPATH=<decond>/python:$PYTHONPATH` to let the Decond Python package searchable in Python. To make it be set automatically in the future, add the following line to `~/.bashrc`:
 
       ```shell
       export PYTHONPATH=<decond>/python:$PYTHONPATH
       ```
 
-. The `dec` script should then be ready to use in the `bin` directory.
+      The `dec` script should then be ready to use in the `<decond>/bin` directory.
 
 Using
 ==========
