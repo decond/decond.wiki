@@ -20,7 +20,7 @@ wget https://github.com/decond/decond/archive/v0.4.2.tar.gz
 tar -zxvf v0.4.2
 mv decond-0.4.2/* <Decond>/
 ```
-Note that `<Decond>` should be replaced with the real directory path that the user chose, such as `$HOME/Decond`.
+> Note that `<Decond>` should be replaced with the real directory path that the user chose, such as `$HOME/Decond`.
 
 Or if you know [Git](https://git-scm.com/), you can simply run `git clone` to clone the whole repository to `<Decond>`.
 ```shell
