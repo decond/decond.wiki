@@ -58,11 +58,26 @@ git clone https://github.com/decond/decond.git <Decond>
 
 Using
 ==========
-There are three stages when using Decond: 
+There are three stages when using Decond:
 
-1. Prepare MD trajectory
+1. Prepare MD files
 -----
+Currently, only MD files from Gromacs are supported.
+- Trajectory  
+  `decond` reads GROMACS `trr` file for both positions and velocities. So don't forget to set both [nstxout][mdp_out] and [nstvout][mdp_out] when generating trajectories.
 
+- Log file  
+  `decond` reads `.log` file just for the system temperature, which will be recorded in the output for `dec` to calculate the conductivity.
+
+- Topology  
+  If the topology file is "self-content" (without using any `#include` directive), one can feed the topology file to `decond` directly. Otherwise, one has to feed the topology file to `cpp` for preprocessing, first. For example:
+  ```
+  cpp topology.top topology.cpp.top
+  ```
+  It is because `decond` only reads the given topology straightforwardly without following any `#include` directive. Since it does no harm to preprocess a "self-content" topology, it may be wise to run `cpp` first for all topology files anyhow.
+
+
+[mdp_out]: http://manual.gromacs.org/online/mdp_opt.html#out
 
 2. Run `decond`
 -----
