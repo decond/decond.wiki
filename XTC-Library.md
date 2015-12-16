@@ -13,7 +13,7 @@ Decond provides a slightly customized version of [XTC Library](http://www.gromac
    Compile XTC library with 8 cores (`-j 8` is not necessary but it makes the progress faster)
 
 4. `make install`  
-   Install the library to the prefix directory assigned previously.
+   Install the library to the prefix directory specified previously.
 
 5. `make test 2> /dev/null`  
    Test the install; you should see `Testing basic xdrfile library: PASSED`.
