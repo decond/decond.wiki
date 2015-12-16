@@ -29,9 +29,23 @@ Note: throughout the wiki, `<decond>` will be used to denote the directory where
 
       The `dec` script should then be ready to use in the `<decond>/bin` directory.
 
+
 Using
 ==========
+Prepare MD trajectory
+-----
+
+
+Run decond
+-----
+```
+decond <trrfile> <logfile> <numFrameToRead> <-pa pa_options... | -pm pm_options...> [options..]
+```
 [[Decond Usage]]
+
+
+Analyze with dec
+-----
 
 Citing
 ==========
