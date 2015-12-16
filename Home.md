@@ -12,8 +12,6 @@ In addition, several Python scripts (`plot-*.py`) that demonstrate how to read a
 
 Installing
 ==========
-The general setup process is:
-
 1. For the Fortran binary (`decond`):
     - Compile and install the customized XTC library, which is included in this repository at `<decond>/fortran/lib/xdrfile-1.1.4-d`. ([[Details...|XTC Library]])
     - Compile and install the Parallel [HDF5 library](https://www.hdfgroup.org/HDF5/), if it is not available on your system already. ([[Details...|HDF5 library]])
