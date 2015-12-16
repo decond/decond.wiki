@@ -13,6 +13,18 @@ In addition, several Python scripts (`plot-*.py`) that demonstrate how to read a
 
 Installing
 ==========
+First, download the latest Decond from https://github.com/decond/decond/releases and extract the files to the directory where you want Decond to be installed, let's call the directory `<Decond>`. For example,
+```
+wget https://github.com/decond/decond/archive/v0.4.2.tar.gz
+
+```
+
+Or if you know Git, you can directly run
+```shell
+git git@github.com:decond/decond.git <Decond>
+```
+to clone the whole repository to the directory.
+
 > `<Decond>` will be used to denote the directory where the Decond package is installed.
 
 1. For the Fortran binary (`decond`):
