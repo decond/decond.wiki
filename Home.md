@@ -9,34 +9,37 @@ The Decond package mainly consists of two parts:
 
 In addition, several Python scripts (`plot-*.py`) that demonstrate how to read and plot the analysis results are included. Users can create their own plotting scripts based on these examples.
 
+> Throughout the wiki, decond will refer to the Fortran binary `decond`; Decond will refer to the whole Decond package including `decond` and `dec`.
 
 Installing
 ==========
-Note: throughout the wiki, `<decond>` will be used to denote the directory where the Decond package is installed.
+> `<Decond>` will be used to denote the directory where the Decond package is installed.
 
 1. For the Fortran binary (`decond`):
-    - Compile and install the customized XTC library, which is included in this repository at `<decond>/fortran/lib/xdrfile-1.1.4-d`. ([[Details...|XTC Library]])
+    - Compile and install the customized XTC library, which is included in this repository at `<Decond>/fortran/lib/xdrfile-1.1.4-d`. ([[Details...|XTC Library]])
     - Compile and install the Parallel [HDF5 library](https://www.hdfgroup.org/HDF5/), if it is not available on your system already. ([[Details...|HDF5 library]])
     - Compile and install [FFTW library](http://www.fftw.org/), if it is not available on your system already. ([[Details...|FFTW library]])
-    - Manually edit the file `<decond>/fortran/Makefile` to suit your environment and compile with `make`, `decond` should then be ready to use in the `<decond>/bin` directory. ([[Details...|Makefile]])
+    - Manually edit the file `<Decond>/fortran/Makefile` to suit your environment and compile with `make`, `decond` should then be ready to use in the `<Decond>/bin` directory. ([[Details...|Makefile]])
 2. For the Python script (`dec`):
     - Download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version)
     - Set the environment variable `PYTHONPATH=<decond>/python:$PYTHONPATH` to let the Decond Python package searchable in Python. To make it be set automatically in the future, add the following line to `~/.bashrc`:
 
       ```shell
-      export PYTHONPATH=<decond>/python:$PYTHONPATH
+      export PYTHONPATH=<Decond>/python:$PYTHONPATH
       ```
 
-      The `dec` script should then be ready to use in the `<decond>/bin` directory.
+      The `dec` script should then be ready to use in the `<Decond>/bin` directory.
 
 
 Using
 ==========
-Prepare MD trajectory
+There are three stages when using Decond: 
+
+1. Prepare MD trajectory
 -----
 
 
-Run decond
+2. Run decond
 -----
 ```
 decond <trrfile> <logfile> <numFrameToRead> <-pa pa_options... | -pm pm_options...> [options..]
@@ -44,7 +47,7 @@ decond <trrfile> <logfile> <numFrameToRead> <-pa pa_options... | -pm pm_options.
 [[Decond Usage]]
 
 
-Analyze with dec
+3. Analyze with dec
 -----
 
 Citing
