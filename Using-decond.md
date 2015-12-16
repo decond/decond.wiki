@@ -36,6 +36,7 @@ options:
    manually assign the MPI decomposition pattern
 ```
 
+### Necessary positional arguments
 The program takes three necessary positional arguments `<trrfile>`, `<logfile>` and `<numFrameToRead>`, which are the MD trajectory file, GROMACS log file, and the number of frames to read, respectively.
 
 The program needs to know the topology and charges of the system. There are two modes for this: automatic mode (`-pa`) and manual mode (`-pm`). They are mutually exclusive; only one can be given at a time. Each of them takes different set of arguments.
@@ -54,5 +55,34 @@ The program needs to know the topology and charges of the system. There are two 
   * In this mode, users specify the molecule names, charges, and the number of molecules for each molecule type.
 
   Example:
-  - `-pm topfile.top Na 1 10 Cl -1 10`: For a system composed of 10 NaCl
-  - `-pm topfile.top c4 1 216 ntf2 -1 216`: For a system composed of 216 [C4mim][NTf2] with its trajectory being transformed to the **center-of-mass trajectory**. 
+  * `-pm topfile.top Na 1 10 Cl -1 10`: For a system composed of 10 NaCl
+  * `-pm topfile.top c4 1 216 ntf2 -1 216`: For a system composed of 216 [C4mim][NTf2] with its trajectory being transformed to the **center-of-mass trajectory**.
+
+
+### Optional arguments
+Other optional arguments are explained below:
+- **-o** `<outfile>`: output filename. default = corr.h5
+
+- **-l** `<maxlag>`: maximum time lag in frames. default = <numFrameToRead - 1>
+
+- **-skiptrr** `<skip>`: skip every <skip>th frame when reading trr.
+                   skip=1 means no frames are skipped, which is default.
+                   skip=2 means reading every 2nd frame.
+
+- **-skipeng** `<skip>`: skip every <skip>th frame when reading energy trajectory.
+                   skip=1 means no frames are skipped, which is default.
+                   skip=2 means reading every 2nd frame.
+
+- **-sd**: do spatial decomposition if this flag is given. default no sd.
+
+- **-ed** `<engtraj> <engtraj> ...`:
+   do energy decomposition with the given energy trajectories. default no ed.
+
+- **-sbwidth** `<sBinWidth(nm)>`: spatial-decomposition bin width. default = 0.01.
+                            only meaningful when -sd is given.
+
+- **-ebwidth** `<eBinWidth(kcal/mol)>`: energy-decomposition bin width. default = 0.1
+                                  only meaningful when -ed is given.
+
+- **-d** `<numDomain_r> <numDomain_c>`:
+   manually assign the MPI decomposition pattern
