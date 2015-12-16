@@ -2,7 +2,7 @@ Overview
 ==========
 Decond calculates the decomposed electrical conductivity of ionic systems by decomposing the [Green-Kubo formula](https://www.wikiwand.com/en/Green%E2%80%93Kubo_relations), as described in [J. Chem. Phys. 141, 044126 (2014)](http://dx.doi.org/10.1063/1.4890741). The time correlation functions of velocities of ions needed by the formula is provided by molecular dynamics simulations (MD). Currently only the trajectories from [GROMACS](http://www.gromacs.org/) are supported.
 
-Decond mainly consists of two parts:
+The Decond package mainly consists of two parts:
 
 1. A Fortran binary (`decond`) that reads in an MD trajectory and outputs the decomposed velocity correlation.
 2. A Python script (`dec`) that reads in the decomposed velocity correlation and outputs the analysis results.
@@ -12,14 +12,22 @@ In addition, several Python scripts (`plot-*.py`) that demonstrate how to read a
 
 Installing
 ==========
+Note: throughout the wiki, `<decond>` will be used to denote the directory where the Decond package is installed.
+
 1. For the Fortran binary (`decond`):
     - Compile and install the customized XTC library, which is included in this repository at `<decond>/fortran/lib/xdrfile-1.1.4-d`. ([[Details...|XTC Library]])
     - Compile and install the Parallel [HDF5 library](https://www.hdfgroup.org/HDF5/), if it is not available on your system already. ([[Details...|HDF5 library]])
     - Compile and install [FFTW library](http://www.fftw.org/), if it is not available on your system already. ([[Details...|FFTW library]])
-    - Manually edit the file `<decond>/fortran/Makefile` to suit your environment and then compile with `make`, `decond` should then be ready to use in the `bin` directory. ([[Details...|Makefile]])
+    - Manually edit the file `<decond>/fortran/Makefile` to suit your environment and compile with `make`, `decond` should then be ready to use in the `bin` directory. ([[Details...|Makefile]])
 2. For the Python script (`dec`):
     - Download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version)
-    - Set the PYTHONPATH to make the decond package searchable in Python: `export PYTHONPATH=<decond>/python:$PYTHONPATH`. The `dec` script should then be ready to use in the `bin` directory.
+    - Set the environment variable `PYTHONPATH=<decond>/python:$PYTHONPATH` to make the decond package searchable in Python. To set it automatically, add the following line in `~/.bashrc`:
+
+      ```shell
+      export PYTHONPATH=<decond>/python:$PYTHONPATH
+      ```
+
+. The `dec` script should then be ready to use in the `bin` directory.
 
 Using
 ==========
