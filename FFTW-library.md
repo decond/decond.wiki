@@ -6,8 +6,11 @@ The Fortran binary `decond` utilizes FFTW3 library to speed up the calculation w
 2. Extract and `cd` to the directory.
 
 3. Actually, there is nothing special in the installing process of FFTW3.  
-   Simply run `./configure --prefix=$HOME/local CC=icc F77=ifort` would be sufficient.  
-   Please refer to the [official document](http://www.fftw.org/doc/Installation-on-Unix.html) for more details.
+   Simply configure it with
+   ```
+   ./configure --prefix=$HOME/local CC=icc F77=ifort
+   ```
+   would be sufficient. Please refer to the [official document](http://www.fftw.org/doc/Installation-on-Unix.html) for more details.
 
 4. Finally, `make` and `make install`
 
