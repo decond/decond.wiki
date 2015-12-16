@@ -1,7 +1,7 @@
 `decond` accepts the following arguments:
 
 ```
-$ decond <trrfile> <logfile> <numFrameToRead> <-pa pa_options... | -pm pm_options...> [options]
+$ decond <trrfile> <logfile> <numFrameToRead> <-pa | -pm ...> [options]
 options:
   -pa <topfile.top> <molecule1> <start_index1> [<molecule2> <start_index2>...]:
    read charges automatically from topology file. ignored when -pm is given
