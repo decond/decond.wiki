@@ -16,4 +16,4 @@ If the server does not have PHDF5 installed already, users have to install it. O
 5. `make install`  
    Install the library to the prefix directory specified previously.
 
-6. One should now see `h5pfc` in the directory `<install dir>/bin/`.
+6. One should now see `h5pfc` in the directory `$HOME/local/bin/`.
