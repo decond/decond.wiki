@@ -81,10 +81,11 @@ Currently, only MD files from Gromacs are supported.
 
 
 ### Run `decond`
+The syntax for `decond` command is
 ```
 decond <trrfile> <logfile> <numFrameToRead> <-pa pa_options... | -pm pm_options...> [options..]
 ```
-[[Decond Usage]]
+Please read [[this page|Using decond]] for details.
 
 
 ### Analyze with `dec`
