@@ -60,7 +60,6 @@ The program needs to know the topology and charges of the system. There are two 
 
 
 ### Optional arguments
-Other optional arguments are explained below:
 - **-o** `<outfile>`: output filename. default = corr.h5
 
 - **-l** `<maxlag>`: maximum time lag in frames. default = <numFrameToRead - 1>
