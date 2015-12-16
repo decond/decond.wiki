@@ -63,6 +63,8 @@ Currently, only MD files from Gromacs are supported.
 - Trajectory  
   `decond` reads GROMACS `trr` file for both positions and velocities. So don't forget to set both [nstxout][mdp_out] and [nstvout][mdp_out] when generating trajectories.
 
+[mdp_out]: http://manual.gromacs.org/online/mdp_opt.html#out
+
 - Log file  
   `decond` reads `.log` file just for the system temperature, which will be recorded in the output for `dec` to calculate the conductivity.
 
@@ -73,8 +75,7 @@ Currently, only MD files from Gromacs are supported.
   ```
   It is because `decond` only reads the given topology straightforwardly without following any `#include` directive. Since it does no harm to preprocess a "self-content" topology, it may be wise to run `cpp` first for all topology files anyhow.
 
-
-[mdp_out]: http://manual.gromacs.org/online/mdp_opt.html#out
+  > `cpp` stands for [C Preprocessor](https://gcc.gnu.org/onlinedocs/cpp/)
 
 
 ### Run `decond`
