@@ -21,9 +21,10 @@ options:
                    skip=1 means no frames are skipped, which is default.
                    skip=2 means reading every 2nd frame.
 
-  -sd: if this flag is given, do spatial decomposition. default no sd.
+  -sd: do spatial decomposition if this flag is given. default no sd.
 
-  -ed <engtraj> <engtraj> ...: do energy decomposition. default no ed.
+  -ed <engtraj> <engtraj> ...:
+   do energy decomposition with the given energy trajectories. default no ed.
 
   -sbwidth <sBinWidth(nm)>: spatial-decomposition bin width. default = 0.01.
                             only meaningful when -sd is given.
