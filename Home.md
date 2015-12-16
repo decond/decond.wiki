@@ -52,7 +52,7 @@ There are three stages when using Decond:
 -----
 
 
-2. Run decond
+2. Run `decond`
 -----
 ```
 decond <trrfile> <logfile> <numFrameToRead> <-pa pa_options... | -pm pm_options...> [options..]
@@ -60,10 +60,11 @@ decond <trrfile> <logfile> <numFrameToRead> <-pa pa_options... | -pm pm_options.
 [[Decond Usage]]
 
 
-3. Analyze with dec
+3. Analyze with `dec`
 -----
 
 Citing
 ==========
+Please cite the work with the following publications:
 - [J. Chem. Phys. 141, 044126 (2014)](http://dx.doi.org/10.1063/1.4890741)
 - [J. Chem. Phys. 141, 244507 (2014)](http://dx.doi.org/10.1063/1.4904382)
