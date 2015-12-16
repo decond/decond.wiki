@@ -4,7 +4,10 @@ Decond provides a slightly customized version of [XTC Library](http://www.gromac
 1. `cd <Decond>/fortran/lib/xdrfile-1.1.4-d`  
    `cd` to the directory of the customized XTC library
 
-2. `./configure --prefix=$HOME/local F77=ifort CC=icc`  
+2. Configure
+   ```
+   ./configure --prefix=$HOME/local F77=ifort CC=icc
+   ```
    Please adjust the arguments of `prefix`, `F77`, and `CC` accordingly.  
    Hint: `./configure --help` would show all available options.  
    For FX10:
