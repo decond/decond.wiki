@@ -47,12 +47,12 @@ The program needs to know the topology and charges of the system. There are two 
   * Multiple sets of `<molecule> <start_index>` pair can be given.
 
   Example:
-  - `-pa topfile.top Na 1 Cl 11`: For the system composed of 10 NaCl (atoms 1 to 10 are Na, 11 to 20 are Cl)
-  - `-pa topfile.top c4 1 ntf2 5401`: For the system composed of 216 [C4mim][NTf2] \(atoms 1 to 5400 are [C4mim], 5401 to 8640 are [NTf2])
+  - `-pa topfile.top Na 1 Cl 11`: For a system composed of 10 NaCl (atoms 1 to 10 are Na, 11 to 20 are Cl)
+  - `-pa topfile.top c4 1 ntf2 5401`: For a system composed of 216 [C4mim][NTf2] \(atoms 1 to 5400 are [C4mim], 5401 to 8640 are [NTf2])
 
 - **-pm** `<molecule1> <charge1> <number1> [<molecule2> <charge2> <number2>...]`  
   * In this mode, users specify the molecule names, charges, and the number of molecules for each molecule type.
 
   Example:
-  - `-pm topfile.top Na 1 10 Cl -1 10`: For the system composed of 10 NaCl
-  - `-pm topfile.top c4 1 216 ntf2 -1 216`: For the system composed of 216 [C4mim][NTf2] with its trajectory being transformed to the **center-of-mass trajectory**. 
+  - `-pm topfile.top Na 1 10 Cl -1 10`: For a system composed of 10 NaCl
+  - `-pm topfile.top c4 1 216 ntf2 -1 216`: For a system composed of 216 [C4mim][NTf2] with its trajectory being transformed to the **center-of-mass trajectory**. 
