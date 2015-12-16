@@ -24,5 +24,5 @@ FFTWLINK = $(FFTWDIR)/lib/libfftw3.a
 2. Modify the `Makefile` accordingly:
    - Tell `make` which compiler to use, how to execute the `h5pfc` command, and set the appropriate MODFLAG.
    - Set the corresponding library paths.
-3. Run `make` to start compiling.
-4. `decond` should now be ready to use in the `<Decond>/bin` directory.
+3. Run `make` to compile.  
+   `decond` should now be ready to use in the `<Decond>/bin` directory.
