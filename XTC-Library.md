@@ -7,7 +7,10 @@ Decond provides a slightly customized version of [XTC Library](http://www.gromac
 2. `./configure --prefix=$HOME/local F77=ifort CC=icc`  
    Please adjust the arguments of `prefix`, `F77`, and `CC` accordingly.  
    Hint: `./configure --help` would show all available options.  
-   For FX10: `./configure --prefix=$HOME/local CC=fccpx CXX=FCCpx CFLAGS=-Kfast CXXFLAGS=-Kfast --host=sparc64-unknown-linux-gnu`
+   For FX10:
+   ```
+   ./configure --prefix=$HOME/local CC=fccpx CXX=FCCpx CFLAGS=-Kfast CXXFLAGS=-Kfast --host=sparc64-unknown-linux-gnu
+   ```
 
 3. `make -j 8`  
    Compile XTC library with 8 cores (`-j 8` is not necessary but it makes the progress faster)
