@@ -68,12 +68,14 @@ Currently, only MD files from Gromacs are supported.
 - Log file  
   `decond` reads `.log` file just for the system temperature, which will be recorded in the output for `dec` to calculate the conductivity.
 
-- Topology  
-  If the topology file is "self-content" (without using any `#include` directive), one can feed the topology file to `decond` directly. Otherwise, one has to feed the topology file to `cpp` for preprocessing, first. For example:
+- Topology _(optional for monoatomic ionic systems)_  
+  `decond` reads the topology file for the ion charges and for calculating the center of mass of each ion molecule. If the ionic system only consists of monoatomic ions (*e.g.* NaCl), one can choose not to use the topology file but manually specify the charges and indexes of ions, instead.
+ 
+  If the topology file is "self-content" (without using any `#include` directive), it can be fed to `decond` directly. Otherwise, users have to feed the topology file to `cpp` for preprocessing, first. For example:
   ```
   cpp topology.top topology.cpp.top
   ```
-  It is because `decond` only reads the given topology straightforwardly without following any `#include` directive. Since it does no harm to preprocess a "self-content" topology, it may be wise to run `cpp` first for all topology files anyhow.
+  It is because `decond` only reads the given topology stupidly without following any `#include` directive. Since it does no harm to preprocess an already "self-content" topology, it may be wise to run `cpp` first for all topology files anyhow.
 
   > `cpp` stands for [C Preprocessor](https://gcc.gnu.org/onlinedocs/cpp/)
 
