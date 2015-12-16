@@ -39,7 +39,6 @@ git clone https://github.com/decond/decond.git <Decond>
      It may already be available on your system. ([[Details...|FFTW library]])
 
 2. Manually edit the file `<Decond>/fortran/Makefile` to suit your environment and compile with `make`; `decond` should then be ready to use in the `<Decond>/bin` directory. ([[Details...|Makefile]])
-
    ```
    cd <Decond>/fortran
    make
