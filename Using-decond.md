@@ -13,10 +13,12 @@ options:
 
   -l <maxlag>: maximum time lag in frames. default = <numFrameToRead - 1>
 
-  -skiptrr <skip>: skip=1 means no frames are skipped, which is default.
+  -skiptrr <skip>: skip every <skip>th frame when reading trr.
+                   skip=1 means no frames are skipped, which is default.
                    skip=2 means reading every 2nd frame.
 
-  -skipeng <skip>: skip=1 means no frames are skipped, which is default.
+  -skipeng <skip>: skip every <skip>th frame when reading energy trajectory.
+                   skip=1 means no frames are skipped, which is default.
                    skip=2 means reading every 2nd frame.
 
   -sd: do spatial decomposition. default no sd.
