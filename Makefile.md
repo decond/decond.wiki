@@ -1,4 +1,4 @@
-Currently, users have to manually modify the [Makefile](https://github.com/decond/decond/blob/master/fortran/Makefile) at `<decond>/fortran/Makefile` for compiling `decond`. One can read the [Make manual](https://www.gnu.org/software/make/manual/) for thorough understanding of the Makefile syntax. Basically, users only have to modify the top section of the Makefile marked as "Essential modification":
+Currently, users have to manually modify the [Makefile](https://github.com/decond/decond/blob/master/fortran/Makefile) at `<Decond>/fortran/Makefile` for compiling `decond`. One can read the [Make manual](https://www.gnu.org/software/make/manual/) for thorough understanding of the Makefile syntax. Basically, users only have to modify the top section of the Makefile marked as "Essential modification":
 
 ```Makefile
 # ===== Essential modification =====
@@ -19,7 +19,7 @@ FFTWDIR = $(HOME)/local
 FFTWLINK = $(FFTWDIR)/lib/libfftw3.a
 ```
 
-1. `cd <decond>/fortran/`
+1. `cd <Decond>/fortran/`
 2. Modify the `Makefile` accordingly to assign which compiler to use, tell Make how to execute the `h5pfc` command, and where to find the libraries.
 3. `make` to start compiling.
-4. `decond` should now be ready to use in the `<decond>/bin` directory.
+4. `decond` should now be ready to use in the `<Decond>/bin` directory.
