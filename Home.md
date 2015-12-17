@@ -83,13 +83,15 @@ Currently, only MD files from Gromacs are supported.
 ### Run `decond`
 
 1. Input  
-   `decond` reads in the MD files and outputs the decomposed correlation data in HDF5 format (default output filename `corr.c5`). The syntax for `decond` command is
+   `decond` reads in the MD files and outputs the decomposed correlation data in HDF5 format. The syntax for `decond` command is
    ```
    decond <trrfile> <logfile> <numFrameToRead> <-pa pa_options... | -pm pm_options...> [options..]
    ```
-   Please read [[this page|Using decond]] for details.
+   Please read the page [[Using decond]] for details about the input options of `decond`.
 
-2. Output
+2. Output  
+   The default output filename of `decond` is `corr.c5`, which can be changed via the `-o <filename>` option.
+   Please read the page [[corr.c5]] for details about the format of `corr.c5`.
 
 
 ### Analyze with `dec`
