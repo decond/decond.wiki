@@ -9,7 +9,7 @@ options:
   -pm <molecule1> <charge1> <number1> [<molecule2> <charge2> <number2>...]:
    manually assign charges for single-atom-molecule system
 
-  -o <outfile>: output filename. default = corr.h5
+  -o <outfile>: output filename. default = corr.c5
 
   -l <maxlag>: maximum time lag in frames. default = <numFrameToRead - 1>
 
@@ -62,10 +62,10 @@ options:
 ### Optional arguments
 `decond` also accepts several optional arguments, which are explained below.
 - **-o** `<outfile>`  
-  One can choose whatever output filename. Default is `corr.h5`. Note that `decond` will refuse to overwrite any existing HDF5 data file. Therefore when running `decond` for multiple times in the same directory, one has to either rename the old file first or use this option to change the output filename.
+  One can choose whatever output filename. Default is `corr.c5`. Note that `decond` will refuse to overwrite any existing HDF5 data file. Therefore when running `decond` for multiple times in the same directory, one has to either rename the old file first or use this option to change the output filename.
 
 - **-l** `<maxlag>`  
-  This option sets the maximum time lag (maxlag) in the unit of simulation frames. Default is `<numFrameToRead> - 1`. The maxlag controls the integration upper limit of Eq. (1) in the [reference][Tu2014]:  
+  This option sets the maximum time lag (maxlag) in the unit of simulation frames. Default is `<numFrameToRead> - 1`. The maxlag controls the integration upper limit of Eq. (1) in the [literature][Tu2014]:  
   ![Imgur](./assets/tu2014-eq1.png)  
   Theoretically, it should be infinity. Practically, we cannot afford to do such a long integration. The maxlag has a critical impact on the program running time. Setting it to a low value speeds up the program, but may make the results deviate from the theoretical value more significantly. Therefore it is better to set maxlag as large as possible.
 
@@ -78,18 +78,19 @@ options:
 - **-skipeng** `<skip>`  
   Similar to `-skiptrr` but the `<skip>` is set for reading the energy trajectory files.
 
-- **-sd**: do spatial decomposition if this flag is given. default no sd.
+- **-sd**  
+  By default `decond` only performs the ionic species decomposition. If this option is given, spatial decomposition will also be performed.
 
-- **-ed** `<engtraj> <engtraj> ...`:
-   do energy decomposition with the given energy trajectories. default no ed.
+- **-ed** `<engtraj.h5> <engtraj.h5> ...`  
+  By default `decond` only performs the ionic species decomposition. If this option is given, energy decomposition will also be performed. Note that one needs to provide the [[energy trajectories|Energy trajectory]] after the option.
 
-- **-sbwidth** `<sBinWidth(nm)>`: spatial-decomposition bin width. default = 0.01.
-                            only meaningful when -sd is given.
+- **-sbwidth** `<sBinWidth(nm)>`  
+  The histogram bin size for the spatial dimension. Default is 0.01 nm. It is ignored when `-sd` is not given.
 
-- **-ebwidth** `<eBinWidth(kcal/mol)>`: energy-decomposition bin width. default = 0.1
-                                  only meaningful when -ed is given.
+- **-ebwidth** `<eBinWidth(kcal/mol)>`  
+  The histogram bin size for the energy decomposition. Default is 0.1 kcal/mol. It is ignored when `-ed` is not given.
 
-- **-d** `<numDomain_r> <numDomain_c>`:
+- **-d** `<numDomain_r> <numDomain_c>`  
    manually assign the MPI decomposition pattern
 
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
