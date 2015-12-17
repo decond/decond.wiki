@@ -1,4 +1,4 @@
-By default, `decond` generates an output file named as `corr.c5`. The file is of [HDF5 format](http://www.hdfgroup.org/HDF5/), which is Hierarchical Data Format designed to store and organize large amounts of data.
+`decond` outputs the correlation data file with the filename `corr.c5` by default. The file is of [HDF5 format](http://www.hdfgroup.org/HDF5/), which is Hierarchical Data Format designed to store and organize large amounts of data.
 
 HDF5 provides several tools for examining and manipulating HDF5 data. One of the [[common HDF5 tools|Common HDF5 tools]] is [`h5ls`](http://www.hdfgroup.org/HDF5/doc/RM/Tools.html#Tools-Ls), which can be used to examine the structure of an h5 file.
 
