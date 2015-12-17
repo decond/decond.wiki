@@ -31,6 +31,6 @@ For example, the command `h5ls -r corr.c5` may give the following results
 - `/spatialDec/decPairCount`:  
 ![Imgur](./assets/tu2014-eq14.png)
 
-Those equations are given in the [paper][Tu2014]:  
+Those equations are given in the [literature][Tu2014].
 
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
