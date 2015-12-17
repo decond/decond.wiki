@@ -90,8 +90,11 @@ Currently, only MD files from Gromacs are supported.
    Please read the page [[Using decond]] for details about the input options of `decond`.
 
 2. Output  
-   The default output filename of `decond` is `corr.c5`, which can be changed via the `-o <filename>` option.
-   Please read the page [[corr.c5]] for details about the format of `corr.c5`.
+   - The default output filename of `decond` is `corr.c5`, which can be changed via the `-o <filename>` option.  
+     Please read the page [[corr.c5]] for details about the format of `corr.c5`.
+
+   - `decond` also outputs information to standard output for users to validate their input data and to estimate the program running time.  
+     Pleas read the page [[decond standard output]] for details.
 
 
 ### Analyze with `dec`
