@@ -37,7 +37,7 @@ options:
 ```
 
 ### Necessary positional arguments
-The program takes three necessary positional arguments `<trrfile>`, `<logfile>` and `<numFrameToRead>`, which are the MD trajectory file, GROMACS log file, and the number of frames to read, respectively.
+The program takes three necessary positional arguments `<trrfile>`, `<logfile>` and `<numFrameToRead>`, which are the MD trajectory file, GROMACS log file, and the number of frames to read, respectively. They are followed by the last set of necessary arguments, which can be either `-pa ...` or `-pm ...`.
 
 The program needs to know the topology and charges of the system. There are two modes for this: automatic mode (`-pa`) and manual mode (`-pm`). They are mutually exclusive; only one can be given at a time. Each of them takes different set of arguments.
 
@@ -60,6 +60,7 @@ The program needs to know the topology and charges of the system. There are two 
 
 
 ### Optional arguments
+`decond` also accepts several optional arguments, which are explained below.
 - **-o** `<outfile>`: output filename. default = corr.h5
 
 - **-l** `<maxlag>`: maximum time lag in frames. default = <numFrameToRead - 1>
