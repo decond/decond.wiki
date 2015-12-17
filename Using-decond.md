@@ -37,9 +37,9 @@ options:
 ```
 
 ### Necessary positional arguments
-The program takes three necessary positional arguments `<trrfile>`, `<logfile>` and `<numFrameToRead>`, which are the MD trajectory file, GROMACS log file, and the number of frames to read, respectively. They are followed by the last set of necessary arguments, which can be either `-pa ...` or `-pm ...`.
+`decond` takes three necessary positional arguments `<trrfile>`, `<logfile>` and `<numFrameToRead>`, which are the MD trajectory file, GROMACS log file, and the number of frames to read, respectively. They are followed by the last set of necessary arguments, which can be either `-pa ...` or `-pm ...`.
 
-The program needs to know the topology and charges of the system. There are two modes for this: automatic mode (`-pa`) and manual mode (`-pm`). They are mutually exclusive; only one can be given at a time. Each of them takes different set of arguments.
+`decond` needs to know the topology and charges of the system. There are two modes for this: automatic mode (`-pa`) and manual mode (`-pm`). They are mutually exclusive; only one can be given at a time. Each of them takes different set of arguments.
 
 - **-pa** `<topfile.top> <molecule1> <start_index1> [<molecule2> <start_index2>...]`  
   * In this mode, the program reads the topology file `<topfile.top>` for the number of molecules in the system and the mass and charge of each atom.  
@@ -64,7 +64,10 @@ The program needs to know the topology and charges of the system. There are two 
 - **-o** `<outfile>`  
   One can choose whatever output filename. Default is `corr.h5`. Note that `decond` will refuse to overwrite any existing HDF5 data file. Therefore when running `decond` for multiple times in the same directory, one has to either rename the old file first or use this option to change the output filename.
 
-- **-l** `<maxlag>`: maximum time lag in frames. default = <numFrameToRead - 1>
+- **-l** `<maxlag>`  
+  This option sets the maximum time lag in the unit of simulation frames. Default is `<numFrameToRead> - 1`. The maximum time lag controls the integration upper limit of Eq. (1) in the [reference][Tu2014]  
+  ![Imgur](./assets/tu2014-eq1.png)
+  It has a critical impact on the program running time.
 
 - **-skiptrr** `<skip>`: skip every <skip>th frame when reading trr.
                    skip=1 means no frames are skipped, which is default.
@@ -87,3 +90,5 @@ The program needs to know the topology and charges of the system. There are two 
 
 - **-d** `<numDomain_r> <numDomain_c>`:
    manually assign the MPI decomposition pattern
+
+[Tu2014]: http://dx.doi.org/10.1063/1.4890741
