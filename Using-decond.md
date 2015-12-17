@@ -69,13 +69,14 @@ options:
   ![Imgur](./assets/tu2014-eq1.png)  
   Theoretically, it should be infinity. Practically, we cannot afford to do such a long integration. The maxlag has a critical impact on the program running time. Setting it to a low value speeds up the program, but may make the results deviate from the theoretical value more significantly. Therefore it is better to set maxlag as large as possible.
 
-- **-skiptrr** `<skip>`: skip every <skip>th frame when reading trr.
-                   skip=1 means no frames are skipped, which is default.
-                   skip=2 means reading every 2nd frame.
+- **-skiptrr** `<skip>`  
+  When `<skip>` is set to _N_, trr file will be read every _N_th frame.  
+  Example:  
+  * skip=1 means no frames are skipped, which is default.
+  * skip=3 means reading every 3rd frame. That is frame 3, 6, 9, ...
 
-- **-skipeng** `<skip>`: skip every <skip>th frame when reading energy trajectory.
-                   skip=1 means no frames are skipped, which is default.
-                   skip=2 means reading every 2nd frame.
+- **-skipeng** `<skip>`  
+  Similar to `-skiptrr` but the `<skip>` is set for reading the energy trajectory files.
 
 - **-sd**: do spatial decomposition if this flag is given. default no sd.
 
