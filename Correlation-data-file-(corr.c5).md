@@ -48,6 +48,7 @@ Below shows an overview of the data structure of `corr.c5`
 ----/decCorr/unit
 ```
 
+*******
 
 HDF5 provides several tools for examining and manipulating HDF5 data. One of the [[common HDF5 tools|Common HDF5 tools]] is [`h5ls`](http://www.hdfgroup.org/HDF5/doc/RM/Tools.html#Tools-Ls), which can be used to examine the structure of an HDF5 file.
 
@@ -69,7 +70,8 @@ For example, the command `h5ls -r corr.c5` may give the following results
 /timeLags                Dataset {50000}
 /volume                  Dataset {SCALAR}
 ```
-------
+
+*******
 
 - `timeLags`: the correlation time axis for `nCorr` and `decCorr`
 - `/spatialDec/decBins`: the pair distance axis for `decPairCount` and `decCorr`
