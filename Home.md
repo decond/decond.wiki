@@ -75,7 +75,7 @@ Currently, only MD files from Gromacs are supported.
   ```
   cpp topology.top topology.cpp.top
   ```
-  It is because `decond` only reads the given topology stupidly without following any `#include` directive. Since it does no harm to preprocess an already "self-content" topology, it may be wise to run `cpp` first for all topology files anyhow.
+  It is because `decond` only reads the given topology file stupidly without following any `#include` directive. Since it does no harm to preprocess an already "self-content" topology, it may be wise to run `cpp` first for all topology files anyhow.
 
   > `cpp` stands for [C Preprocessor](https://gcc.gnu.org/onlinedocs/cpp/)
 
