@@ -91,6 +91,6 @@ options:
   The histogram bin size for the energy decomposition. Default is 0.1 kcal/mol. It is ignored when `-ed` is not given.
 
 - **-d** `<numDomain_r> <numDomain_c>`  
-   manually assign the MPI decomposition pattern
+  Manually assign the MPI domain decomposition pattern. By default the value is set to `-d 0 0`, which means the program will determine the pattern automatically. The default should be sufficient to use. The performance may improve slightly if this option is adjusted to some "good values". To know what are good values, please read the [[Parallel scheme]] of `decond`.
 
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
