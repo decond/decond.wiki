@@ -89,12 +89,12 @@ When the input MD files are ready, one can start to run `decond`.
    ```
    decond <trrfile> <logfile> <numFrameToRead> <-pa pa_options... | -pm pm_options...> [options..]
    ```
-   Please read the page [[Using decond]] for details about the input options of `decond`.
+   Please read [[Using decond]] for details about the input options of `decond`.
 
 2. Output  
-   - The default output filename of `decond` is `corr.c5`, which can be changed via the `-o <filename>` option. Please read the page [[Correlation data file (corr.c5)]] for details about the format of `corr.c5`.
+   - The default output filename of `decond` is `corr.c5`, which can be changed via the `-o <filename>` option. Please read [[Correlation data file (corr.c5)]] for details about the format of `corr.c5`.
 
-   - `decond` also prints information to standard output for users to validate their input data and to estimate the program running time. Pleas read the page [[decond standard output]] for details.
+   - `decond` also prints information to standard output for users to validate their input data and to estimate the program running time. Please read [[decond standard output]] for details.
 
 
 ### Analyze with `dec`
