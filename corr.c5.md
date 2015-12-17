@@ -1,6 +1,6 @@
-By default, `decond` generates an output file named as `corr.c5`. The file is of [HDF5 format](http://www.hdfgroup.org/HDF5/), which is an efficient file format for storing data.
+By default, `decond` generates an output file named as `corr.c5`. The file is of [HDF5 format](http://www.hdfgroup.org/HDF5/), which is Hierarchical Data Format designed to store and organize large amounts of data.
 
-One can use the tool [h5ls](http://www.hdfgroup.org/HDF5/doc/RM/Tools.html#Tools-Ls) to examine the structure of an h5 file.
+HDF5 provides several tools for examining and manipulating HDF5 data. One of the [[common HDF5 tools|Common HDF5 tools]] is [`h5ls`](http://www.hdfgroup.org/HDF5/doc/RM/Tools.html#Tools-Ls), which can be used to examine the structure of an h5 file.
 
 For example, the command `h5ls -r corr.c5` may give the following results
 ```
