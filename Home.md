@@ -101,6 +101,9 @@ When the input MD files are ready, one can start to run `decond`.
 Starting from v0.4.0, the analyzing tools are unified to one `dec.py`, which is symbolic linked to `/bin/dec`. Type `dec --help` to see more details (`dec` needs to be in `$PATH`, of course).
 
 
+### Visualize results
+
+
 Citing
 ==========
 Please cite the work with the following publications:
