@@ -61,7 +61,8 @@ The program needs to know the topology and charges of the system. There are two 
 
 ### Optional arguments
 `decond` also accepts several optional arguments, which are explained below.
-- **-o** `<outfile>`: output filename. default = corr.h5
+- **-o** `<outfile>`  
+  One can choose whatever output filename. Default is `corr.h5`. Note that `decond` will refuse to overwrite any existing HDF5 data file. Therefore when running `decond` for multiple times in the same directory, one has to either rename the old file first or use this option to change the output filename.
 
 - **-l** `<maxlag>`: maximum time lag in frames. default = <numFrameToRead - 1>
 
