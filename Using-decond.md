@@ -65,8 +65,8 @@ options:
   One can choose whatever output filename. Default is `corr.h5`. Note that `decond` will refuse to overwrite any existing HDF5 data file. Therefore when running `decond` for multiple times in the same directory, one has to either rename the old file first or use this option to change the output filename.
 
 - **-l** `<maxlag>`  
-  This option sets the maximum time lag in the unit of simulation frames. Default is `<numFrameToRead> - 1`. The maximum time lag controls the integration upper limit of Eq. (1) in the [reference][Tu2014]  
-  ![Imgur](./assets/tu2014-eq1.png)
+  This option sets the maximum time lag in the unit of simulation frames. Default is `<numFrameToRead> - 1`. The maximum time lag controls the integration upper limit of Eq. (1) in the [reference][Tu2014]:  
+  ![Imgur](./assets/tu2014-eq1.png)  
   It has a critical impact on the program running time.
 
 - **-skiptrr** `<skip>`: skip every <skip>th frame when reading trr.
