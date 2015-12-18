@@ -52,7 +52,7 @@ The values in the brackets `{...}` describe the types and shapes of the Datasets
 
 Explanation about the dimension values:
 - `maxlag`:  
-  Maximum correlation time lag as described in [Using decond](wiki/Using-decond#optional-arguments).
+  Maximum correlation time lag as described in [Using decond](Using-decond#optional-arguments).
 
 - `num_moltype`:  
   number of molecule types (or ionic species)  
