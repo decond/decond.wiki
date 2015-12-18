@@ -104,7 +104,8 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   ```
 
 - `/spatialDec/decCorr`:  
-  The spatially decomposed velocity correlation.
+  The spatially decomposed velocity correlation.  
+  ![Imgur](./assets/tu2014-eq14.png)
 
 - `/spatialDec/decPairCount`:  
   Spatial `decPairCount` is the counting of the number of ion pairs separated by the given distances, defined as  
@@ -115,13 +116,8 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   we can see the pair distribution function is related to the `decPairCount` by the equation  
   ![Imgur](./assets/rel-pairdf-decpaircount.png)
 
-  In addition, spatial `decPairCount` is related to the radial distribution function g(r) through Eq. (15) in the paper\[[1][Tu2014]\]
+  In addition, spatial `decPairCount` is related to the radial distribution function g(r) through Eq. (15) in the paper\[[1][Tu2014]\]  
   ![Imgur](./assets/tu2014-eq15.png)  
-
-- `/spatialDec/decPairCount`:  
-![Imgur](./assets/tu2014-eq14.png)
-
-  Those equations are given in the paper\[[1][Tu2014]\].
 
 - `/energyDec/decBins`:  
    The interaction energy axis. The energy `decBins` is generated as the points on a one-dimensional grid centered at the origin (zero energy).
