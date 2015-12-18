@@ -99,10 +99,10 @@ Before running `decond`, one needs to prepare the necessary MD files for input. 
 
 
 ### Run `decond`
-When the input MD files are ready, one can start to run `decond`.
+When the input MD files are ready, one can start to run `decond`. `decond` reads in the MD files and outputs the decomposed correlation data in HDF5 format. 
 
 1. Input  
-   `decond` reads in the MD files and outputs the decomposed correlation data in HDF5 format. The syntax for `decond` command is
+   The syntax for `decond` command is
    ```
    decond <trrfile> <logfile> <numFrameToRead> <-pa pa_options... | -pm pm_options...> [options..]
    ```
