@@ -1,4 +1,4 @@
-There are [many HDF5 tools](https://www.hdfgroup.org/HDF5/doc/RM/Tools.html) available. Here lists some common to use ones.
+There are [many HDF5 tools](https://www.hdfgroup.org/HDF5/doc/RM/Tools.html) available. Here lists some that are common to use.
 
 - [`h5ls [OPTIONS] file[/OBJECT] [file[/OBJECT]...]`](https://www.hdfgroup.org/HDF5/doc/RM/Tools.html#Tools-Ls)  
    Lists specified features of HDF5 file contents.
