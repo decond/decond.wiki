@@ -107,7 +107,7 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   The spatially decomposed velocity correlation.
 
 - `/spatialDec/decPairCount`:  
-  Counting of the number of ion pairs separated by the given distances, defined as  
+  Spatial `decPairCount` is the counting of the number of ion pairs separated by the given distances, defined as  
   ![Imgur](./assets/def-decpaircount.png)  
   By comparing `decPairCount` with the pair distribution function defined by Eq. (13) in the paper\[[1][Tu2014]\]  
   ![Imgur](./assets/tu2014-eq13.png)  
