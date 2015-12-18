@@ -19,13 +19,13 @@ Below shows an overview of the data structure of `corr.c5`. Datasets and Attribu
 
 /spatialDec
 ----/decBins       {num_decbins}
-----/decCorr       {num_pairtype, num_decbins, maxlag + 1}
 ----/decPairCount  {num_pairtype, num_decbins}
+----/decCorr       {num_pairtype, num_decbins, maxlag + 1}
 
 /energyDec
 ----/decBins       {num_decbins}
-----/decCorr       {num_pairtype, num_decbins, maxlag + 1}
 ----/decPairCount  {num_pairtype, num_decbins}
+----/decCorr       {num_pairtype, num_decbins, maxlag + 1}
 ```
 
 ### Attributes
@@ -95,7 +95,7 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   ```
 
 - `/nCorr`:  
-  Two-dimensional array of shape (`num_alltype`, `maxlag + 1`), in which both the auto-correlation and cross-correlation are stored. The letter `n` in `nCorr` is there to remind the user that the correlation here is actually the SUM of the correlations of each ionic species/species-pair, as described in Eq. (7) and (8) in the [paper][Tu2014]:  
+  Two-dimensional array of shape (`num_alltype`, `maxlag + 1`), in which both the auto-correlation and cross-correlation are stored. The letter `n` in `nCorr` is there to remind the user that the correlation here is actually the SUM of the correlations of each ionic species/species-pair, as described in Eq. (7) and (8) in the paper\[[1][Tu2014]\]:  
   ![Imgur](./assets/tu2014-eq7.png)  
   ![Imgur](./assets/tu2014-eq8.png)
 
@@ -106,15 +106,17 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   ```
 
 - `/spatialDec/decCorr`:  
-  The spatial-decomposed velocity correlation.
+  The spatially decomposed velocity correlation.
 
 - `/spatialDec/decPairCount`:  
-  Related to the pair distribution function
+  Counting of the number of ion pairs separated at given distances. As defined by Eq. (13) in the paper\[[1][Tu2014]\]
+
+Spatial `decPairCount` is related to the pair distribution function through Eq. (13
 ![Imgur](./assets/tu2014-eq13.png)
 - `/spatialDec/decPairCount`:  
 ![Imgur](./assets/tu2014-eq14.png)
 
-  Those equations are given in the [paper][Tu2014].
+  Those equations are given in the paper\[[1][Tu2014]\].
 
 - `/energyDec/decBins`:  
    The interaction energy axis. The energy `decBins` is generated as the points on a one-dimensional grid centered at the origin (zero energy).
@@ -123,6 +125,8 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   The energy-decomposed velocity correlation.
 
 
+### Reference:
+\[1\]: [J. Chem. Phys. 141, 044126 (2014)][Tu2014]
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
 
 
