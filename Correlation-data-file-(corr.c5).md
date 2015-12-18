@@ -4,48 +4,48 @@
 
 Data structure
 --------------
-As what "hierarchical" implies, an HDF5 file contains a root Group `/`, in which there may be several Datasets and even other groups that contains more datasets and groups. In addition, datasets and groups can have Attributes attached to them as some meta data to represent the properties of data, such as temperature, pressure, ... etc.
+As what "hierarchical" implies, an HDF5 file contains a root Group `/`, in which there may be several Datasets and even other Groups that contains more Datasets and Groups. In addition, Datasets and Groups can have Attributes attached to them as some meta data to represent the properties of data, such as temperature, pressure, ... etc.
 
-Below shows an overview of the data structure of `corr.c5`. Groups/Datasets and Attributes are shown separately to avoid possible confusion.
+Below shows an overview of the data structure of `corr.c5`. Datasets and Attributes are shown separately to avoid possible confusion.
 
-### Groups and Datasets
+### Datasets
 ```
-/volume {SCALAR}
-/charge {SCALAR}
-/numMol {num_moltype}
+/volume  {SCALAR}
+/charge  {SCALAR}
+/numMol  {num_moltype}
 
-/timeLags {maxlag}
-/nCorr    {num_alltype, maxlag}
+/timeLags  {maxlag}
+/nCorr     {num_alltype, maxlag}
 
 /spatialDec
-----/decBins      {num_decbins}
-----/decCorr      {num_pairtype, num_decbins, maxlag}
-----/decPairCount {num_pairtype, num_decbins}
+----/decBins       {num_decbins}
+----/decCorr       {num_pairtype, num_decbins, maxlag}
+----/decPairCount  {num_pairtype, num_decbins}
 
 /energyDec
-----/decBins      {num_decbins}
-----/decCorr      {num_pairtype, num_decbins, maxlag}
-----/decPairCount {num_pairtype, num_decbins}
+----/decBins       {num_decbins}
+----/decCorr       {num_pairtype, num_decbins, maxlag}
+----/decPairCount  {num_pairtype, num_decbins}
 ```
 
 ### Attributes
 ```
-/version
-/type = "CorrFile"
+/version  {String = "<major>.<minor>.<patch>"}
+/type     {String = "CorrFile"}
 
-/volume/unit
-/charge/unit
+/volume/unit  {String}
+/charge/unit  {String}
 
-/timeLags/unit
-/nCorr/unit
+/timeLags/unit  {String}
+/nCorr/unit     {String}
 
 /spatialDec
-----/decBins/unit
-----/decCorr/unit
+----/decBins/unit  {String}
+----/decCorr/unit  {String}
 
 /energyDec
-----/decBins/unit
-----/decCorr/unit
+----/decBins/unit  {String}
+----/decCorr/unit  {String}
 ```
 
 *******
