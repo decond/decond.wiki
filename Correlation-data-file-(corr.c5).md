@@ -48,7 +48,7 @@ Below shows an overview of the data structure of `corr.c5`. Datasets and Attribu
 ----/decCorr/unit  {STRING}
 ```
 
-The values in the brackets `{...}` describe the types and shapes of the Datasets/Attributes. The value in capital letters represents the type of the Dataset/Attribute; it may be a SCALAR or a STRING. The value in lower-case letters denotes the dimensions of the Dataset array. For example, `/nCorr {num_alltype, maxlag}` means `/nCorr` Dataset is a 2-dimensional array with the shape of `num_alltype` by `maxlag`.
+The values in the brackets `{...}` describe the types and shapes of the Datasets/Attributes. The value in capital letters represents the type of the Dataset/Attribute; it may be a SCALAR or a STRING. The value in lower-case letters denotes the dimensions of the Dataset array. For example, `/nCorr {num_alltype, maxlag}` means `/nCorr` Dataset is a 2-dimensional array with the shape of (`num_alltype`, `maxlag`).
 > Note that the dimensions are listed in [row-major order](https://www.wikiwand.com/en/Row-major_order) as in C language.
 
 The `unit` attribute stores the string of unit for the corresponding Dataset. For example, `/volume/unit` may have the string `"nm$^3$"` to represent the unit of `volume` is cubic nanometer.
@@ -89,13 +89,15 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   _e.g._ NaCl system with 18 NaCl: `/numMol` = [18, 18]
 
 - `/timeLags`:  
-  One-dimensional array of length `maxlag + 1`. The `+1` comes from the zero time lag. `/timelag` is generated with the following Fortran codes:
+  Correlation time axis. It is an one-dimensional array of length `maxlag + 1`. The `+1` comes from the zero time lag. `/timelag` is generated with the following Fortran codes:
   ```fortran
   timeLags = [ (dble(i), i = 0, maxLag) ] * timestep 
   ```
 
 - `/nCorr`:  
-  Two-dimensional array of shape (num_alltype, maxlag + 1)
+  Two-dimensional array of shape (`num_alltype`, `maxlag + 1`).  
+  ![Imgur](./assets/tu2014-eq7.png)  
+  ![Imgur](./assets/tu2014-eq8.png)
 
 - `/spatialDec/decBins`:  
   The pair distance axis for `/spatialDec/decCorr` and `/spatialDec/decPairCount`.
@@ -105,9 +107,6 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
 - `/spatialDec/decPairCount`:  
   Related to the pair distribution function
 ![Imgur](./assets/tu2014-eq13.png)
-- `nCorr`:  
-![Imgur](./assets/tu2014-eq7.png)  
-![Imgur](./assets/tu2014-eq8.png)
 - `/spatialDec/decPairCount`:  
 ![Imgur](./assets/tu2014-eq14.png)
 
