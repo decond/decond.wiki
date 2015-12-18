@@ -44,6 +44,8 @@ git clone https://github.com/decond/decond.git <Decond>
    make
    ```
    `decond` should then be ready to use in the `<Decond>/bin` directory.
+
+
 ### Prepare Python environment for `dec`
 1. The easiest way is to download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version.)  
    Alternatively, one can install [SciPy](http://www.scipy.org/) and [h5py](http://www.h5py.org/) yourself. `dec` depends on these two packages and works only for Python 3. 
