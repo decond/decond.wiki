@@ -50,6 +50,8 @@ Below shows an overview of the data structure of `corr.c5`. Datasets and Attribu
 
 The values in the brackets `{...}` describe the types and shapes of the Datasets/Attributes. The value in capital letters represents the type of the Dataset/Attribute; it may be a SCALAR or a STRING. The value in lower-case letters denotes the dimensions of the Dataset array. For example, `/nCorr {num_alltype, maxlag}` means `/nCorr` Dataset is a 2-dimensional array with the shape of `num_alltype` by `maxlag`.
 
+The `unit` attribute stores the string of unit for the corresponding Dataset. For example, `/volume/unit` may store the string `"nm$^3$"` to represent the unit of `volume` is cubic nanometer.
+
 *******
 
 ### Explaining the dimension values:
@@ -74,9 +76,16 @@ The values in the brackets `{...}` describe the types and shapes of the Datasets
 
 
 ### Explaining the Datasets:
-- `timeLags`: the correlation time axis for `nCorr` and `decCorr`
-- `/spatialDec/decBins`: the pair distance axis for `decPairCount` and `decCorr`
-- `/spatialDec/decPairCount`: related to the pair distribution function
+- `timeLags`:  
+  The correlation time axis for `nCorr` and `decCorr`
+
+- `/spatialDec/decBins`:  
+  The pair distance axis for `/spatialDec/decCorr` and `/spatialDec/decPairCount`.
+
+- `/spatialDec/decCorr`:  
+
+- `/spatialDec/decPairCount`:  
+  Related to the pair distribution function
 ![Imgur](./assets/tu2014-eq13.png)
 - `nCorr`:  
 ![Imgur](./assets/tu2014-eq7.png)  
