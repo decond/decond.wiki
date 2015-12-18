@@ -61,7 +61,7 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
 
 - `num_moltype`:  
   number of molecule types (or ionic species)  
-  _e.g._ NaCl system: `num_moltype` = 2
+  _e.g._ NaCl system: `num_moltype` = 2 (Na, Cl)
 
 - `num_pairtype`:  
   number of molecule-pair types (or ion-pair types)  
