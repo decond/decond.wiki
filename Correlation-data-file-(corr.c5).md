@@ -50,6 +50,11 @@ Below shows an overview of the data structure of `corr.c5`. Datasets and Attribu
 
 The values in the brackets `{...}` describe the types and shapes of the Datasets/Attributes. The value in capital letters represents the type of the Dataset/Attribute; it may be a SCALAR or a STRING. The value in lower-case letters denotes the dimensions of the Dataset array. For example, `/nCorr {num_alltype, maxlag}` means `/nCorr` Dataset is a 2-dimensional array with the shape of `num_alltype` by `maxlag`.
 
+Explanation about the dimension values:
+- `num_moltype`: number of molecule types (or ionic species)
+- `num_pairtype`: number of molecule-pair types (or ion-pair types)
+- `num_alltype`: number of "all" types = `num_moltype` + `num_pairtype`
+- `num_decbins`: number of bins for the corresponding decomposition (spatial or energy)
 
 *******
 - `timeLags`: the correlation time axis for `nCorr` and `decCorr`
