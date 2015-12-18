@@ -1,5 +1,3 @@
-# _Work in progress ..._
-
 `decond` outputs the correlation data file with the filename `corr.c5` by default. The file is of [HDF5 format](http://www.hdfgroup.org/HDF5/), which is Hierarchical Data Format designed to store and organize large amounts of data.
 
 Data structure
@@ -109,10 +107,12 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   The spatially decomposed velocity correlation.
 
 - `/spatialDec/decPairCount`:  
-  Counting of the number of ion pairs separated at given distances. As defined by Eq. (13) in the paper\[[1][Tu2014]\]
+  Counting of the number of ion pairs separated at given distances. As defined by 
+  ![Imgur](./assets/def-decpaircount.png)
 
-Spatial `decPairCount` is related to the pair distribution function through Eq. (13
-![Imgur](./assets/tu2014-eq13.png)
+  Eq. (13) in the paper\[[1][Tu2014]\]  
+  ![Imgur](./assets/tu2014-eq13.png)  
+  Spatial `decPairCount` is related to the pair distribution function through Eq. (15)
 - `/spatialDec/decPairCount`:  
 ![Imgur](./assets/tu2014-eq14.png)
 
