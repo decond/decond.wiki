@@ -38,23 +38,39 @@ git clone https://github.com/decond/decond.git <Decond>
    - [FFTW library](http://www.fftw.org/)  
      It may already be available on your system. ([[Details...|FFTW library]])
 
-2. Manually edit the file `<Decond>/fortran/Makefile` to suit your environment and compile with `make`; `decond` should then be ready to use in the `<Decond>/bin` directory. ([[Details...|Makefile]])
+2. Manually edit the file `<Decond>/fortran/Makefile` to suit your environment ([[Details...|Makefile]]) and compile with `make`
    ```
    cd <Decond>/fortran
    make
    ```
-
+   `decond` should then be ready to use in the `<Decond>/bin` directory.
 ### Prepare Python environment for `dec`
 1. The easiest way is to download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version.)  
-   Alternatively, you can install [SciPy](http://www.scipy.org/) and [h5py](http://www.h5py.org/) yourself. `dec` depends on these two packages and works only for Python 3. 
-2. Set the environment variable `PYTHONPATH=<decond>/python:$PYTHONPATH` to let the Decond Python package searchable in Python. To make it be set automatically in the future, add the following line to `~/.bashrc`:
+   Alternatively, one can install [SciPy](http://www.scipy.org/) and [h5py](http://www.h5py.org/) yourself. `dec` depends on these two packages and works only for Python 3. 
 
+2. Set the environment variable `PYTHONPATH=<decond>/python:$PYTHONPATH` to let the Decond Python package searchable in Python. To make it be set automatically in the future, add the following line to `~/.bashrc`:
    ```shell
    export PYTHONPATH=<Decond>/python:$PYTHONPATH
    ```
 
-   The `dec` script should then be ready to use in the `<Decond>/bin` directory.
+3. To use `dec` more conveniently, one can set `dec` in the `PATH` by adding the following line to `~/.bashrc`:
+   ```shell
+   export PATH=<Decond>/bin/dec:$PATH
+   ```
 
+   Then `dec` can simply be run by
+   ```shell
+   dec -h
+   ```
+
+   Alternatively, without setting the `PATH`, one should run `dec` by its full path
+   ```shell
+   <Decond>/bin/dec -h
+   ```
+   or if Python 3 is not in the `PATH`,
+   ```shell
+   python3 <Decond>/bin/dec -h
+   ```
 
 Using
 ==========
