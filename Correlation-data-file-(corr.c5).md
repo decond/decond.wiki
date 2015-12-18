@@ -11,7 +11,7 @@ Below shows an overview of the data structure of `corr.c5`. Datasets and Attribu
 ### Datasets
 ```
 /volume  {SCALAR}
-/charge  {SCALAR}
+/charge  {num_moltype}
 /numMol  {num_moltype}
 
 /timeLags  {maxlag}
@@ -76,6 +76,17 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
 
 
 ### Explaining the Datasets:
+- `/volume`:  
+  The volume of the simulation unit cell.
+  
+- `/charge`:  
+  One-dimensional array of length `num_moltype`. Each element in the array is an integer representing the charge of the corresponding ionic species.  
+  _e.g._ NaCl system: `/charge` = [1, -1]
+
+- `/numMol`:  
+  One-dimensional array of length `num_moltype`. Each element in the array is an integer representing the number of molecules of the corresponding ionic species.  
+  _e.g._ NaCl system with 18 NaCl: `/numMol` = [18, 18]
+
 - `timeLags`:  
   The correlation time axis for `nCorr` and `decCorr`
 
