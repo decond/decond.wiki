@@ -47,7 +47,7 @@ git clone https://github.com/decond/decond.git <Decond>
 
 
 ### Prepare Python environment for `dec`
-1. The easiest way is to download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version.) Alternatively, one can install [SciPy](http://www.scipy.org/) and [h5py](http://www.h5py.org/) yourself. `dec` depends on these two packages and works only for Python 3. 
+1. The easiest way is to download and install [Anaconda Python Distribution](https://www.continuum.io/downloads). (Remember to download the Python 3+ version.) Alternatively, one can install [Python 3](https://www.python.org/downloads/), [SciPy](http://www.scipy.org/), and [h5py](http://www.h5py.org/) yourself. Not an easy task, though.
 
 2. Set the environment variable `PYTHONPATH=<decond>/python:$PYTHONPATH` to let the Decond Python package searchable in Python. To make it be set automatically in the future, add the following line to `~/.bashrc`:
    ```shell
