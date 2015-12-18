@@ -67,7 +67,7 @@ options:
 - **-l** `<maxlag>`  
   This option sets the maximum time lag (maxlag) in the unit of simulation frames. Default is `<numFrameToRead> - 1`. The maxlag controls the integration upper limit of Eq. (1) in the [literature][Tu2014]:  
   ![Imgur](./assets/tu2014-eq1.png)  
-  Theoretically, it should be infinity. Practically, we cannot afford to do such a long integration. The maxlag has a critical impact on the program running time. Setting it to a low value speeds up the program, but may make the results deviate from the theoretical value more significantly. Therefore it is better to set maxlag as large as possible.
+  Theoretically, maxlag should be infinity. Practically, we cannot afford to do such a long integration, and thus a finite maxlag is used. The maxlag has a critical impact on the program running time. Setting it to a low value speeds up the program, but may make the results deviate from the theoretical value more significantly. Therefore it is better to set maxlag as large as possible.
 
 - **-skiptrr** `<skip>`  
   When `<skip>` is set to _N_, trr file will be read every _N_th frame.  
