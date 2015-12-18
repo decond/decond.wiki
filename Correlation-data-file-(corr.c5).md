@@ -48,7 +48,7 @@ Below shows an overview of the data structure of `corr.c5`. Datasets and Attribu
 ----/decCorr/unit  {STRING}
 ```
 
-The values in the brackets `{...}` describe the types and shapes of the Datasets/Attributes. The value in capital letters represents the type of the Dataset/Attribute; it may be a SCALAR or a STRING. The value in lower-case letters denotes the dimensions of the Dataset array. For example, `/nCorr {num_alltype, maxlag}` means `/nCorr` Dataset is a 2-dimensional array with the shape of `num_alltype` x `maxlag`.
+The values in the brackets `{...}` describe the types and shapes of the Datasets/Attributes. The value in capital letters represents the type of the Dataset/Attribute; it may be a SCALAR or a STRING. The value in lower-case letters denotes the dimensions of the Dataset array. For example, `/nCorr {num_alltype, maxlag}` means `/nCorr` Dataset is a 2-dimensional array with the shape of `num_alltype` by `maxlag`.
 
 
 *******
