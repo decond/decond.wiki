@@ -116,9 +116,6 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   we can see the pair distribution function is related to the `decPairCount` by the equation  
   ![Imgur](./assets/rel-pairdf-decpaircount.png)
 
-  In addition, spatial `decPairCount` is related to the radial distribution function _g_(_r_) through Eq. (15) in the paper\[[1][Tu2014]\]  
-  ![Imgur](./assets/tu2014-eq15.png)  
-
 - `/energyDec/decBins`:  
    The interaction energy axis. The energy `decBins` is generated as the points on a one-dimensional grid centered at the origin (zero energy).
 
