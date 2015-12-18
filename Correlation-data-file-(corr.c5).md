@@ -14,17 +14,17 @@ Below shows an overview of the data structure of `corr.c5`. Datasets and Attribu
 /charge  {num_moltype}
 /numMol  {num_moltype}
 
-/timeLags  {maxlag}
-/nCorr     {num_alltype, maxlag}
+/timeLags  {maxlag + 1}
+/nCorr     {num_alltype, maxlag + 1}
 
 /spatialDec
 ----/decBins       {num_decbins}
-----/decCorr       {num_pairtype, num_decbins, maxlag}
+----/decCorr       {num_pairtype, num_decbins, maxlag + 1}
 ----/decPairCount  {num_pairtype, num_decbins}
 
 /energyDec
 ----/decBins       {num_decbins}
-----/decCorr       {num_pairtype, num_decbins, maxlag}
+----/decCorr       {num_pairtype, num_decbins, maxlag + 1}
 ----/decPairCount  {num_pairtype, num_decbins}
 ```
 
@@ -87,8 +87,11 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   One-dimensional array of length `num_moltype`. Each element in the array is an integer representing the number of molecules of the corresponding ionic species.  
   _e.g._ NaCl system with 18 NaCl: `/numMol` = [18, 18]
 
-- `timeLags`:  
-  The correlation time axis for `nCorr` and `decCorr`
+- `/timeLags`:  
+  One-dimensional array of length `maxlag + 1`. The `+1` comes from the zero time lag. `/timelag` is generated with the following Fortran codes:
+  ```fortran
+  timeLags = [ (dble(i), i = 0, maxLag) ] * timestep 
+  ```
 
 - `/spatialDec/decBins`:  
   The pair distance axis for `/spatialDec/decCorr` and `/spatialDec/decPairCount`.
