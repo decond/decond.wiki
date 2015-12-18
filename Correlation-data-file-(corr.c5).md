@@ -95,7 +95,7 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   ```
 
 - `/nCorr`:  
-  Two-dimensional array of shape (`num_alltype`, `maxlag + 1`).  
+  Two-dimensional array of shape (`num_alltype`, `maxlag + 1`), in which both the auto-correlation and cross-correlation are stored. The letter `n` in `nCorr` is there to remind the user that the correlation here is actually the SUM of the correlations of each ionic species/species-pair, as described in Eq. (7) and (8) in the [paper][Tu2014]:  
   ![Imgur](./assets/tu2014-eq7.png)  
   ![Imgur](./assets/tu2014-eq8.png)
 
@@ -110,7 +110,7 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
 - `/spatialDec/decPairCount`:  
 ![Imgur](./assets/tu2014-eq14.png)
 
-Those equations are given in the [literature][Tu2014].
+Those equations are given in the [paper][Tu2014].
 
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
 
