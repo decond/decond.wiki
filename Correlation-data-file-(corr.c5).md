@@ -30,22 +30,22 @@ Below shows an overview of the data structure of `corr.c5`. Datasets and Attribu
 
 ### Attributes
 ```
-/version  {String = "<major>.<minor>.<patch>"}
-/type     {String = "CorrFile"}
+/version  {STRING: "<major>.<minor>.<patch>"}
+/type     {STRING: "CorrFile"}
 
-/volume/unit  {String}
-/charge/unit  {String}
+/volume/unit  {STRING}
+/charge/unit  {STRING}
 
-/timeLags/unit  {String}
-/nCorr/unit     {String}
+/timeLags/unit  {STRING}
+/nCorr/unit     {STRING}
 
 /spatialDec
-----/decBins/unit  {String}
-----/decCorr/unit  {String}
+----/decBins/unit  {STRING}
+----/decCorr/unit  {STRING}
 
 /energyDec
-----/decBins/unit  {String}
-----/decCorr/unit  {String}
+----/decBins/unit  {STRING}
+----/decCorr/unit  {STRING}
 ```
 
 *******
