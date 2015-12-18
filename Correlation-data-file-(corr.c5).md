@@ -4,7 +4,7 @@
 
 Data structure
 --------------
-As what "hierarchical" implies, an HDF5 file contains a root Group `/`, in which there may be several Datasets and even other groups that contains more datasets and groups. In addition, datasets and groups can have Attributes attached to them as some meta data to represent their properties.
+As what "hierarchical" implies, an HDF5 file contains a root Group `/`, in which there may be several Datasets and even other groups that contains more datasets and groups. In addition, datasets and groups can have Attributes attached to them as some meta data to represent the properties of data, such as temperature, pressure, ... etc.
 
 Below shows an overview of the data structure of `corr.c5`
 
