@@ -89,7 +89,7 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   _e.g._ NaCl system with 18 NaCl: `/numMol` = [18, 18]
 
 - `/timeLags`:  
-  Correlation time axis. It is an one-dimensional array of length `maxlag + 1`. The `+1` comes from the zero time lag. `/timelag` is generated with the following Fortran codes:
+  Correlation time axis. It is a one-dimensional array of length `maxlag + 1`. The `+1` comes from the zero time lag. `/timeLags` is generated with the following Fortran code
   ```fortran
   timeLags = [ (dble(i), i = 0, maxLag) ] * timestep 
   ```
@@ -100,9 +100,13 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
   ![Imgur](./assets/tu2014-eq8.png)
 
 - `/spatialDec/decBins`:  
-  The pair distance axis for `/spatialDec/decCorr` and `/spatialDec/decPairCount`.
+   The ion-pair distance axis. The spatial `decBins` is generated with the following Fortran code
+  ```fortran
+    rBins = [ (i - 0.5d0, i = 1, num_rBin) ] * rBinWidth
+  ```
 
 - `/spatialDec/decCorr`:  
+  The spatial-decomposed velocity correlation.
 
 - `/spatialDec/decPairCount`:  
   Related to the pair distribution function
@@ -110,7 +114,14 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
 - `/spatialDec/decPairCount`:  
 ![Imgur](./assets/tu2014-eq14.png)
 
-Those equations are given in the [paper][Tu2014].
+  Those equations are given in the [paper][Tu2014].
+
+- `/energyDec/decBins`:  
+   The interaction energy axis. The energy `decBins` is generated as the points on a one-dimensional grid centered at the origin (zero energy).
+
+- `/energyDec/decCorr`:  
+  The energy-decomposed velocity correlation.
+
 
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
 
