@@ -51,10 +51,25 @@ Below shows an overview of the data structure of `corr.c5`. Datasets and Attribu
 The values in the brackets `{...}` describe the types and shapes of the Datasets/Attributes. The value in capital letters represents the type of the Dataset/Attribute; it may be a SCALAR or a STRING. The value in lower-case letters denotes the dimensions of the Dataset array. For example, `/nCorr {num_alltype, maxlag}` means `/nCorr` Dataset is a 2-dimensional array with the shape of `num_alltype` by `maxlag`.
 
 Explanation about the dimension values:
-- `num_moltype`: number of molecule types (or ionic species)
-- `num_pairtype`: number of molecule-pair types (or ion-pair types)
-- `num_alltype`: number of "all" types = `num_moltype` + `num_pairtype`
-- `num_decbins`: number of bins for the corresponding decomposition (spatial or energy)
+- `maxlag`:  
+  Maximum correlation time lag as described in [Using decond](wiki/Using-decond#optional-arguments).
+
+- `num_moltype`:  
+  number of molecule types (or ionic species)  
+  _e.g._ NaCl system: `num_moltype` = 2
+
+- `num_pairtype`:  
+  number of molecule-pair types (or ion-pair types)  
+  _e.g._ NaCl system: `num_pairtype` = 3 (Na-Na, Na-Cl, Cl-Cl)
+
+- `num_alltype`:  
+  number of "all" types = `num_moltype` + `num_pairtype`  
+  _e.g._ NaCl system: `num_alltype` = 5 (Na, Cl, Na-Na, Na-Cl, Cl-Cl)
+
+- `num_decbins`:  
+  Number of bins for the corresponding decomposition.  
+  (Distance bins for spatial decomposition, energy bins for energy decomposition)
+
 
 *******
 - `timeLags`: the correlation time axis for `nCorr` and `decCorr`
