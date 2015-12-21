@@ -1,0 +1,95 @@
+## `dec`
+```
+usage: dec [-h] {report,add,new,window,fit} ...
+
+Decond analysis tool, use subcommands to perform tasks
+
+optional arguments:
+  -h, --help            show this help message and exit
+
+subcommands:
+  dec subcommand -h for more specific help. Note that all the subcommands
+  will create new output instead of overwriting existing data
+
+  {report,add,new,window,fit}
+    new                 new decond analysis from corr.c5 data
+    add                 add corr.c5 data to existing decond.d5
+    fit                 change fit ranges of existing decond.d5
+    window              change binning window of existing decond.d5
+    report              show an overall report to standard output
+```
+
+## Subcommands
+
+### `new`
+```
+usage: dec new [-h] -f BEGIN END [-o OUT] corr [corr ...]
+
+positional arguments:
+  corr                  correlation data file. <corr.c5>
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -f BEGIN END, --fit BEGIN END
+                        fitting range in ps. Multiple ranges are allowed, ex.
+                        -f <b1> <e1> -f <b2> <e2> ...
+  -o OUT, --out OUT     output decond file, default <decond.d5>
+```
+
+### `add`
+```
+usage: dec add [-h] [-f BEGIN END] [-o OUT] decond corr [corr ...]
+
+positional arguments:
+  decond                decond analysis file. <decond.d5>
+  corr                  correlation data file. <corr.c5>
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -f BEGIN END, --fit BEGIN END
+                        fitting range in ps. Multiple ranges are allowed, ex.
+                        -f <b1> <e1> -f <b2> <e2> ...
+  -o OUT, --out OUT     output decond file, default <decond.d5>
+```
+
+### `fit`
+```
+usage: dec fit [-h] -f BEGIN END [-o OUT] decond
+
+positional arguments:
+  decond                decond analysis file. <decond.d5>
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -f BEGIN END, --fit BEGIN END
+                        fitting range in ps. Multiple ranges are allowed, ex.
+                        -f <b1> <e1> -f <b2> <e2> ...
+  -o OUT, --out OUT     output decond file, default <decond.d5>
+```
+
+### `window`
+```
+usage: dec window [-h] [-s WINDOW] [-e WINDOW] [-o OUT] decond
+
+positional arguments:
+  decond                decond analysis file. <decond.d5>
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -s WINDOW, --spatial WINDOW
+                        spatial window
+  -e WINDOW, --energy WINDOW
+                        energy window
+  -o OUT, --out OUT     output decond file, default <decond.d5>
+```
+
+### `report`
+```
+usage: dec report [-h] decond
+
+positional arguments:
+  decond      decond analysis file. <decond.d5>
+
+optional arguments:
+  -h, --help  show this help message and exit
+```
