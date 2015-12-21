@@ -1,4 +1,5 @@
 ## `dec`
+
 ```
 usage: dec [-h] {report,add,new,window,fit} ...
 
