@@ -1,1 +1,0 @@
-* [[decond.d5 | decond.d5]]
