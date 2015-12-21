@@ -15,12 +15,12 @@ Below shows an overview of the data structure of `corr.c5`. Datasets and Attribu
 /timeLags  {maxlag + 1}
 /nCorr     {num_alltype, maxlag + 1}
 
-/spatialDec
+/spatialDec/
 ----/decBins       {num_decbins}
 ----/decPairCount  {num_pairtype, num_decbins}
 ----/decCorr       {num_pairtype, num_decbins, maxlag + 1}
 
-/energyDec
+/energyDec/
 ----/decBins       {num_decbins}
 ----/decPairCount  {num_pairtype, num_decbins}
 ----/decCorr       {num_pairtype, num_decbins, maxlag + 1}
@@ -37,11 +37,11 @@ Below shows an overview of the data structure of `corr.c5`. Datasets and Attribu
 /timeLags/unit  {STRING}
 /nCorr/unit     {STRING}
 
-/spatialDec
+/spatialDec/
 ----/decBins/unit  {STRING}
 ----/decCorr/unit  {STRING}
 
-/energyDec
+/energyDec/
 ----/decBins/unit  {STRING}
 ----/decCorr/unit  {STRING}
 ```
