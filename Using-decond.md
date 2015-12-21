@@ -39,7 +39,7 @@ options:
 ### Necessary positional arguments
 `decond` takes three necessary positional arguments `<trrfile>`, `<logfile>` and `<numFrameToRead>`, which are the MD trajectory file, GROMACS log file, and the number of frames to read, respectively. They are followed by the last set of necessary arguments, which must be either `-pa ...` or `-pm ...`.
 
-`decond` needs to know the topology and charges of the system. There are two modes for this: automatic mode (`-pa`) and manual mode (`-pm`). They are mutually exclusive; only one can be given at a time. Each of them takes different set of arguments.
+`-pa` and `-pm` are the two modes for `decond` to read the topology and charges of the system. `-pa` means automatic mode, which reads the topology and charges from the given topology file automatically; `-pm` means manual mode, which reads only the charges from the user input commands and assumes the ions are monoatomic ions. They are mutually exclusive; only one can be given at a time. Each of them takes different set of arguments.
 
 - **-pa** `<topfile.top> <molecule1> <start_index1> [<molecule2> <start_index2>...]`  
   * In this mode, the program reads the topology file `<topfile.top>` for the number of molecules in the system and the mass and charge of each atom.  
