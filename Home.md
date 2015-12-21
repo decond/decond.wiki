@@ -120,6 +120,8 @@ When the input MD files are ready, one can start to run `decond`. `decond` reads
 
 One has to use `dec` through its five subcommands: `fit`, `window`, `new`, `add`, and `report`. Except `report`, all the other commands essentially read in `corr.c5` and/or `decond.d5` files and output new `decond.d5` file. Please read [[Using dec]] for the details.
 
+- [`dec new [-h] -f BEGIN END [-o OUT] corr [corr ...]`](Using dec#new)
+
 
 ### Visualize results
 
