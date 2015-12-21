@@ -116,9 +116,9 @@ When the input MD files are ready, one can start to run `decond`. `decond` reads
 
 
 ### Analyze with `dec`
-`corr.c5` contains the decomposed velocity correlation data, which have to be processed by `dec` to give the decomposed electrical conductivities. The default output name for the processed file is `decond.d5`. Please read [[Processed correlation data file (decond.d5)]] for the data format of `decond.d5`.
+`corr.c5` contains the decomposed velocity correlation data, which have to be processed by `dec` to give the decomposed electrical conductivities. The default output name for the resulting processed file is `decond.d5`. Please read [[Processed correlation data file (decond.d5)]] for the data format of `decond.d5`.
 
-One has to use `dec` with the five subcommands: `fit`, `window`, `new`, `add`, and `report`. Except `report`, all the other commands essentially read in `corr.c5` and/or `decond.d5` files and output new `decond.d5` file. Please read [[Using dec]] for the details, or click any of the commands below:
+One has to use `dec` with the five subcommands: `new`, `add`, `fit`, `window`, and `report`. Except `report`, all the other commands essentially read in `corr.c5` and/or `decond.d5` files and then output new `decond.d5` file. Please read [[Using dec]] for the details of the usage of each command, or click any of the commands below:
 
 - [`dec new`](Using dec#new): new decond analysis from corr.c5 data
 - [`dec add`](Using dec#add): add corr.c5 data to existing decond.d5
