@@ -116,8 +116,14 @@ When the input MD files are ready, one can start to run `decond`. `decond` reads
 
 
 ### Analyze with `dec`
-Starting from v0.4.0, the analyzing tools are unified to one `dec.py`, which is symbolic linked to `/bin/dec`. Type `dec --help` to see more details (`dec` needs to be in `$PATH`, of course).
+`corr.c5` contains the decomposed velocity correlation data, which have to be processed by `dec` to give the decomposed electrical conductivities. 
 
+`dec` has five subcommands:
+- `new`: new decond analysis from corr.c5 data
+- `add`: add corr.c5 data to existing decond.d5
+- `fit`: change fit ranges of existing decond.d5
+- `window`: change binning window of existing decond.d5
+- `report`: show an overall report to standard output
 
 ### Visualize results
 
