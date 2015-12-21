@@ -1,6 +1,6 @@
 Overview
 ==========
-Decond calculates the decomposed electrical conductivity of ionic systems by decomposing the [Green-Kubo formula](https://www.wikiwand.com/en/Green%E2%80%93Kubo_relations), as described in [J. Chem. Phys. 141, 044126 (2014)](http://dx.doi.org/10.1063/1.4890741). The time correlation functions of velocities of ions needed by the formula is provided by molecular dynamics simulations (MD). Currently only the trajectories from [GROMACS](http://www.gromacs.org/) are supported.
+Decond calculates the decomposed electrical conductivity of ionic systems by decomposing the [Green-Kubo formula](https://www.wikiwand.com/en/Green%E2%80%93Kubo_relations), as described in [J. Chem. Phys. 141, 044126 (2014)][Tu2014]. The time correlation functions of velocities of ions needed by the formula is provided by molecular dynamics simulations (MD). Currently only the trajectories from [GROMACS](http://www.gromacs.org/) are supported.
 
 The Decond package mainly consists of two parts:
 
@@ -79,7 +79,7 @@ Using
 Before running `decond`, one needs to prepare the necessary MD files for input. Currently, only MD files from GROMACS are supported.
 
 - Trajectory  
-  `decond` reads GROMACS `.trr` file for both positions and velocities. So don't forget to set both [nstxout][mdp_out] and [nstvout][mdp_out] when generating trajectories.
+  `decond` reads GROMACS `.trr` file for both positions and velocities. So don't forget to set both [nstxout][mdp_out] and [nstvout][mdp_out] when generating trajectories. Please refer to the paper [\[1\]][Tu2014] and [\[2\]][Tu2014a] for the details of MD procedures.
 
 [mdp_out]: http://manual.gromacs.org/online/mdp_opt.html#out
 
@@ -123,6 +123,9 @@ Starting from v0.4.0, the analyzing tools are unified to one `dec.py`, which is 
 
 Citing
 ==========
-Please cite the work with the following publications:
-- [J. Chem. Phys. 141, 044126 (2014)](http://dx.doi.org/10.1063/1.4890741)
-- [J. Chem. Phys. 141, 244507 (2014)](http://dx.doi.org/10.1063/1.4904382)
+Please cite the work with the following publications:  
+\[1\] [J. Chem. Phys. 141, 044126 (2014)][Tu2014]  
+\[2\] [J. Chem. Phys. 141, 244507 (2014)][Tu2014a]
+
+[Tu2014]: http://dx.doi.org/10.1063/1.4890741
+[Tu2014a]: http://dx.doi.org/10.1063/1.4904382
