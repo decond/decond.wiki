@@ -63,6 +63,7 @@ git clone https://github.com/decond/decond.git <Decond>
    ```shell
    dec -h
    ```
+   > `-h` means to show the help message of `dec`, which is used simply for testing purposes here
 
    Alternatively, without setting the `PATH`, one should run `dec` by its full path
    ```shell
