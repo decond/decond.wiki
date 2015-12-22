@@ -119,8 +119,9 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
   The "cross D". It is the fitted result of `/spatialDec/decDCesaro`, defined by Eq. (6) in the paper\[[2][Tu2014a]\]:  
   ![Imgur](./assets/tu2014a-eq6.png)  
 
+
 ### Reference:
-\[1\] [J. Chem. Phys. 141, 044126 (2014)][Tu2014]
+\[1\] [J. Chem. Phys. 141, 044126 (2014)][Tu2014]  
 \[2\] [J. Chem. Phys. 141, 244507 (2014)][Tu2014a]
 
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
