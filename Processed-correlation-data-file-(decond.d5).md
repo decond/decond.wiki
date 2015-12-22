@@ -92,7 +92,7 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
   Please refer to Section II. D. of the paper\[[1][Tu2014]\] for the theoretical details of "Cesàro fitting".
   
 - `/nDCesaro`:  
-  The Cesàro summation of `/nCorr`. It has the same dimensions as `/nCorr`.
+  The cumulative double integration of `/nCorr`. It will be used to perform "Cesàro fitting" and obtain `/nD`. It has the same dimensions as `/nCorr`.
 
 - `/nD`:  
   The fitted results of `/nDCesaro` with the fitting ranges of `/fit`. It is a 2-dimensional array of shape (`num_fit`, `num_alltype`). The results of the _i_ th row correspond to the _i_ th fitting range `/fit[i, :]`.
@@ -109,10 +109,19 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 - `/nDTotalCesaro`:  
   The summation of `/nDCesaro` over the 1st dimension (`num_alltype`) with the contributions from the cross-correlation terms counted as double.
 
-- `/nDTotal`:
+- `/nDTotal`:  
   The fitted result of `/nDTotalCesaro`. By multiplying `/nDTotal` with a factor similar to that for `/nD`, the total electrical conductivity is obtained.
 
+- `/spatialDec/decDCesaro`:  
+  The cumulative double integration of the spatially decomposed correlation data `/spatialDec/decCorr`. It will be used to perform the "Cesàro fitting" to obtain the "cross D" , _i.e._ `/decD`. It has the same dimensions as `/spatialDec/decCorr`.
+
+- `/spatialDec/decD`:  
+  The "cross D". It is the fitted result of `/spatialDec/decDCesaro`, defined by Eq. (6) in the paper\[[2][Tu2014a]\]:  
+  ![Imgur](./assets/tu2014a-eq6.png)  
 
 ### Reference:
-\[1\]: [J. Chem. Phys. 141, 044126 (2014)][Tu2014]
+\[1\] [J. Chem. Phys. 141, 044126 (2014)][Tu2014]
+\[2\] [J. Chem. Phys. 141, 244507 (2014)][Tu2014a]
+
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
+[Tu2014a]: http://dx.doi.org/10.1063/1.4904382
