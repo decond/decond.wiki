@@ -25,7 +25,7 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 /nDTotal            {num_fit}
 /nDTotal_err        {same as /nDTotal}
 
-/energyDec/
+/spatialDec/
 ----/decCorr_err       {same as /decCorr}
 ----/decPairCount_err  {same as /decPairCount}
 ----/decDCesaro        {num_pairtype, num_decbins, maxlag + 1}
@@ -33,7 +33,7 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 ----/decD              {num_fit, num_pairtype, num_decbins}
 ----/decD_err          {same as /decD}
 
-/spatialDec/
+/energyDec/
 ----/decCorr_err       {same as /decCorr}
 ----/decPairCount_err  {same as /decPairCount}
 ----/decDCesaro        {num_pairtype, num_decbins, maxlag + 1}
