@@ -28,17 +28,17 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 /energyDec/
 ----/decCorr_err       {same as /decCorr}
 ----/decPairCount_err  {same as /decPairCount}
-----/decDCesaro        {num_pairtype, decBins, maxlag + 1}
+----/decDCesaro        {num_pairtype, num_decbins, maxlag + 1}
 ----/decDCesaro_err    {same as /decDCesaro}
-----/decD              {num_fit, num_pairtype, decBins}
+----/decD              {num_fit, num_pairtype, num_decbins}
 ----/decD_err          {same as /decD}
 
 /spatialDec/
 ----/decCorr_err       {same as /decCorr}
 ----/decPairCount_err  {same as /decPairCount}
-----/decDCesaro        {num_pairtype, decBins, maxlag + 1}
+----/decDCesaro        {num_pairtype, num_decbins, maxlag + 1}
 ----/decDCesaro_err    {same as /decDCesaro}
-----/decD              {num_fit, num_pairtype, decBins}
+----/decD              {num_fit, num_pairtype, num_decbins}
 ----/decD_err          {same as /decD}
 ```
 
@@ -71,6 +71,8 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 - `num_fit`:  
   Number of fitting ranges specified through the `-f` option in the command [`dec new`](Using-dec#new), [`dec add`](Using-dec#new), and [`dec fit`](Using-dec#fit).
 
+- `maxlag`, `num_decbins`, `num_alltype`, `num_pairtype`:  
+  Please refer to [Correlation data file (corr.c5)](Correlation data file (corr.c5)#explaining-the-dimension-values).
 
 ### Explaining the Datasets:
 - `/volume`:  
