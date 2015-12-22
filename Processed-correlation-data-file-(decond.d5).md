@@ -1,4 +1,4 @@
-[`dec new`](Using dec#new) (and some other [`dec <command>`](Using dec#subcommands)) generates an output file default to be named as `decond.d5`. `decond.d5` can be understood as a "processed `corr.c5`", or an "extension of `corr.c5`". Since `decond.d5` is based on `corr.c5`, please read [[Correlation data file (corr.c5)]] first for understanding the basic data structure and notation.
+Some of the [`dec <command>`](Using dec#subcommands), such as [`dec new`](Using dec#new), generates an output file default to be named as `decond.d5`. `decond.d5` can be understood as a "processed `corr.c5`", or an "extension of `corr.c5`". Since `decond.d5` is based on `corr.c5`, please read [[Correlation data file (corr.c5)]] first for understanding the basic data structure and notation.
 
 Data structure
 --------------
