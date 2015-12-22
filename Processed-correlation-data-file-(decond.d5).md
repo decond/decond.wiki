@@ -88,6 +88,17 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
   ```
   Please refer to Section II. D. of the paper\[[1][Tu2014]\] for the theoretical details of "Cesàro fitting".
   
+- `/nDCesaro`:  
+  The Cesàro summation of `/nCorr`. It has the same dimensions as `/nCorr`.
+
+- `/nD`:  
+  The fitted results of `/nDCesaro` with the fitting ranges of `/fit`. It is a 2-dimensional array of shape (`num_fit`, `num_alltype`). The results of the _i_ th row correspond to the _i_ th fitting range `/fit[i, :]`.
+
+  `nD` is the time integration of Eq. (7) and (8) in the paper\[[1][Tu2014]\]:  
+  ![Imgur](./assets/tu2014-eq7.png)  
+  ![Imgur](./assets/tu2014-eq8.png)  
+  with the integration limits being 0 to the end of the fitting range. The value is evaluated though the "Cesàro fitting" process described in Section II. D. of the paper\[[1][Tu2014]\].
+
 
 ### Reference:
 \[1\]: [J. Chem. Phys. 141, 044126 (2014)][Tu2014]
