@@ -69,7 +69,7 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 
 ### Explaining the dimension values:
 - `num_fit`:  
-  Number of fitting ranges. They are specified through the `-f` option of the [`dec <command>`](Using dec).
+  Number of fitting ranges. The fitting ranges are specified through the `-f` option of the [`dec <command>`](Using dec).
 
 - `maxlag`, `num_decbins`, `num_alltype`, `num_pairtype`, `STRING`:  
   Please refer to [Correlation data file (corr.c5)](Correlation data file (corr.c5)#explaining-the-dimension-values).
@@ -86,4 +86,9 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
   [ [60.0, 80.0],
     [80.0, 100.0] ]
   ```
+  Please refer to Section II. D. of the paper\[[1][Tu2014]\] for the theoretical details of the fitting process.
   
+
+### Reference:
+\[1\]: [J. Chem. Phys. 141, 044126 (2014)][Tu2014]
+[Tu2014]: http://dx.doi.org/10.1063/1.4890741
