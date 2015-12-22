@@ -68,8 +68,8 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 
 
 ### Explaining the dimension values:
-- `maxlag`:  
-  Maximum correlation time lag as described in [Using decond](Using-decond#optional-arguments).
+- `num_fit`:  
+  Number of fitting ranges specified in the command [`dec new`](Using-dec#new), [`dec add`](Using-dec#new), and [`dec fit`](Using-dec#fit).
 
 
 ### Explaining the Datasets:
