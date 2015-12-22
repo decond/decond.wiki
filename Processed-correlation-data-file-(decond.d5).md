@@ -9,48 +9,58 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 ### Dataset
 ```
 /numSample   {SCALAR}
-/volume_err  {SCALAR}
+/volume_err  {same as /volume}
 
 /fit  {num_fit, 2}
 
-/nCorr_err
+/nCorr_err  {same as /nCorr}
 
-/nDCesaro
-/nDCesaro_err
-/nD  [fit.size, nDCesaro.shape[0]]
-/nD_err
+/nDCesaro      {num_alltype, maxlag + 1}
+/nDCesaro_err  {same as /nDCesaro}
+/nD            {num_fit, num_alltype}
+/nD_err        {same as /nD}
 
-/nDTotalCesaro
-/nDTotalCesaro_err
-/nDTotal [fit.size]
-/nDTotal_err
+/nDTotalCesaro      {maxlag + 1}
+/nDTotalCesaro_err  {same as /nDTotalCesaro}
+/nDTotal            {num_fit}
+/nDTotal_err        {same as /nDTotal}
 
-/spatialDec
-/energyDec
---/decCorr_err
---/decPairCount_err
---/decDCesaro [type, decBins]
---/decDCesaro_err
---/decD  [fit.size, decDCesaro.shape[0], [1]]
---/decD_err
+/energyDec/
+----/decCorr_err       {same as /decCorr}
+----/decPairCount_err  {same as /decPairCount}
+----/decDCesaro        {num_pairtype, decBins, maxlag + 1}
+----/decDCesaro_err    {same as /decDCesaro}
+----/decD              {num_fit, num_pairtype, decBins}
+----/decD_err          {same as /decD}
+
+/spatialDec/
+----/decCorr_err       {same as /decCorr}
+----/decPairCount_err  {same as /decPairCount}
+----/decDCesaro        {num_pairtype, decBins, maxlag + 1}
+----/decDCesaro_err    {same as /decDCesaro}
+----/decD              {num_fit, num_pairtype, decBins}
+----/decD_err          {same as /decD}
 ```
 
 
 ### Attribute
 ```
-/type = "DecondFile"
+/type  {STRING: "DecondFile"}
 
-/fit/unit
+/fit/unit  {STRING}
 
-/nDCesaro/unit
-/nD/unit
+/nDCesaro/unit  {STRING}
+/nD/unit        {STRING}
 
-/nDTotalCesaro/unit
-/nDTotal/unit
+/nDTotalCesaro/unit  {STRING}
+/nDTotal/unit        {STRING}
 
-/spatialDec
-/energyDec
---/decDCesaro/unit
---/decD/unit
+/spatialDec/
+----/decDCesaro/unit  {STRING}
+----/decD/unit        {STRING}
+
+/energyDec/
+----/decDCesaro/unit  {STRING}
+----/decD/unit        {STRING}
 ```
 
