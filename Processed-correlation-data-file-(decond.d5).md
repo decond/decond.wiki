@@ -76,8 +76,11 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 
 
 ### Explaining the Datasets:
+- `/numSample`:  
+  The correlation data in `decond.d5` are the averages of the data in one or more `corr.c5`. `/numSample` is the number that records how many `corr.c5` have been averaged in this `decond.d5`.
+
 - `/<dataset>_err`:  
-  Each Dataset that ends in `_err` is the [standard error](http://www.wikiwand.com/en/Standard_error) of the corresponding Dataset. Thus the corresponding `/<dataset>` and `/<dataset>_err` have the same dimensions.
+  Each Dataset that ends in `_err` is the [standard error](http://www.wikiwand.com/en/Standard_error) of the corresponding Dataset. Thus the corresponding `/<dataset>` and `/<dataset>_err` have the same dimensions. When `/numSample` is 1, the values in `/<dataset>_err` will be `NaN`.
 
 - `/fit`:  
   A 2-dimensional array of shape (`num_fit`, 2) storing the beginnings and endings of the fitting ranges.  
