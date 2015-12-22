@@ -97,7 +97,7 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
   `nD` is the time integration of Eq. (7) and (8) in the paper\[[1][Tu2014]\]:  
   ![Imgur](./assets/tu2014-eq7.png)  
   ![Imgur](./assets/tu2014-eq8.png)  
-  with the integration limits being 0 to the end of the fitting range. The value is evaluated though the "Cesàro fitting" process described in Section II. D. of the paper\[[1][Tu2014]\].
+  with the integration limits being 0 to the end of the fitting range. The value is evaluated though the "Cesàro fitting" described in Section II. D. of the paper\[[1][Tu2014]\].
 
 
 ### Reference:
