@@ -123,10 +123,10 @@ When the input MD files are ready, one can start to run `decond`. `decond` reads
 
 One has to use `dec` with the five subcommands: `new`, `add`, `fit`, `window`, and `report`. Except `report`, all the other commands essentially read in `corr.c5` and/or `decond.d5` files and then output new `decond.d5` file. Please read [[Using dec]] for the usage of each command, or click any of the commands below:
 
-- [`dec new`](Using dec#new): new decond analysis from corr.c5 data
-- [`dec add`](Using dec#add): add corr.c5 data to existing decond.d5
-- [`dec fit`](Using dec#fit): change fit ranges of existing decond.d5
-- [`dec window`](Using dec#window): change binning window of existing decond.d5
+- [`dec new`](Using dec#new): new decond analysis from `corr.c5` data
+- [`dec add`](Using dec#add): add `corr.c5` data to existing `decond.d5`
+- [`dec fit`](Using dec#fit): change fit ranges of existing `decond.d5`
+- [`dec window`](Using dec#window): change binning window of existing `decond.d5`
 - [`dec report`](Using dec#report): show an overall report to standard output
 
 
