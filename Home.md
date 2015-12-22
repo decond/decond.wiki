@@ -9,7 +9,8 @@ The Decond package mainly consists of two parts:
 
 In addition, several Python scripts (`plot-*.py`) that demonstrate how to read and plot the analysis results are included. Users can create their own plotting scripts based on these examples.
 
-> Throughout the wiki, "decond" will refer to the Fortran binary `decond`, while "Decond" will refer to the whole Decond package including `decond` and `dec`.
+> Throughout the wiki, "decond" will refer to the Fortran binary `decond`, while "Decond" will refer to the whole Decond project including `decond` and `dec`.
+
 
 Installing
 ==========
@@ -26,6 +27,7 @@ Or if you know [Git](https://git-scm.com/), you can simply run `git clone` to cl
 ```shell
 git clone https://github.com/decond/decond.git <Decond>
 ```
+
 
 ### Compile the Fortran binary `decond`
 1. Prepare the dependent libraries
@@ -73,6 +75,7 @@ git clone https://github.com/decond/decond.git <Decond>
    ```shell
    python3 <Decond>/bin/dec -h
    ```
+
 
 Using
 ==========
@@ -135,6 +138,7 @@ Citing
 Please cite the work with the following publications:  
 \[1\] [J. Chem. Phys. 141, 044126 (2014)][Tu2014]  
 \[2\] [J. Chem. Phys. 141, 244507 (2014)][Tu2014a]
+
 
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
 [Tu2014a]: http://dx.doi.org/10.1063/1.4904382
