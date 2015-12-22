@@ -122,7 +122,7 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 - `/energyDec/decDCesaro`:  
   Similar to `/spatialDec/decDCesaro` but with the energy decomposition scheme.
 
-- `/energyDec/decD`:
+- `/energyDec/decD`:  
   Similar to `/spatialDec/decD` but with the energy decomposition scheme.
 
 
