@@ -110,7 +110,8 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
   The summation of `/nDCesaro` over the 1st dimension (`num_alltype`) with the contributions from the cross-correlation terms counted as double.
 
 - `/nDTotal`:
-  They are 
+  The fitted result of `/nDTotalCesaro`. By multiplying `/nDTotal` with a factor similar to that for `/nD`, the total electrical conductivity is obtained.
+
 
 ### Reference:
 \[1\]: [J. Chem. Phys. 141, 044126 (2014)][Tu2014]
