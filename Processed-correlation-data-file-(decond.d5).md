@@ -75,6 +75,12 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
   Please refer to [Correlation data file (corr.c5)](Correlation data file (corr.c5)#explaining-the-dimension-values).
 
 ### Explaining the Datasets:
+- `/<dataset>_err`:  
+  Each Dataset that ends in `_err` is the [standard error](http://www.wikiwand.com/en/Standard_error) of the corresponding Dataset.
+
+- `/numSample`:
+  The correlation data in `decond.d5` are the averages of the data in one or more `corr.c5`. The Dataset `/numSample` records how many `corr.c5` have been averaged in this `decond.d5`.
+
 - `/volume`:  
   The volume of the simulation unit cell.
   
