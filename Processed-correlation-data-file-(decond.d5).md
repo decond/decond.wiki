@@ -69,7 +69,7 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 
 ### Explaining the dimension values:
 - `num_fit`:  
-  Number of fitting ranges. They are specified through the `-f` option in the command [`dec new`](Using-dec#new), [`dec add`](Using-dec#new), and [`dec fit`](Using-dec#fit).
+  Number of fitting ranges. They are specified through the `-f` option of the [`dec <command>`](Using dec).
 
 - `maxlag`, `num_decbins`, `num_alltype`, `num_pairtype`, `STRING`:  
   Please refer to [Correlation data file (corr.c5)](Correlation data file (corr.c5)#explaining-the-dimension-values).
