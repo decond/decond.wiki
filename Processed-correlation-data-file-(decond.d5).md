@@ -6,7 +6,7 @@ Same as `corr.c5`, `decond.d5` is of [HDF5 format](http://www.hdfgroup.org/HDF5/
 
 Below shows only the Datasets and Attributes in `decond.d5` that do not appear in `corr.c5`.
 
-### Dataset
+### Datasets
 ```
 /numSample   {SCALAR}
 /volume_err  {same as /volume}
@@ -43,7 +43,7 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 ```
 
 
-### Attribute
+### Attributes
 ```
 /type  {STRING: "DecondFile"}
 
@@ -64,3 +64,15 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 ----/decD/unit        {STRING}
 ```
 
+*******
+
+
+### Explaining the dimension values:
+- `maxlag`:  
+  Maximum correlation time lag as described in [Using decond](Using-decond#optional-arguments).
+
+
+### Explaining the Datasets:
+- `/volume`:  
+  The volume of the simulation unit cell.
+  
