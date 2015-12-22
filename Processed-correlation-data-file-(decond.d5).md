@@ -102,6 +102,15 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
   ![Imgur](./assets/tu2014-eq8.png)  
   with the integration limits being 0 to the end of the fitting range. The value is evaluated though the "Cesàro fitting" described in Section II. D. of the paper\[[1][Tu2014]\].
 
+  By multiplying `nD` with the corresponding factor  
+  ![Imgur](./assets/nD2ec.png)  
+  the electrical conductivity contributed by each auto- and cross-correlation term is obtained.
+
+- `/nDTotalCesaro`:  
+  The summation of `/nDCesaro` over the 1st dimension (`num_alltype`) with the contributions from the cross-correlation terms counted as double.
+
+- `/nDTotal`:
+  They are 
 
 ### Reference:
 \[1\]: [J. Chem. Phys. 141, 044126 (2014)][Tu2014]
