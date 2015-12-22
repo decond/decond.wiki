@@ -69,7 +69,7 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 
 ### Explaining the dimension values:
 - `num_fit`:  
-  Number of fitting ranges specified through the `-f` option in the command [`dec new`](Using-dec#new), [`dec add`](Using-dec#new), and [`dec fit`](Using-dec#fit).
+  Number of fitting ranges. They are specified through the `-f` option in the command [`dec new`](Using-dec#new), [`dec add`](Using-dec#new), and [`dec fit`](Using-dec#fit).
 
 - `maxlag`, `num_decbins`, `num_alltype`, `num_pairtype`, `STRING`:  
   Please refer to [Correlation data file (corr.c5)](Correlation data file (corr.c5)#explaining-the-dimension-values).
@@ -79,9 +79,7 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
 - `/<dataset>_err`:  
   Each Dataset that ends in `_err` is the [standard error](http://www.wikiwand.com/en/Standard_error) of the corresponding Dataset. Thus the corresponding Dataset and Dataset_err have the same dimensions.
 
-- `/numSample`:  
-  The correlation data in `decond.d5` are the averages of the data in one or more `corr.c5`. `/numSample` is the number that records how many `corr.c5` have been averaged in this `decond.d5`.
+- `/fit`:  
+  Fitting ranges.
 
-- `/volume`:  
-  The volume of the simulation unit cell.
   
