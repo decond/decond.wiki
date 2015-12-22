@@ -1,4 +1,4 @@
-## `dec`
+# `dec`
 
 ```
 usage: dec [-h] {report,add,new,window,fit} ...
@@ -93,4 +93,25 @@ positional arguments:
 
 optional arguments:
   -h, --help  show this help message and exit
+```
+
+## Examples
+```
+dec new -f 60 80 -f 80 100 md[0-9]/corr.c5 -o decond-0-9.d5
+```
+
+```
+dec add decond-0-9.d5 md1[0-9]/corr.c5 -o decond-0-19.d5
+```
+
+```
+dec fit -f 50 100 -o decond-0-19-changefit.d5
+```
+
+```
+dec window -s 3 decond-0-19.d5 -o decond-0-19-s3.d5
+```
+
+```
+dec report decond-0-19.d5
 ```
