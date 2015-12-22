@@ -119,6 +119,12 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
   The "cross D". It is the fitted result of `/spatialDec/decDCesaro`, defined by Eq. (6) in the paper\[[2][Tu2014a]\]:  
   ![Imgur](./assets/tu2014a-eq6.png)  
 
+- `/energyDec/decDCesaro`:  
+  Similar to `/spatialDec/decDCesaro` but with the energy decomposition scheme.
+
+- `/energyDec/decD`:
+  Similar to `/spatialDec/decD` but with the energy decomposition scheme.
+
 
 ### Reference:
 \[1\] [J. Chem. Phys. 141, 044126 (2014)][Tu2014]  
