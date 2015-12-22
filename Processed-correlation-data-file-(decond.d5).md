@@ -86,7 +86,7 @@ Below shows only the Datasets and Attributes in `decond.d5` that do not appear i
   [ [60.0, 80.0],
     [80.0, 100.0] ]
   ```
-  Please refer to Section II. D. of the paper\[[1][Tu2014]\] for the theoretical details of the fitting process.
+  Please refer to Section II. D. of the paper\[[1][Tu2014]\] for the theoretical details of "Cesàro fitting".
   
 
 ### Reference:
