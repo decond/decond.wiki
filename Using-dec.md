@@ -1,5 +1,8 @@
 # `dec`
 
+`dec` is a Python script that wraps several subcommands: `new`, `add`, `fit`, `window`, and `report`. It is used to analyze the [`corr.c5`](Correlation data file (corr.c5)) files and to manipulate the [`decond.d5`](Processed correlation data file (decond.d5)) files.
+
+Typing `dec -h` shows the help message of `dec` itself:
 ```
 usage: dec [-h] {report,add,new,window,fit} ...
 
@@ -19,6 +22,9 @@ subcommands:
     window              change binning window of existing decond.d5
     report              show an overall report to standard output
 ```
+
+Typing `dec <subcommand> -h` shows the help message of the corresponding subcommand.
+
 
 ## Subcommands
 
