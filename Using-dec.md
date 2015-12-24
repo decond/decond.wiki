@@ -44,7 +44,11 @@ optional arguments:
   -o OUT, --out OUT     output decond file, default <decond.d5>
 ```
 
+The created `decond.d5` contains the averaged data of the given `corr.c5` files, as well as the Cesàro summed data and the fitted results.
+
+
 ### `add`
+Adds the given `corr.c5` file(s) to the existing data of the `decond.d5` and outputs the results to a new `decond.d5` file. Note that `dec` will refuse to overwrite any file, please ensure the input and output decond files have different filenames.
 ```
 usage: dec add [-h] [-f BEGIN END] [-o OUT] decond corr [corr ...]
 
