@@ -48,7 +48,7 @@ The created `decond.d5` contains the averaged data of the given `corr.c5` files,
 
 
 ### `add`
-Adds the given `corr.c5` file(s) to the existing data of the `decond.d5` and outputs the results to a new `decond.d5` file. Note that `dec` will refuse to overwrite any file, please ensure the input and output decond files have different filenames.
+Adds the given `corr.c5` file(s) to the existing data of the `decond.d5` and outputs the results to a new `decond.d5` file. One can choose to change the fitting ranges or not; the `-f` argument is optional. Note that `dec` will refuse to overwrite any file, please ensure the input and output decond files have different filenames.
 ```
 usage: dec add [-h] [-f BEGIN END] [-o OUT] decond corr [corr ...]
 
@@ -65,6 +65,7 @@ optional arguments:
 ```
 
 ### `fit`
+Changes the fitting ranges of the given `decond.d5` and outputs the results to a new `decond.d5`. Note that `dec` will refuse to overwrite any file, please ensure the input and output decond files have different filenames.
 ```
 usage: dec fit [-h] -f BEGIN END [-o OUT] decond
 
@@ -80,6 +81,7 @@ optional arguments:
 ```
 
 ### `window`
+Changes the decomposition window sizes of the given `decond.d5` and outputs the results to a new `decond.d5`. Note that `dec` will refuse to overwrite any file, please ensure the input and output decond files have different filenames.
 ```
 usage: dec window [-h] [-s WINDOW] [-e WINDOW] [-o OUT] decond
 
@@ -89,13 +91,16 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   -s WINDOW, --spatial WINDOW
-                        spatial window
+                        spatial window, default = 1.
   -e WINDOW, --energy WINDOW
-                        energy window
+                        energy window, default = 1.
   -o OUT, --out OUT     output decond file, default <decond.d5>
 ```
 
+`WINDOW` should be an integer, when being set the corresponding bin size (`-s` for spatial `-e` for energy) will be scaled by this factor.
+
 ### `report`
+Prints several numerical results of the given `decond.d5` to the standard output, including the diffusion constants, the total and decomposed electrical conductivities, and their standard errors. 
 ```
 usage: dec report [-h] decond
 
