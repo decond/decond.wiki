@@ -29,6 +29,7 @@ Typing `dec <subcommand> -h` shows the help message of the corresponding subcomm
 ## Subcommands
 
 ### `new`
+Creates a new `decond.d5` from the given `corr.c5` file(s) with the Cesàro fitting[\[1\]][Tu2014] ranges given by the `-f` option. Note that one can use `-f` option for multiple times in one command.
 ```
 usage: dec new [-h] -f BEGIN END [-o OUT] corr [corr ...]
 
@@ -121,3 +122,8 @@ dec window -s 3 decond-0-19.d5 -o decond-0-19-s3.d5
 ```
 dec report decond-0-19.d5
 ```
+
+## Reference:
+\[1\] [J. Chem. Phys. 141, 044126 (2014)][Tu2014]  
+
+[Tu2014]: http://dx.doi.org/10.1063/1.4890741
