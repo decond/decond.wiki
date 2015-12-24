@@ -133,6 +133,9 @@ One has to use `dec` with the five subcommands: `new`, `add`, `fit`, `window`, a
 ### Visualize results
 
 
+### Tutorial
+
+
 Citing
 ==========
 Please cite the work with the following publications:  
