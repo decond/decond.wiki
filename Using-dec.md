@@ -126,7 +126,7 @@ optional arguments:
    ```
    dec new -f 60 80 -f 80 100 md[01][0-9]/corr.c5 -o decond-0-19.d5
    ```
-   However, it will take longer time since `dec` has to process both the old and new data files.
+   However, this approach will take longer time since `dec` has to process both the old and new data files.
 
 3. Users may change the fitting range to (50 ps to 100 ps):  
    ```
@@ -137,8 +137,9 @@ optional arguments:
    ```
    dec window -s 3 decond-0-19.d5 -o decond-0-19-s3.d5
    ```
+   If the original spatial bin size is 0.1 nm, it will become 0.3 nm in the new `decond-0-19-s3.d5` file.
 
-5. To examine the diffusion constants and conductivities:
+5. To examine the diffusion constants and conductivities:  
    ```
    dec report decond-0-19.d5
    ```
