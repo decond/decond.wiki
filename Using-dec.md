@@ -133,11 +133,11 @@ optional arguments:
    dec fit -f 50 100 -o decond-0-19-changefit.d5
    ```
 
-4. Users may also change the data bin size windows:
+4. Users may also change the data bin size window:
    ```
    dec window -s 3 decond-0-19.d5 -o decond-0-19-s3.d5
    ```
-   If the original spatial bin size is 0.1 nm, it will become 0.3 nm in the new `decond-0-19-s3.d5` file.
+   If the original spatial bin size is 0.1 nm, it now becomes 0.3 nm in the new `decond-0-19-s3.d5` file.
 
 5. To examine the diffusion constants and conductivities:  
    ```
