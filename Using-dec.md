@@ -128,7 +128,7 @@ optional arguments:
    ```
    However, this approach will take longer time since `dec` has to process both the old and new data files.
 
-3. Users may change the fitting range to (50 ps to 100 ps):  
+3. Users may choose to change the fitting range later (50 ps to 100 ps in this case):  
    ```
    dec fit -f 50 100 -o decond-0-19-changefit.d5
    ```
