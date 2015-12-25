@@ -111,7 +111,7 @@ optional arguments:
   -h, --help  show this help message and exit
 ```
 
-## Use case example
+## Examples
 1. 10 MD simulations have been run and 10 `corr.c5` are obtained in the directories `md0`, `md1`, ... `md9`. One can now run `dec new` to create `decond.d5`. To avoid future name collision, one can name the output filename to `decond-0-9.d5`. The following command also sets two fitting ranges, one is from 60 ps to 80 ps and the other from 80 ps to 100 ps.  
    ```
    dec new -f 60 80 -f 80 100 md[0-9]/corr.c5 -o decond-0-9.d5
