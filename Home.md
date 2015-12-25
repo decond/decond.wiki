@@ -58,7 +58,7 @@ git clone https://github.com/decond/decond.git <Decond>
 
 3. To use `dec` more conveniently, one can set `dec` in the `PATH` by adding the following line to `~/.bashrc`:
    ```shell
-   export PATH=<Decond>/bin/dec:$PATH
+   export PATH=<Decond>/bin:$PATH
    ```
 
    Then `dec` can simply be run by
