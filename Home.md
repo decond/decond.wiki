@@ -135,50 +135,7 @@ The data in `decond.d5` can be visualized in several ways.
 
 1. Since `decond.d5` is just an HDF5 file, users can read and manipulate the HDF5 data through any [HDF5 tools](https://www.hdfgroup.org/products/hdf5_tools/toolsbycat.html) or programming interfaces ([C, C++, Fortran](https://www.hdfgroup.org/HDF5/doc/RM/RM_H5Front.html), [Java](https://www.hdfgroup.org/products/java/JNI/jhi5/index.html), or [Python](http://www.h5py.org/) ... etc.) they like. Thus plot the data with any tool that the users are familiar with.
 
-2. If the users are not familiar with HDF5 format, they can choose to use the Python plotting scripts that are included in Decond. Currently, the following scripts are included in the [`<Decond>/python/plot/`](https://github.com/decond/decond/tree/master/python/plot) directory:
-   * [`plot-corr.py`](https://github.com/decond/decond/blob/master/python/plot/plot-corr.py):  
-     plots [`/nCorr`](Correlation-data-file-(corr.c5)#explaining-the-datasets) data, that is Fig. 2 of the paper [\[1\]][Tu2014].
-
-   * [`plot-rdf-D-ecdec.py`](https://github.com/decond/decond/blob/master/python/plot/plot-rdf-D-ecdec.py):  
-     plots Fig. 1 of the paper [\[1\]][Tu2014].
-
-   * [`plot-sdcorr.py`](https://github.com/decond/decond/blob/master/python/plot/plot-sdcorr.py):  
-     plots [`/spatialDec/decCorr`](Correlation-data-file-(corr.c5)#explaining-the-datasets), that is Fig. 3 of the paper [\[2\]][Tu2014a].
-
-   * [`plot-edf-D-ecdec.py`](https://github.com/decond/decond/blob/master/python/plot/plot-edf-D-ecdec.py):  
-     plots the figure that is similar to Fig. 1 in the paper [\[1\]][Tu2014] but with energy decomposition.
-
-   * [`plot-edcorr.py`](https://github.com/decond/decond/blob/master/python/plot/plot-edcorr.py):  
-     plots [`/energyDec/decCorr`](Correlation-data-file-(corr.c5)#explaining-the-datasets), that is the figure similar to Fig. 3 in the paper [\[2\]][Tu2014a] but with energy decomposition.
-
-   Users are suggested to use these scripts (`plot-*.py`) with the following steps:
-
-   1. Read the help message and check the available options for the script  
-      ```
-      plot-*.py -h
-      ```
-
-   2. Provide the appropriate data file and plot the figure with the default settings 
-      ```
-      plot-*.py <corr.c5 or decond.d5>
-      ```
-      The output `.eps` files at this step may look weird; users have to do some customization in the next step.
-
-   3. Examine the output `.eps` files to have an idea about the data ranges and then modify the plotting script accordingly. In the script, a code block has been marked for the user, for example, at line 20 of [`plot-corr.py`](https://github.com/decond/decond/blob/master/python/plot/plot-corr.py#L20):  
-      ```python
-      # ======= basic customization ==========
-      if (args.custom):
-          label = ['cation', 'anion']
-          color = ['b', 'g', 'b', 'r', 'g']
-          xmax = 3
-      # ======================================
-      ``` 
-      This block is the starting place for the users to do some basic customization, such as the plotting label, color, and axis range. The scripts utilize the Python package [Matplotlib](http://matplotlib.org/). Thus users may do more advanced modification by referring to the [Matplotlib documents](http://matplotlib.org/devdocs/contents.html).
-
-   4. After the customization, run the script again with the option `-c`, which tells the script to plot the data with the conditions provided in the `# ======= basic customization ==========` code block
-      ```
-      plot-*.py <corr.c5 or decond.d5> -c
-      ```
+2. If the users are not familiar with HDF5 format, they can choose to use the plotting Python scripts that are included in Decond. Please read [[Using plotting scripts]] for details.
 
 
 Tutorial
