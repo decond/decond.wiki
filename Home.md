@@ -17,9 +17,9 @@ Installing
 ### Download the package
 Download the latest Decond from https://github.com/decond/decond/releases and extract the files to the directory where you want Decond to be installed, let's call the directory `<Decond>`. For example,
 ```
-wget https://github.com/decond/decond/archive/v0.4.2.tar.gz
-tar -zxvf v0.4.2
-mv decond-0.4.2/* <Decond>/
+wget https://github.com/decond/decond/archive/v0.4.3.tar.gz
+tar -zxvf v0.4.3
+mv decond-0.4.3/* <Decond>/
 ```
 > Note that `<Decond>` should be replaced with the real directory path that the user chose, such as `$HOME/Decond`.
 
