@@ -162,7 +162,7 @@ The data in `decond.d5` can be visualized in several ways.
       ```
       plot-*.py <corr.c5 or decond.d5>
       ```
-      The output `.eps` files at this step may look weird, users have to do some customization in the next step.
+      The output `.eps` files at this step may look weird; users have to do some customization in the next step.
 
    3. Examine the output `.eps` files to have an idea about the data ranges and then modify the plotting script accordingly. In the script, a code block has been marked for the user, for example, at line 20 of [`plot-corr.py`](https://github.com/decond/decond/blob/master/python/plot/plot-corr.py#L20):  
       ```python
