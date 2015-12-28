@@ -131,6 +131,16 @@ One has to use `dec` with the five subcommands: `new`, `add`, `fit`, `window`, a
 
 
 ### Visualize results
+The data in `decond.d5` can be visualized in several ways.
+
+1. Since `decond.d5` is just an HDF5 file, users can read and manipulate the HDF5 data through any [HDF5 tools](https://www.hdfgroup.org/products/hdf5_tools/toolsbycat.html) or programming interfaces ([C, C++, Fortran](https://www.hdfgroup.org/HDF5/doc/RM/RM_H5Front.html), [Java](https://www.hdfgroup.org/products/java/JNI/jhi5/index.html), or [Python](http://www.h5py.org/) ... etc.) they like. Thus plot the data with any tool that the users are familiar with.
+
+2. If the users are not familiar with HDF5 format, they can choose to use the Python plotting scripts that are included in Decond. Currently, the following scripts are included in the [`<Decond>/python/plot/`](https://github.com/decond/decond/tree/master/python/plot) directory:
+   * [`plot-corr.py`](https://github.com/decond/decond/blob/master/python/plot/plot-corr.py)
+   * [`plot-rdf-D-ecdec.py`](https://github.com/decond/decond/blob/master/python/plot/plot-rdf-D-ecdec.py)
+   * [`plot-sdcorr.py`](https://github.com/decond/decond/blob/master/python/plot/plot-sdcorr.py)
+   * [`plot-edf-D-ecdec.py`](https://github.com/decond/decond/blob/master/python/plot/plot-edf-D-ecdec.py)
+   * [`plot-edcorr.py`](https://github.com/decond/decond/blob/master/python/plot/plot-edcorr.py)
 
 
 Tutorial
