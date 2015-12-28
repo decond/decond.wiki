@@ -73,7 +73,7 @@ git clone https://github.com/decond/decond.git <Decond>
    ```
    or if Python 3 is not in the `PATH`,
    ```shell
-   python3 <Decond>/bin/dec -h
+   <path/to/python3> <Decond>/bin/dec -h
    ```
 
 
