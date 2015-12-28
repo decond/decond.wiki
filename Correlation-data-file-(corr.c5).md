@@ -46,7 +46,7 @@ Below shows an overview of the data structure of `corr.c5`. Datasets and Attribu
 ----/decCorr/unit  {STRING}
 ```
 
-The values in the brackets `{...}` describe the types and shapes of the Datasets/Attributes. The value in capital letters represents the type ; it may be a SCALAR or a STRING. The value in lower-case letters denotes the dimensions of the Dataset array. For example, `/nCorr {num_alltype, maxlag}` means `/nCorr` Dataset is a 2-dimensional array with the shape of (`num_alltype`, `maxlag`).
+The values in the brackets `{...}` describe the types and shapes of the Datasets/Attributes. The value in capital letters represents the type; it may be a SCALAR or a STRING. The value in lower-case letters denotes the dimensions of the Dataset array. For example, `/nCorr {num_alltype, maxlag}` means `/nCorr` Dataset is a 2-dimensional array with the shape of (`num_alltype`, `maxlag`).
 > Note that the dimensions are listed in [row-major order](https://www.wikiwand.com/en/Row-major_order) as in C language.
 
 The `unit` attribute stores the string of unit for the corresponding Dataset. For example, `/volume/unit` may have the string `"nm$^3$"` to represent the unit of `volume` is cubic nanometer.
