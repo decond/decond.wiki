@@ -7,7 +7,7 @@ The Decond package mainly consists of two parts:
 1. A Fortran binary (`decond`) that reads in an MD trajectory and outputs the decomposed velocity correlation.
 2. A Python script (`dec`) that reads in the decomposed velocity correlation and outputs the analysis results.
 
-In addition, several Python scripts (`plot-*.py`) that demonstrate how to read and plot the analysis results are included. Users can create their own plotting scripts based on these examples.
+In addition, several Python scripts (in the `python/plot/` directory) that demonstrate how to read and plot the analysis results are included. Users can create their own plotting scripts based on these examples.
 
 > Throughout the wiki, "decond" will refer to the Fortran binary `decond`, while "Decond" will refer to the whole Decond project including `decond` and `dec`.
 
