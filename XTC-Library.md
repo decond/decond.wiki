@@ -6,9 +6,9 @@ Decond provides a slightly customized version of [XTC Library](http://www.gromac
 
 2. Configure
    ```
-   ./configure --prefix=$HOME/local F77=ifort CC=icc
+   ./configure --prefix=$HOME/local F77=ifort CC=icc CXX=icpc
    ```
-   Please adjust the arguments of `prefix`, `F77`, and `CC` accordingly.  
+   Please adjust the arguments of `prefix`, `F77`, `CC`, and `CXX` accordingly.  
    Hint: `./configure --help` would show all available options.  
    For FX10:
    ```
