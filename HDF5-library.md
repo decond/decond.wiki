@@ -9,7 +9,7 @@ If the server does not have PHDF5 installed already, users have to install it. O
 
 3. Configure
    ```
-   ./configure --prefix=$HOME/local --enable-fortran --enable-hl --enable-parallel CC=mpicc FC=mpif90
+   ./configure --prefix=$HOME/local --enable-fortran --enable-hl --enable-parallel CC=mpiicc FC=mpiifort
    ```
    Please adjust the arguments of `prefix`, `CC`, and `FC` accordingly. Note that `CC` and `FC` must be MPI compilers.
 
