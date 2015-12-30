@@ -32,7 +32,7 @@ git clone https://github.com/decond/decond.git <Decond>
 ### Compile the Fortran binary `decond`
 1. Prepare the dependent libraries
    - Customized XTC library  
-     It is included at `<Decond>/fortran/lib/xdrfile-1.1.4-d`. ([[Details...|XTC Library]])
+     The source is included at `<Decond>/fortran/lib/xdrfile-1.1.4-d`. ([[Details...|XTC Library]])
 
    - Parallel [HDF5 library](https://www.hdfgroup.org/HDF5/)  
      It may already be available on your system. ([[Details...|HDF5 library]])
