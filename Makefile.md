@@ -4,7 +4,7 @@ Currently, users have to manually modify the [Makefile](https://github.com/decon
 # ===== Essential modification =====
 FC = ifort
 H5PFC = h5pfc
-FCMPI = mpiifort
+FCMPI = mpiifort   # FCMPI must be the same compiler that was used to compile h5pfc
 MODFLAG = -module  # -module for Intel ifort, -J for GNU gfortran, -M for Fujitsu frt
 
 ## XTC Library
