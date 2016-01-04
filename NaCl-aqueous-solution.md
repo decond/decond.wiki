@@ -78,11 +78,11 @@ Energy Minimization
 1. Create a sub-directory for energy minimization
 
    ```shell
-   mkdir ~/nacl-tutorial/0-mi
-   cd ~/nacl-tutorial/0-mi
+   mkdir ~/nacl-tutorial/0-em
+   cd ~/nacl-tutorial/0-em
    ```
 
-2. Create `mi.mdp`
+2. Create `em.mdp`
    ```
    integrator = steep
    nsteps     = 10000
@@ -104,14 +104,14 @@ Energy Minimization
    ```
    > Read the [manual](http://manual.gromacs.org/documentation/5.1.1/user-guide/mdp-options.html) for details about `mdp` file
 
-3. Get `mi.tpr`
+3. Get `em.tpr`
    ```
-   gmx_d grompp -f mi.mdp -c ../prep/solution.gro -p ../prep/solution.top -o mi.tpr
+   gmx_d grompp -f em.mdp -c ../prep/solution.gro -p ../prep/solution.top -o em.tpr
    ```
    Read the output of `grompp` carefully. See if there is any Warning or Note that needs to be taken care of.
 
 
-4. Create `run_mi.sh`
+4. Create `run_em.sh`
 
    ```shell
    #PBS -l nodes=1:ppn=12
@@ -128,8 +128,7 @@ Energy Minimization
    mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE
    ```
 
-5. Submit `run_mi.sh`
+5. Submit `run_em.sh`
    ```
-   qsub run_mi.sh
+   qsub run_em.sh
    ```
-
