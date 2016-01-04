@@ -115,7 +115,7 @@ Energy Minimization
 
    ```shell
    #PBS -l nodes=1:ppn=12
-   #PBS -N mi
+   #PBS -N em
 
    cd $PBS_O_WORKDIR
    NPROCS=`wc -l <$PBS_NODEFILE`
@@ -123,7 +123,7 @@ Energy Minimization
    GMDIR=$HOME/local/gromacs-5.1.1/bin
    MDRUN=$GMDIR/mdrun_mpi_d
 
-   STAGE=mi
+   STAGE=em
 
    mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE
    ```
