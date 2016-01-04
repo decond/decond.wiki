@@ -82,5 +82,34 @@ Energy Minimization
    cd ~/nacl-tutorial/0-mi
    ```
 
+2. Create `mi.mdp`
+   ```
+   integrator = steep
+   nsteps     = 10000
 
-Follow the [manual](http://manual.gromacs.org/online/mdp_opt.html) to create an mdp file
+   cutoff-scheme = Verlet
+   ns_type       = grid
+   pbc           = xyz
+
+   coulombtype      = PME
+   coulomb-modifier = Potential-shift-Verlet
+   rcoulomb         = 1.2
+
+   vdwtype      = Cut-off
+   vdw-modifier = Potential-shift-Verlet
+   rvdw         = 1.2
+   DispCorr     = no
+
+   constraints = hbonds
+   ```
+   > Read the [manual](http://manual.gromacs.org/documentation/5.1.1/user-guide/mdp-options.html) for details about `mdp` file
+
+3. Get `mi.tpr`
+   ```
+   gmx_d grompp -f mi.mdp -c ../prep/solution.gro -p ../prep/solution.top -o mi.tpr
+   ```
+   Read the output of `grompp` carefully. See if there is any Warning or Note that needs to be taken care of.
+
+
+
+
