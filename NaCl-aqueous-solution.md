@@ -1,0 +1,86 @@
+In this tutorial, NaCl aqueous solution with 18 NaCl and 1000 water molecules will be used as demonstration.
+
+
+Preparing the system
+====================
+1. Create a working directory
+
+   ```shell
+   mkdir ~/nacl-tutorial
+   ```
+
+2. Create a sub-directory for preparing the NaCl solution system
+
+   ```shell
+   mkdir ~/nacl-tutorial/prep
+   cd ~/nacl-tutorial/prep
+   ```
+
+3. Get `water.gro`  
+   Create a box of water solvent with 1036 water molecules (36 water molecules will be replaced with Na and Cl ions later) by the [`gmx-solvate`](http://manual.gromacs.org/programs/gmx-solvate.html) command
+
+   ```
+   gmx_d solvate -box 3.2 3.2 3.2 -o water.gro -maxsol 1036
+   ```
+
+   > The box size `3.2` is determined by trial and error so that the box can contain more than 1036 water molecules.
+
+
+4. Get `water.top`
+   ```
+   gmx_d pdb2gmx -f water.gro -p water.top
+   ```
+   When prompted, choose `AMBER99` and then `TIP3P`.
+
+4. Make `water.mdp`  
+   Create a file `water.mdp` containing only the following line
+   ```
+   integrator = steep
+   ```
+
+5. Get `water.tpr`  
+   Run `gmx-grompp` to obtain the `tpr` file
+   ```
+   gmx_d grompp -f water.mdp -c water.gro -p water.top -o water.tpr
+   ```
+
+6. Get `solution.gro`
+   ```
+   gmx_d genion -s water.tpr -np 18 -pname NA -nn 18 -nname CL -o solution.gro -p water.top
+   ```
+   When prompted, select the `SOL` group.
+
+7. Rename `water.top` to `solution.top`  
+   In the previous step, `gmx-genion` has modified `water.top` for us to include the ions. We can simply rename the water topology and use it for the solution system.
+
+   ```
+   mv water.top solution.top
+   ```
+
+8. Enlarge cell box to avoid atom collision  
+   If we use `vmd` and then type `pbc box` to look at the simulation box, we may find that some water molecules are out of box, which may cause problems later. The simplest solution is to enlarge the box by modifying the last line of `solution.gro` from
+   ```
+      3.20000   3.20000   3.20000
+   ```
+   to, say,
+   ```
+      3.60000   3.60000   3.60000
+   ```
+
+   > How much to enlarge is quite arbitrary. Trail and error is our faithful friend. Just remember the goal here is to avoid the system [blowing up](http://www.gromacs.org/Documentation/Terminology/Blowing_Up).
+
+
+Now, we have finished preparing the system and obtained the `solution.gro` and `solution.top`.
+
+
+Energy Minimization
+============
+1. Create a sub-directory for energy minimization
+
+   ```shell
+   mkdir ~/nacl-tutorial/0-mi
+   cd ~/nacl-tutorial/0-mi
+   ```
+
+
+Follow the [manual](http://manual.gromacs.org/online/mdp_opt.html) to create an mdp file
