@@ -1,4 +1,4 @@
-In this tutorial, NaCl aqueous solution with 18 NaCl and 1000 water molecules will be used as demonstration.
+In this tutorial, we will use the NaCl aqueous solution with 18 NaCl and 1000 water molecules for demonstration.
 
 
 Preparing the system
