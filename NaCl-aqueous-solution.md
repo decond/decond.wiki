@@ -111,5 +111,25 @@ Energy Minimization
    Read the output of `grompp` carefully. See if there is any Warning or Note that needs to be taken care of.
 
 
+4. Create `run_mi.sh`
 
+   ```shell
+   #PBS -l nodes=1:ppn=12
+   #PBS -N mi
+
+   cd $PBS_O_WORKDIR
+   NPROCS=`wc -l <$PBS_NODEFILE`
+
+   GMDIR=$HOME/local/gromacs-5.1.1/bin
+   MDRUN=$GMDIR/mdrun_mpi_d
+
+   STAGE=mi
+
+   mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE
+   ```
+
+5. Submit `run_mi.sh`
+   ```
+   qsub run_mi.sh
+   ```
 
