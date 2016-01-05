@@ -238,7 +238,7 @@ You should now have the [checkpoint file](http://manual.gromacs.org/documentatio
 ========================
 Two phases are needed for this stage; each with different methods of pressure coupling.
 
-### Berendsen barostat
+### 3-1. Berendsen barostat
 Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-guide/mdp-options.html#mdp-value-pcoupl=Berendsen) first since the system pressure is still far from equilibrium.
 
 1. Create a sub-directory for _NPT_ equilibration
@@ -310,4 +310,4 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
    mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE   
    ```
 
-### Parrinello-Rahman barostat
+### 3-2. Parrinello-Rahman barostat
