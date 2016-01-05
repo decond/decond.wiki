@@ -7,7 +7,9 @@ In this tutorial, 1 _m_ NaCl aqueous solution (18 NaCl and 1000 water molecules)
 * [2. Equilibration - _NVT_](#2-equilibration---nvt)
 
 * [3. Equilibration - _NPT_](#3-equilibration---npt)
+
   - [3-1. Berendsen barostat](#3-1-berendsen-barostat)
+
   - [3-2. Parrinello-Rahman barostat](#3-2-parrinello-rahman-barostat)
 
 
