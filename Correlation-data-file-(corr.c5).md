@@ -94,8 +94,8 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
 
 - `/nCorr`:  
   Two-dimensional array of shape (`num_alltype`, `maxlag + 1`), in which both the auto-correlation and cross-correlation are stored. The letter `n` in `nCorr` is there to remind the user that the correlation here is actually the SUM of the correlations of each ionic species/species-pair, as described in Eq. (7) and (8) in the paper\[[1][Tu2014]\]:  
-  ![Imgur](./assets/tu2014-eq7.png)  
-  ![Imgur](./assets/tu2014-eq8.png)
+  ![tu2014-eq7](./assets/tu2014-eq7.png)  
+  ![tu2014-eq8](./assets/tu2014-eq8.png)
 
 - `/spatialDec/decBins`:  
    The ion-pair distance axis. The spatial `decBins` is generated with the following Fortran code
@@ -105,16 +105,16 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
 
 - `/spatialDec/decCorr`:  
   The spatially decomposed velocity correlation.  
-  ![Imgur](./assets/tu2014-eq14.png)
+  ![tu2014-eq14](./assets/tu2014-eq14.png)
 
 - `/spatialDec/decPairCount`:  
   Spatial `decPairCount` is the counting of the number of ion pairs separated by the given distances, defined as  
-  ![Imgur](./assets/def-decpaircount.png)
+  ![def-decpaircount](./assets/def-decpaircount.png)
 
   By comparing `decPairCount` with the pair distribution function defined by Eq. (13) in the paper\[[1][Tu2014]\]  
-  ![Imgur](./assets/tu2014-eq13.png)  
+  ![tu2014-eq13](./assets/tu2014-eq13.png)  
   we can see the pair distribution function is related to the `decPairCount` by the equation  
-  ![Imgur](./assets/rel-pairdf-decpaircount.png)
+  ![rel-pairdf-decpaircount](./assets/rel-pairdf-decpaircount.png)
 
 - `/energyDec/decBins`:  
    The interaction energy axis. The energy `decBins` is generated as the points on a one-dimensional grid centered at the origin (zero energy).
