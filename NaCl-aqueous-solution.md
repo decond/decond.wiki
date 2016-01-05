@@ -1,5 +1,6 @@
 In this tutorial, 1 _m_ NaCl aqueous solution (18 NaCl and 1000 water molecules) will be used for demonstration with GROMACS 5.1.x. 
 
+The tutorial is divided to several stages:  
 [0. Preparing the system](#0-preparing-the-system)  
 [1. Energy minimization](#1-energy-minimization)  
 [2. Equilibration - _NVT_](#2-equilibration---nvt)  
