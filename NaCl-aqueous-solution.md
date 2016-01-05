@@ -416,7 +416,7 @@ In this phase, we work under the same directory as in phase 3-1.
 
 3. Create `run_eq-npt-par.sh`
 
-   ```
+   ```shell
    #PBS -l nodes=1:ppn=12
    #PBS -N eq-npt-par
    
