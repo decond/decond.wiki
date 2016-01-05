@@ -285,11 +285,13 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
 
    The `tcoupl` must be changed to `v-rescale` otherwise `gmx-grompp` would give a warning.
 
-3. Get `eq-nvt.tpr`
+3. Get `eq-npt-ber-0.tpr`
 
    ```
-   gmx_d grompp -f eq-npt-ber.mdp -c ../2-eq-nvt/eq-nvt.tpr -t ../2-eq-nvt/eq-nvt.cpt -p ../0-prep/solution.top -o eq-npt-ber.tpr
+   gmx_d grompp -f eq-npt-ber.mdp -c ../2-eq-nvt/eq-nvt.tpr -t ../2-eq-nvt/eq-nvt.cpt -p ../0-prep/solution.top -o eq-npt-ber-0.tpr
    ```
+
+   > The reason that there is `-0` appended in the `tpr` filename is that, there may need several runs before the system reaches a desired state, so the appended index gives us the flexibility in the naming for future runs.
 
 4. Create `run_eq-npt-ber.sh`
 
