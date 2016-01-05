@@ -283,7 +283,7 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
    gen-vel = no
    ```
 
-   The `tcoupl` must be changed to `v-rescale` otherwise `gmx-grompp` would give a warning.
+   > The `tcoupl` must be changed from `nose-hoover` to `v-rescale` here, otherwise `gmx-grompp` would give a warning.
 
 3. Get `eq-npt-ber-0.tpr`
 
@@ -295,7 +295,7 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
 
 4. Create `run_eq-npt-ber.sh`
 
-   ```
+   ```shell
    #PBS -l nodes=1:ppn=12
    #PBS -N eq-npt-ber
    
