@@ -334,23 +334,23 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
 6. Check `eq-npt-ber-0.log`  
    See if the job finished successfully.
 
-7. Check if the pressure has reached a stable state  
-   Use `gmx-energy` to extract the pressure data  
+7. Check if the volume has reached a stable state  
+   Use `gmx-energy` to extract the volume data  
    ```
    gmx_d energy -f eq-npt-ber-0.edr
    ```
-   Select `Pressure` when prompted and press `Enter` two times. A file called `energy.xvg` will appear. Examine the `energy.xvg` by a text editor or even better by [`xmgrace`](http://plasma-gate.weizmann.ac.il/Grace/) which plots the data visually
+   Select `Volume` when prompted and press `Enter` two times. A file called `energy.xvg` will appear. Examine the `energy.xvg` by a text editor or even better by [`xmgrace`](http://plasma-gate.weizmann.ac.il/Grace/) which plots the data visually
    ```
    xmgrace energy.xvg
    ```
    and you may see something like this  
-   ![nacl-eq-npt-ber-pressure](./assets/nacl-eq-npt-ber-pressure.png)
+   ![nacl-eq-npt-ber-pressure](./assets/nacl-eq-npt-ber-volume.png)
 
-   This picture shows that the pressure is rather stable. There is no ascending nor descending trend. So we can skip the next step and proceed to the next stage.
+   This picture shows that the volume has become stable. There is no ascending nor descending trend. So we can skip the next step and proceed to the next phase 3-2.
 
    > X-window is needed when using `xmgrace`
 
-8. If the pressure exhibit a trend that is either increasing or decreasing, you may need to run one or more `eq-npt-ber` runs by repeating the steps below:
+8. If the volume exhibits a trend that is either increasing or decreasing, you may need to run one or more `eq-npt-ber` runs by repeating the steps below:
 
    1. You may choose to use the same `eq-npt-ber.mdp` or modify its `nsteps` to run longer or shorter.
 
@@ -366,3 +366,48 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
 
 
 ### 3-2. Parrinello-Rahman barostat
+In this phase, we work under the same directory as in phase 3-1.
+
+1. Create `eq-npt-par.mdp`
+   ```
+   integrator = md
+   dt         = 0.002  ;2 fs
+   nsteps     = 500000  ;1 ns
+
+   cutoff-scheme = Verlet
+   ns_type       = grid
+   pbc           = xyz
+
+   coulombtype      = PME
+   coulomb-modifier = Potential-shift-Verlet
+   rcoulomb         = 1.2
+
+   vdwtype      = Cut-off
+   vdw-modifier = Potential-shift-Verlet
+   rvdw         = 1.2
+   DispCorr     = no
+
+   constraints = hbonds
+
+   tcoupl  = nose-hoover
+   tau-t   = 1.0
+   ref-t   = 298
+   tc-grps = System
+
+   pcoupl          = Parrinello-Rahman
+   tau-p           = 1.0
+   ref-p           = 1.0
+   compressibility = 4.5e-5
+
+   gen-vel = no
+   ```
+
+   > Change only `tcoupl = nose-hoover` and `pcoupl = Parrinello-Rahman`
+
+2. Get `eq-npt-par-0.tpr`
+
+   ```
+   gmx_d grompp -f eq-npt-par.mdp -c ../0-prep/solution.gro -t ./eq-npt-ber-0.cpt -p ../0-prep/solution.top -o eq-npt-par-0.tpr
+   ```
+   > Note that the `cpt` file used in `-t` option should be the last one from the `eq-npt-ber` runs if you have multiple `eq-npt-ber-*.cpt` files.
+
