@@ -1,5 +1,7 @@
 In this tutorial, 1 _m_ NaCl aqueous solution (18 NaCl and 1000 water molecules) will be used for demonstration with GROMACS 5.1.x. 
 
+[0. Preparing the system](#0. Preparing the system)
+
 0. Preparing the system
 ====================
 In this preparation stage, the goal is to obtain the `.gro` (initial configuration) and `.top` (forcefield) files for the system. If these files are already available to you, you can skip to the next stage.
