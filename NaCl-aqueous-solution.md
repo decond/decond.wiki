@@ -1,15 +1,16 @@
-In this tutorial, we will use the NaCl aqueous solution with 18 NaCl and 1000 water molecules for demonstration.
-
+In this tutorial, 1 _m_ NaCl aqueous solution (18 NaCl and 1000 water molecules) will be used for demonstration with GROMACS 5.1.x. 
 
 Preparing the system
 ====================
+In this preparation stage, the goal is to obtain the `.gro` (initial configuration) and `.top` (forcefield) files for the system. If these files are already available to you, you can skip to the next stage.
+
 1. Create a working directory
 
    ```shell
    mkdir ~/nacl-tutorial
    ```
 
-2. Create a sub-directory for preparing the NaCl solution system
+2. Create a sub-directory for system preparation
 
    ```shell
    mkdir ~/nacl-tutorial/prep
@@ -17,16 +18,17 @@ Preparing the system
    ```
 
 3. Get `water.gro`  
-   Create a box of water solvent with 1036 water molecules (36 water molecules will be replaced with Na and Cl ions later) by the [`gmx-solvate`](http://manual.gromacs.org/programs/gmx-solvate.html) command
+   Create a box of water solvent with 1036 water molecules (36 of them will be replaced with Na and Cl ions later) by the [`gmx-solvate`](http://manual.gromacs.org/programs/gmx-solvate.html) command
 
    ```
    gmx_d solvate -box 3.2 3.2 3.2 -o water.gro -maxsol 1036
    ```
 
-   > The box size `3.2` is determined by trial and error so that the box can contain more than 1036 water molecules.
+   > The box size `3.2` is determined by trial and error so that the box can contain more than 1036 water molecules; the maximum water number is limited by the `-maxsol` option.
 
 
-4. Get `water.top`
+4. Get `water.top`  
+   Using `gmx-pdb2gmx` to generate the forcefield topology for water
    ```
    gmx_d pdb2gmx -f water.gro -p water.top
    ```
