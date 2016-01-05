@@ -71,12 +71,11 @@ In this preparation stage, the goal is to obtain the `.gro` (initial configurati
 
    > How much to enlarge is quite arbitrary. Trail and error is our faithful friend. Just remember the goal here is to avoid the system [blowing up](http://www.gromacs.org/Documentation/Terminology/Blowing_Up). If something goes wrong later when doing energy minimization or equilibration, try to come back here and enlarge the system more.
 
-
 Now, we have finished preparing the system and obtained the `solution.gro` and `solution.top`.
 
 
 Energy Minimization
-============
+===================
 1. Create a sub-directory for energy minimization
 
    ```shell
@@ -136,3 +135,24 @@ Energy Minimization
    ```
    qsub run_em.sh
    ```
+
+6. Read the log file `em.log` to see if the job finished correctly. You should see something like this:
+   ```
+   $ tail em.log
+    PME 3D-FFT            12    1       9794       0.115          9.143   0.6
+    PME 3D-FFT Comm.      12    1      19588       0.124          9.935   0.7
+    PME solve Elec        12    1       4897       0.115          9.151   0.6
+   -----------------------------------------------------------------------------
+
+                  Core t (s)   Wall t (s)        (%)
+          Time:      227.661       19.046     1195.3
+                  (steps/hour)
+   Performance:       925600.4
+   Finished mdrun on rank 0 Mon Jan  4 20:32:37 2016
+   ```
+
+   And you should obtain the trajectory file `em.trr`, which will be used as the initial configuration for the next stage.
+
+
+Equilibration - _NVT_
+===================
