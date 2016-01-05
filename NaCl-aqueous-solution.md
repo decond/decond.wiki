@@ -85,6 +85,7 @@ Energy Minimization
    ```
 
 2. Create `em.mdp`
+
    ```
    integrator = steep
    nsteps     = 10000
@@ -129,6 +130,7 @@ Energy Minimization
 
    mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE
    ```
+   > You may have to modify the job script to suit your machine
 
 5. Submit `run_em.sh`
    ```
