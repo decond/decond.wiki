@@ -2,6 +2,8 @@ In this tutorial, 1 _m_ NaCl aqueous solution (18 NaCl and 1000 water molecules)
 
 [0. Preparing the system](#0-preparing-the-system)  
 [1. Energy minimization](#1-energy-minimization)
+[2. Equilibration - _NVT_](#2-equilibration-nvt)
+[3. Equilibration - _NPT_](#3-equilibration-npt)
 
 
 0. Preparing the system
