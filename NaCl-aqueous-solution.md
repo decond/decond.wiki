@@ -1,6 +1,6 @@
 In this tutorial, 1 _m_ NaCl aqueous solution (18 NaCl and 1000 water molecules) will be used for demonstration with GROMACS 5.1.x. 
 
-Preparing the system
+0. Preparing the system
 ====================
 In this preparation stage, the goal is to obtain the `.gro` (initial configuration) and `.top` (forcefield) files for the system. If these files are already available to you, you can skip to the next stage.
 
@@ -74,7 +74,7 @@ In this preparation stage, the goal is to obtain the `.gro` (initial configurati
 Now, we have finished preparing the system and obtained the `solution.gro` and `solution.top`.
 
 
-Energy Minimization
+1. Energy Minimization
 ===================
 1. Create a sub-directory for energy minimization
 
@@ -154,7 +154,7 @@ Energy Minimization
 You should now have obtained the trajectory file `em.trr`, which will be used as the initial configuration for the next stage.
 
 
-Equilibration - _NVT_
+2. Equilibration - _NVT_
 ===================
 1. Create a sub-directory for _NVT_ equilibration
 
