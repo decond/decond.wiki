@@ -219,7 +219,7 @@ Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fi
 3. Get `eq-nvt.tpr`
 
    ```
-   gmx_d grompp -f eq-nvt.mdp -c ../1-em/em.tpr -t ../1-em/em.trr -p ../0-prep/solution.top -o eq-nvt.tpr
+   gmx_d grompp -f eq-nvt.mdp -c ../0-prep/solution.gro -t ../1-em/em.trr -p ../0-prep/solution.top -o eq-nvt.tpr
    ```
 
 4. Create `run_eq-nvt.sh`
@@ -304,7 +304,7 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
 3. Get `eq-npt-ber-0.tpr`
 
    ```
-   gmx_d grompp -f eq-npt-ber.mdp -c ../2-eq-nvt/eq-nvt.tpr -t ../2-eq-nvt/eq-nvt.cpt -p ../0-prep/solution.top -o eq-npt-ber-0.tpr
+   gmx_d grompp -f eq-npt-ber.mdp -c ../0-prep/solution.gro -t ../2-eq-nvt/eq-nvt.cpt -p ../0-prep/solution.top -o eq-npt-ber-0.tpr
    ```
 
    > The reason that there is `-0` appended in the `tpr` filename is that, there may need several runs before the system reaches a desired state, so the appended index gives us the flexibility in the naming for future runs.
@@ -346,9 +346,23 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
    and you may see something like this  
    ![nacl-eq-npt-ber-pressure](./assets/nacl-eq-npt-ber-pressure.png)
 
-   This picture shows that the pressure is rather stable. There is no ascending nor descending trend.
+   This picture shows that the pressure is rather stable. There is no ascending nor descending trend. So we can skip the next step and proceed to the next stage.
 
    > X-window is needed when using `xmgrace`
+
+8. If the pressure exhibit a trend that is either increasing or decreasing, you may need to run one or more `eq-npt-ber` runs by repeating the steps below:
+
+   1. You may choose to use the same `eq-npt-ber.mdp` or modify its `nsteps` to run longer or shorter.
+
+   2. Get `eq-npt-ber-1.tpr` (or `eq-npt-ber-<i>.tpr`) by reading the previous `eq-npt-ber-0.cpt` (or `eq-npt-ber-<i-1>.tpr`)
+
+      ```
+      gmx_d grompp -f eq-npt-ber.mdp -c ../0-prep/solution.gro -t ../3-eq-npt/eq-npt-ber-0.cpt -p ../0-prep/solution.top -o eq-npt-ber-1.tpr
+      ```
+
+   3. Modify the `STAGE` variable in `run_eq-npt-ber.sh` and submit the job script.
+
+   4. Repeat Step 6. and 7. to see if more `eq-npt-ber` runs are needed.
 
 
 ### 3-2. Parrinello-Rahman barostat
