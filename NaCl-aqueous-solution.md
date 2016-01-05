@@ -205,7 +205,7 @@ Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fi
 
 3. Create `run_eq-nvt.sh`
 
-   ```
+   ```shell
    #PBS -l nodes=1:ppn=12
    #PBS -N eq-nvt
 
@@ -219,3 +219,16 @@ Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fi
 
    mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE
    ```
+
+4. Submit `run_eq-nvt.sh`  
+   `qsub run_eq-nvt.sh`
+
+5. Check `eq-nvt.log` if the job finished successfully.
+
+You should now have the [checkpoint file](http://manual.gromacs.org/documentation/5.1.1/user-guide/file-formats.html?highlight=cpt%20file#cpt) `eq-nvt.cpt`, which will be used as the initial configuration in the next stage.
+
+
+3. Equilibration - _NPT_
+========================
+
+
