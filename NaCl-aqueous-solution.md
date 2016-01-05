@@ -343,8 +343,10 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
    ```
    xmgrace energy.xvg
    ```
-   and you may see this  
+   and you may see something like this  
    ![nacl-eq-npt-ber-pressure](./assets/nacl-eq-npt-ber-pressure.png)
+
+   This picture shows that the pressure is rather stable. There is no ascending nor descending trend.
 
    > X-window is needed when using `xmgrace`
 
