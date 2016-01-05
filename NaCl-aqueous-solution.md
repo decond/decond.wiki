@@ -90,19 +90,17 @@ Now, we have finished preparing the system and obtained the `solution.gro` and `
    nsteps     = 10000
 
    cutoff-scheme = Verlet
-   ns_type    = grid
-   pbc        = xyz
+   ns_type       = grid
+   pbc           = xyz
 
-   coulombtype = PME-Switch
+   coulombtype      = PME
    coulomb-modifier = Potential-shift-Verlet
-   rcoulomb-switch = 1.15
-   rcoulomb    = 1.2
+   rcoulomb         = 1.2
 
-   vdwtype     = Cut-off
-   vdw-modifier = Potential-switch
-   rvdw-switch = 1.15
-   rvdw        = 1.2
-   DispCorr    = no
+   vdwtype      = Cut-off
+   vdw-modifier = Potential-shift-Verlet
+   rvdw         = 1.2
+   DispCorr     = no
 
    constraints = hbonds
    ```
@@ -175,17 +173,17 @@ Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fi
    nsteps     = 100000  ;100 ps
    
    cutoff-scheme = Verlet
-   ns_type    = grid
-   pbc        = xyz
+   ns_type       = grid
+   pbc           = xyz
    
-   coulombtype = PME
+   coulombtype      = PME
    coulomb-modifier = Potential-shift-Verlet
-   rcoulomb    = 1.2
+   rcoulomb         = 1.2
    
-   vdwtype     = Cut-off
+   vdwtype      = Cut-off
    vdw-modifier = Potential-shift-Verlet
-   rvdw        = 1.2
-   DispCorr    = no
+   rvdw         = 1.2
+   DispCorr     = no
    
    constraints = hbonds
    
@@ -194,16 +192,24 @@ Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fi
    ref-t   = 298
    tc-grps = System
    
-   pcoupl      = no
-   tau_p       = 1.0
-   ref_p       = 1.0
+   pcoupl          = no
+   tau_p           = 1.0
+   ref_p           = 1.0
    compressibility = 4.5e-5
    
-   gen_vel     = yes
-   gen_temp    = 298
+   gen_vel  = yes
+   gen_temp = 298
    ```
 
-3. Create `run_eq-nvt.sh`
+   Use small timestep (1 fs) for the initial run of the un-equilibrated system.
+
+3. Get `eq-nvt.tpr`
+
+   ```
+   gmx_d grompp -f eq-nvt.mdp -c ../1-em/em.tpr -t ../1-em/em.trr -p ../0-prep/solution.top -o eq-nvt.tpr
+   ```
+
+4. Create `run_eq-nvt.sh`
 
    ```shell
    #PBS -l nodes=1:ppn=12
@@ -220,15 +226,86 @@ Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fi
    mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE
    ```
 
-4. Submit `run_eq-nvt.sh`  
+5. Submit `run_eq-nvt.sh`  
    `qsub run_eq-nvt.sh`
 
-5. Check `eq-nvt.log` if the job finished successfully.
+6. Check `eq-nvt.log` if the job finished successfully.
 
 You should now have the [checkpoint file](http://manual.gromacs.org/documentation/5.1.1/user-guide/file-formats.html?highlight=cpt%20file#cpt) `eq-nvt.cpt`, which will be used as the initial configuration in the next stage.
 
 
 3. Equilibration - _NPT_
 ========================
+Two phases are needed for this stage; each with different methods of pressure coupling.
 
+### Berendsen barostat
+Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-guide/mdp-options.html#mdp-value-pcoupl=Berendsen) first since the system pressure is still far from equilibrium.
 
+1. Create a sub-directory for _NPT_ equilibration
+
+   ```shell
+   mkdir ~/nacl-tutorial/3-eq-npt
+   cd ~/nacl-tutorial/3-eq-npt
+   ```
+
+2. Create `eq-npt-ber.mdp`  
+
+   ```
+   integrator = md
+   dt         = 0.002  ;2 fs
+   nsteps     = 500000  ;1 ns
+   
+   cutoff-scheme = Verlet
+   ns_type    = grid
+   pbc        = xyz
+   
+   coulombtype      = PME
+   coulomb-modifier = Potential-shift-Verlet
+   rcoulomb         = 1.2
+   
+   vdwtype      = Cut-off
+   vdw-modifier = Potential-shift-Verlet
+   rvdw         = 1.2
+   DispCorr     = no
+   
+   constraints = hbonds
+   
+   tcoupl  = v-rescale
+   tau-t   = 1.0
+   ref-t   = 298
+   tc-grps = System
+   
+   pcoupl          = Berendsen
+   tau-p           = 1.0
+   ref-p           = 1.0
+   compressibility = 4.5e-5
+   
+   gen-vel = no
+   ```
+
+   The `tcoupl` must be changed to `v-rescale` otherwise `gmx-grompp` would give a warning.
+
+3. Get `eq-nvt.tpr`
+
+   ```
+   gmx_d grompp -f eq-npt-ber.mdp -c ../2-eq-nvt/eq-nvt.tpr -t ../2-eq-nvt/eq-nvt.cpt -p ../0-prep/solution.top -o eq-npt-ber.tpr
+   ```
+
+4. Create `run_eq-npt-ber.sh`
+
+   ```
+   #PBS -l nodes=1:ppn=12
+   #PBS -N eq-npt-ber
+   
+   cd $PBS_O_WORKDIR
+   NPROCS=`wc -l <$PBS_NODEFILE`
+   
+   GMDIR=$HOME/local/gromacs-5.1.1/bin
+   MDRUN=$GMDIR/mdrun_mpi_d
+   
+   STAGE=eq-npt-ber
+   
+   mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE   
+   ```
+
+### Parrinello-Rahman barostat
