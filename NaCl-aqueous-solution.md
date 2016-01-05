@@ -13,8 +13,8 @@ In this preparation stage, the goal is to obtain the `.gro` (initial configurati
 2. Create a sub-directory for system preparation
 
    ```shell
-   mkdir ~/nacl-tutorial/prep
-   cd ~/nacl-tutorial/prep
+   mkdir ~/nacl-tutorial/0-prep
+   cd ~/nacl-tutorial/0-prep
    ```
 
 3. Get `water.gro`  
@@ -79,8 +79,8 @@ Energy Minimization
 1. Create a sub-directory for energy minimization
 
    ```shell
-   mkdir ~/nacl-tutorial/0-em
-   cd ~/nacl-tutorial/0-em
+   mkdir ~/nacl-tutorial/1-em
+   cd ~/nacl-tutorial/1-em
    ```
 
 2. Create `em.mdp`
@@ -108,7 +108,7 @@ Energy Minimization
 
 3. Get `em.tpr`
    ```
-   gmx_d grompp -f em.mdp -c ../prep/solution.gro -p ../prep/solution.top -o em.tpr
+   gmx_d grompp -f em.mdp -c ../0-prep/solution.gro -p ../0-prep/solution.top -o em.tpr
    ```
    Read the output of `grompp` carefully. See if there is any Warning or Note that needs to be taken care of.
 
@@ -151,8 +151,14 @@ Energy Minimization
    Finished mdrun on rank 0 Mon Jan  4 20:32:37 2016
    ```
 
-   And you should obtain the trajectory file `em.trr`, which will be used as the initial configuration for the next stage.
+You should now have obtained the trajectory file `em.trr`, which will be used as the initial configuration for the next stage.
 
 
 Equilibration - _NVT_
 ===================
+1. Create a sub-directory for _NVT_ equilibration
+
+   ```shell
+   mkdir ~/nacl-tutorial/1-em
+   cd ~/nacl-tutorial/1-em
+   ```
