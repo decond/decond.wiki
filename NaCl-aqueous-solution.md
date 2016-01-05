@@ -104,7 +104,8 @@ Now, we have finished preparing the system and obtained the `solution.gro` and `
    rvdw        = 1.2
    DispCorr    = no
 
-   constraints = hbonds   ```
+   constraints = hbonds
+   ```
    > Read the [manual](http://manual.gromacs.org/documentation/5.1.1/user-guide/mdp-options.html) for details about `mdp` file
 
 3. Get `em.tpr`
