@@ -158,9 +158,64 @@ You should now have obtained the trajectory file `em.trr`, which will be used as
 
 2. Equilibration - _NVT_
 ===================
+Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fill the space more evenly.
+
 1. Create a sub-directory for _NVT_ equilibration
 
    ```shell
    mkdir ~/nacl-tutorial/2-eq-nvt
    cd ~/nacl-tutorial/2-eq-nvt
+   ```
+
+2. Create `eq-nvt.mdp`
+
+   ```
+   integrator = md
+   dt         = 0.001  ;1 fs
+   nsteps     = 100000  ;100 ps
+   
+   cutoff-scheme = Verlet
+   ns_type    = grid
+   pbc        = xyz
+   
+   coulombtype = PME
+   coulomb-modifier = Potential-shift-Verlet
+   rcoulomb    = 1.2
+   
+   vdwtype     = Cut-off
+   vdw-modifier = Potential-shift-Verlet
+   rvdw        = 1.2
+   DispCorr    = no
+   
+   constraints = hbonds
+   
+   tcoupl  = nose-hoover
+   tau-t   = 1.0
+   ref-t   = 298
+   tc-grps = System
+   
+   pcoupl      = no
+   tau_p       = 1.0
+   ref_p       = 1.0
+   compressibility = 4.5e-5
+   
+   gen_vel     = yes
+   gen_temp    = 298
+   ```
+
+3. Create `run_eq-nvt.sh`
+
+   ```
+   #PBS -l nodes=1:ppn=12
+   #PBS -N eq-nvt
+
+   cd $PBS_O_WORKDIR
+   NPROCS=`wc -l <$PBS_NODEFILE`
+
+   GMDIR=$HOME/local/gromacs-5.1.1/bin
+   MDRUN=$GMDIR/mdrun_mpi_d
+
+   STAGE=eq-nvt
+
+   mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE
    ```
