@@ -74,7 +74,7 @@ In this preparation stage, the goal is to obtain the `.gro` (initial configurati
 Now, we have finished preparing the system and obtained the `solution.gro` and `solution.top`.
 
 
-1. Energy Minimization
+1. Energy minimization
 ===================
 1. Create a sub-directory for energy minimization
 
