@@ -236,16 +236,19 @@ Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fi
    ```
 
 5. Submit `run_eq-nvt.sh`  
-   `qsub run_eq-nvt.sh`
+   ```
+   qsub run_eq-nvt.sh
+   ```
 
-6. Check `eq-nvt.log` if the job finished successfully.
+6. Check `eq-nvt.log`
+   See if the job finished successfully.
 
 You should now have the [checkpoint file](http://manual.gromacs.org/documentation/5.1.1/user-guide/file-formats.html?highlight=cpt%20file#cpt) `eq-nvt.cpt`, which will be used as the initial configuration in the next stage.
 
 
 3. Equilibration - _NPT_
 ========================
-Two phases are needed for this stage; each with different methods of pressure coupling.
+Two phases are needed for this stage, each with different methods of pressure coupling.
 
 ### 3-1. Berendsen barostat
 Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-guide/mdp-options.html#mdp-value-pcoupl=Berendsen) first since the system pressure is still far from equilibrium.
@@ -318,5 +321,28 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
    
    mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE   
    ```
+
+5. Submit `run_eq-npt-ber-0.sh`  
+   ```
+   qsub run_eq-npt-ber-0.sh
+   ```
+
+6. Check `eq-npt-ber-0.log`  
+   See if the job finished successfully.
+
+7. Check if the pressure has reached a stable state  
+   Use `gmx-energy` to extract the pressure data  
+   ```
+   gmx_d energy -f eq-npt-ber-0.edr
+   ```
+   Select `Pressure` when prompted and press `Enter` two times. A file called `energy.xvg` will appear. Examine the `energy.xvg` by a text editor or even better by [`xmgrace`](http://plasma-gate.weizmann.ac.il/Grace/) which plots the data visually
+   ```
+   xmgrace energy.xvg
+   ```
+   and you may see this  
+   ![nacl-eq-npt-ber-pressure](./assets/nacl-eq-npt-ber-pressure.png)
+
+   > X-window is needed when using `xmgrace`
+
 
 ### 3-2. Parrinello-Rahman barostat
