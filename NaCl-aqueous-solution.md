@@ -159,6 +159,6 @@ You should now have obtained the trajectory file `em.trr`, which will be used as
 1. Create a sub-directory for _NVT_ equilibration
 
    ```shell
-   mkdir ~/nacl-tutorial/1-em
-   cd ~/nacl-tutorial/1-em
+   mkdir ~/nacl-tutorial/2-eq-nvt
+   cd ~/nacl-tutorial/2-eq-nvt
    ```
