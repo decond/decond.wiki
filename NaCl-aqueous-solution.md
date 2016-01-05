@@ -362,7 +362,7 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
 
    3. Modify the `STAGE` variable in `run_eq-npt-ber.sh` and submit the job script.
 
-   4. Repeat Step 6. and 7. to see if more `eq-npt-ber` runs are needed.
+   4. Repeat step 6. and 7. to see if more `eq-npt-ber` runs are needed.
 
 
 ### 3-2. Parrinello-Rahman barostat
