@@ -305,7 +305,7 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
    GMDIR=$HOME/local/gromacs-5.1.1/bin
    MDRUN=$GMDIR/mdrun_mpi_d
    
-   STAGE=eq-npt-ber
+   STAGE=eq-npt-ber-0
    
    mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE   
    ```
