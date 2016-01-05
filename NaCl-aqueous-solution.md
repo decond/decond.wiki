@@ -372,7 +372,7 @@ In this phase, we work under the same directory as in phase 3-1.
    ```
    integrator = md
    dt         = 0.002  ;2 fs
-   nsteps     = 500000  ;1 ns
+   nsteps     = 5000000  ;10 ns
 
    cutoff-scheme = Verlet
    ns_type       = grid
@@ -399,10 +399,12 @@ In this phase, we work under the same directory as in phase 3-1.
    ref-p           = 1.0
    compressibility = 4.5e-5
 
-   gen-vel = no
+   gen-vel      = no
+   continuation = yes
    ```
 
-   > Change only `tcoupl = nose-hoover` and `pcoupl = Parrinello-Rahman`
+   > `nsteps` is extended to 10 ns. Here the 10 ns is quite arbitrary. You can either choose a long time and run once or a short time but run multiple times. In any case, you have to examine various statistical variables such as volume and energy to see if the system has reached an equilibrium state.
+
 
 2. Get `eq-npt-par-0.tpr`
 
@@ -411,3 +413,25 @@ In this phase, we work under the same directory as in phase 3-1.
    ```
    > Note that the `cpt` file used in `-t` option should be the last one from the `eq-npt-ber` runs if you have multiple `eq-npt-ber-*.cpt` files.
 
+
+3. Create `run_eq-npt-par.sh`
+
+   ```
+   #PBS -l nodes=1:ppn=12
+   #PBS -N eq-npt-par
+   
+   cd $PBS_O_WORKDIR
+   NPROCS=`wc -l <$PBS_NODEFILE`
+   
+   GMDIR=$HOME/local/gromacs-5.1.1/bin
+   MDRUN=$GMDIR/mdrun_mpi_d
+   
+   STAGE=eq-npt-par-0
+   
+   mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE
+   ```
+
+4. Submit `run_eq-npt-par.sh`
+   ```
+   qsub run_eq-npt-par.sh
+   ```
