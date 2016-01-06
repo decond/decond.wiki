@@ -461,3 +461,16 @@ In this phase, we work under the same directory as in phase 3-1.
    3. Modify the `STAGE` variable in `run_eq-npt-par.sh` and submit the job script.
 
    4. Repeat step 6. and 7. to see if more `eq-npt-par` runs are needed.
+
+
+4. Production - _NPT_
+========================
+
+1. Create a sub-directory for production _NPT_
+
+   ```shell
+   mkdir ~/nacl-tutorial/4-md-npt
+   cd ~/nacl-tutorial/4-md-npt
+   ```
+
+2. Create `md-npt.mdp`  
