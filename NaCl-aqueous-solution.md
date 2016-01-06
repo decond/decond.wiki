@@ -444,7 +444,7 @@ In this phase, we work under the same directory as in phase 3-1.
    gmx_d energy -f eq-npt-par-0.edr
    ```
    When prompted, select `Total-Energy`. Examine the output `energy.xvg` as before. You may see something like this:  
-   ![nacl-eq-npt-ber-pressure](./assets/nacl-eq-npt-ber-volume.png)
+   ![nacl-eq-npt-par-energy](./assets/nacl-eq-npt-par-energy.png)
 
    If the total energy is stable, you can skip the next step and enter the next stage.
 
