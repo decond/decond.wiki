@@ -773,16 +773,16 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    ```
    ./make-nve.sh 0
    ```
-   The corresponding directory `md<i>/` will then be created.
+   The corresponding directory `md<i>` will then be created.
 
-7. Submit `run_md-nve.sh` in each directory `md<i>/`
+7. Submit `run_md-nve.sh` in each directory `md<i>`
    ```
    cd md0
    qsub run_md-nve.sh
    cd ..
    ```
 
-8. When jobs are finished, check `md-nve.log` file in each `md<i>/` to see if the job runs successfully
+8. When jobs are finished, check `md-nve.log` file in each `md<i>` to see if the job runs successfully
 
 9. Generate `solution.cpp.top` before running `decond`
    `decond` needs a self-contained topology file, so `solution.top` needs to be preprocessed first. This step only needs to be done once.
@@ -794,7 +794,7 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    > About the preprocessing of topology file, please read the [Prepare MD files](https://github.com/decond/decond/wiki#prepare-md-files) section.
 
 10. Run `decond`  
-   For each `md<i>/`, we need `md-nve.log` and `md-nve.trr` to run `decond`. Once we have them, we can submit `decond` job for that `md<i>/`.
+   For each `md<i>`, we need `md-nve.log` and `md-nve.trr` to run `decond`. Once we have them, we can submit `decond` job for that `md<i>`.
    ```
    cd md0
    qsub run_decond.sh
