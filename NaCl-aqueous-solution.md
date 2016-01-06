@@ -508,7 +508,7 @@ In this phase, we work under the same directory as in phase 3-1.
    gen-vel      = no
    continuation = yes
    ```
-   > Th content is basically the same as `eq-npt-par`. Simply change `nsteps` to 1 ns
+   > Th content is basically the same as `eq-npt-par.mdp`. Simply change `nsteps` to 1 ns
 
 2. Create `run_md-npt.sh`
 
