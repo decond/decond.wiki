@@ -662,7 +662,7 @@ There are many ways to design the job workflow for running multiple _NVE_ simula
       PREV=md-npt
       STAGE=md-nve
 
-      $GROMPP -f ../$STAGE.mdp -c $SYSTEM.gro -p $SYSTEM.top -o ${STAGE}.tpr -t $PREV.cpt
+      $GROMPP -f ../$STAGE.mdp -c $PREV.tpr -p $SYSTEM.top -o ${STAGE}.tpr -t $PREV.cpt
       $MPI_COMMAND $MDRUN -deffnm $STAGE
       ```
 
@@ -712,7 +712,10 @@ There are many ways to design the job workflow for running multiple _NVE_ simula
    fi
 
    mkdir $tdir
+
    ln -s $sdir/md-npt-${idx}.cpt $tdir/md-npt.cpt
+   ln -s $sdir/md-npt-${idx}.tpr $tdir/md-npt.tpr
+
    cp -r md-template/* $tdir/
    ```
 
