@@ -543,7 +543,7 @@ In this phase, we work under the same directory as in phase 3-1.
      fi
    done
    ```
-   Notice the for-loop line `for i in {0..9}`. The numbers in the braces means the start and end of the simulations. In the script above, it means to run 10 loops from 0th ns to 9th ns. Each loop generates a `.cpt` file, which will be used as the initial configuration for each _NVE_ run later.
+   Notice the for-loop line `for i in {0..9}`. The numbers in the braces means the start and end of the simulations. In the script above, it means to run 10 loops from 0th ns to 9th ns. Each loop generates a `md-run-<i>.cpt` file, which will be used as the initial configuration for each _NVE_ run in the next stage.
 
    Usually we do not want to submit a job that takes too long, such as an 100-ns job. So this job script is designed so that we can run, say, 10 ns at a time. For the first job, we use
    ```
@@ -559,3 +559,15 @@ In this phase, we work under the same directory as in phase 3-1.
    ```
 
    > The [`set -e`](http://stackoverflow.com/questions/821396/aborting-a-shell-script-if-any-command-returns-a-non-zero-value) in the script makes the job terminated whenever a command in the script goes wrong.
+
+3. Submit `run_md-npt.sh`
+   ```
+   qsub run_md-npt.sh
+   ```
+
+5. When job is finished, check all the `md-npt-*.log` files to see if they finished successfully
+   ```
+   tail -n 1 md-npt-*.log
+   ```
+
+6. If you follow the above steps, you should now have 10 `md-npt-*.cpt` files. You can choose to do more `md-npt` runs, enter the next stage to run _NVE_ jobs, or do both `md-npt` and _NVE_ simultaneously. It simply depends on your computing resources.
