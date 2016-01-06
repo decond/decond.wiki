@@ -585,7 +585,7 @@ It simply depends on your computing resources.
 
 5. Production - _NVE_
 ========================
-There are many ways to design the job workflow for running multiple _NVE_ simulations. Here is just an example. Once you understand the concept, please feel free to modify the workflow to suit your own machine and environment.
+There are many ways to design the workflow for running multiple _NVE_ simulations. Here shows only one example. Once you understand the concept, please feel free to modify the workflow to suit your own machine and environment.
 
 1. Create a sub-directory for production _NVE_
 
