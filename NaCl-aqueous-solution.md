@@ -793,7 +793,7 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    ```
    > About the preprocessing of topology file, please read the [Prepare MD files](https://github.com/decond/decond/wiki#prepare-md-files) section.
 
-10. Run `decond`
+10. Run `decond`  
    For each `md<i>/`, we need `md-nve.log` and `md-nve.trr` to run `decond`. Once we have them, we can submit `decond` job for that `md<i>/`.
    ```
    cd md0
