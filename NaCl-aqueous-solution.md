@@ -594,6 +594,47 @@ There are many ways to design the job workflow for running multiple _NVE_ simula
    ```
 
 2. Create `md-nve.mdp`
+   ```
+   integrator = md
+   dt         = 0.002  ;2 fs
+   nsteps     = 500000  ;1 ns
+   nstxout    = 5
+   nstvout    = 5
+
+   cutoff-scheme = Verlet
+   ns_type       = grid
+   pbc           = xyz
+
+   coulombtype      = PME
+   coulomb-modifier = Potential-shift-Verlet
+   rcoulomb         = 1.2
+
+   vdwtype      = Cut-off
+   vdw-modifier = Potential-shift-Verlet
+   rvdw         = 1.2
+   DispCorr     = no
+
+   constraints = hbonds
+
+   tcoupl  = nose-hoover
+   tau-t   = 1.0
+   ref-t   = 298
+   tc-grps = System
+
+   pcoupl          = Parrinello-Rahman
+   tau-p           = 1.0
+   ref-p           = 1.0
+   compressibility = 4.5e-5
+
+   gen-vel      = no
+   continuation = yes
+
+   nstcomm = 1
+   nstcalcenergy = 1
+   ????? verlet-buffer-tolerance = 5.0e-5 ?????
+   lincs-iter = 2  ;increase to 2 for NVE
+   ```
+   > Add `nstxout` and `nstvout`, their values depend on the system; add `nstcomm` and `nstcalcenergy`, set both to 1 so that the motion of center of mass is removed every step; Set `verlet-buffer-tolerance` and `lincs-iter` for energy conservation in _NVE_ simulations.
 
 3. Create `md-template` directory that contains all the needed jobs scripts
    ```shell
