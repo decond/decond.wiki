@@ -584,6 +584,7 @@ It simply depends on your computing resources.
 
 5. Production - _NVE_
 ========================
+There are many ways to design the job workflow for running multiple _NVE_ simulations. Here is just an example. Once you understand the concept, please feel free to modify the workflow to suit your own machine and environment.
 
 1. Create a sub-directory for production _NVE_
 
@@ -594,3 +595,83 @@ It simply depends on your computing resources.
 
 2. Create `md-nve.mdp`
 
+3. Create `md-template` directory that contains all the needed jobs scripts
+   ```shell
+   mkdir ~/nacl-tutorial/5-md-nve/md-template
+   cd ~/nacl-tutorial/5-md-nve/md-template
+   ```
+   
+   In this tutorial we create two job scripts here, one for producing the _NVE_ trajectory, the other for running decond
+   1. `run_md-nve.sh`
+      ```shell
+      #PBS -l nodes=1:ppn=12
+      #PBS -N md-nve
+
+      cd $PBS_O_WORKDIR
+      NPROCS=`wc -l <$PBS_NODEFILE`
+      MPI_COMMAND="mpirun -machinefile $PBS_NODEFILE -n $NPROCS"
+
+      GMDIR=$HOME/local/gromacs-5.1.1/bin
+      MDRUN=$GMDIR/mdrun_mpi_d
+      GMX=$GMDIR/gmx_d
+      GROMPP="$GMX grompp"
+
+      SYSTEM=../../0-prep/solution
+      PREV=md-npt
+      STAGE=md-nve
+
+      $GROMPP -f ../$STAGE.mdp -c $SYSTEM.gro -p $SYSTEM.top -o ${STAGE}.tpr -t $PREV.cpt
+      $MPI_COMMAND $MDRUN -deffnm $STAGE
+      ```
+
+   2. `run_decond.sh`
+      ```shell
+      #PBS -l nodes=1:ppn=12
+      #PBS -N decond
+
+      cd $PBS_O_WORKDIR
+      NPROCS=`wc -l <$PBS_NODEFILE`
+      MPI_COMMAND="mpirun -machinefile $PBS_NODEFILE -n $NPROCS"
+
+      decond=$HOME/local/decond/bin/decond
+
+      trrfile=md-nve.trr
+      topfile=../../0-prep/solution.cpp.top
+      logfile=md-nve.log
+
+      numframe=100001
+      maxlag=10000
+
+      $MPI_COMMAND $decond $trrfile $logfile $numframe -l $maxlag -pa $topfile NA 3001 CL 3019 -sd
+      ```
+
+4. Go back to the parent directory `5-md-nve`
+   ```
+   cd ~/nacl-tutorial/5-md-nve
+   ``` 
+
+4. Create `make-nve.sh`
+   ```shell
+   #!/bin/bash
+   set -e
+
+   if [[ ! "$#" == 1 ]]; then
+     echo "Usage: $0 <index of md>"
+     exit 1;
+   fi
+
+   idx=$1
+   sdir=../../4-md-npt
+   tdir=md$idx
+
+   if [[ -d "md$idx" ]]; then
+     echo "md$idx already exists!"
+     exit 1;
+   fi
+
+   mkdir $tdir
+   ln -s $sdir/md-npt-${idx}.cpt $tdir/md-npt.cpt
+   cp -r md-template/* $tdir/
+   ```
+
+   
