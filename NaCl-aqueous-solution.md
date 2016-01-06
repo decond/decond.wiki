@@ -202,22 +202,17 @@ Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fi
    
    constraints = hbonds
    
-   tcoupl  = nose-hoover
+   tcoupl  = v-rescale
    tau-t   = 1.0
    ref-t   = 298
    tc-grps = System
    
-   pcoupl          = no
-   tau_p           = 1.0
-   ref_p           = 1.0
-   compressibility = 4.5e-5
-   
    gen_vel  = yes
    gen_temp = 298
    ```
+   > integrator is changed to `md`; add timestep `dt`, small timestep (1 fs) is used for the initial run of the un-equilibrated system; set `nsteps` to 100 ps; add temperature coupling `tcoupl` and related parameters; add generation of velocities `gen_vel`
 
-   Use small timestep (1 fs) for the initial run of the un-equilibrated system.
-
+   
 3. Get `eq-nvt.tpr`
 
    ```
@@ -300,8 +295,7 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
    
    gen-vel = no
    ```
-
-   > The `tcoupl` must be changed from `nose-hoover` to `v-rescale` here, otherwise `gmx-grompp` would give a warning.
+   > `dt` is changed to 2 fs; `nsteps` set to 1 ns; add pressure coupling `pcoupl` and related parameters; turn off velocity generation
 
 3. Get `eq-npt-ber-0.tpr`
 
@@ -405,7 +399,9 @@ In this phase, we work under the same directory as in phase 3-1.
    continuation = yes
    ```
 
-   > `nsteps` is extended to 10 ns. Here the 10 ns is quite arbitrary. You can either choose a long time and run once or a short time but run multiple times. In any case, you have to examine various statistical variables such as volume and energy to see if the system has reached an equilibrium state.
+   > `nsteps` is extended to 10 ns; `tcoupl` set to `nose-hoover`; `pcoupl` set to `Parrinello-Rahman`; add `continuation = yes`.
+
+   > Here the 10 ns is quite arbitrary. You can either choose a long time and run once or a short time but run multiple times. In any case, you have to examine various statistical variables such as volume and energy to see if the system has reached an equilibrium state.
 
 
 2. Get `eq-npt-par-0.tpr`
@@ -510,27 +506,27 @@ In this phase, we work under the same directory as in phase 3-1.
    gen-vel      = no
    continuation = yes
    ```
-
-   > Only `nsteps` is changed to 1 ns
+   > Th content is basically the same as `eq-npt-par`. Simply change `nsteps` to 1 ns
 
 2. Create `run_md-npt.sh`
 
    ```shell
    #PBS -l nodes=1:ppn=12
    #PBS -N md-npt
-
+   
    cd $PBS_O_WORKDIR
    NPROCS=`wc -l <$PBS_NODEFILE`
-
+   MPI_COMMAND="mpirun -machinefile $PBS_NODEFILE -n $NPROCS"
+   
    GMDIR=$HOME/local/gromacs-5.1.1/bin
    MDRUN=$GMDIR/mdrun_mpi_d
    GMX=$GMDIR/gmx_d
    GROMPP="$GMX grompp"
-
+   
    SYSTEM=../0-prep/solution
    START=../3-eq-npt/eq-npt-par-0
    STAGE=md-npt
-
+   
    for i in {0..9}  # change the simulation start and end here
    do
      if [ $i == 0 ]; then
@@ -538,8 +534,7 @@ In this phase, we work under the same directory as in phase 3-1.
      else
        $GROMPP -f $STAGE.mdp -c $SYSTEM.gro -p $SYSTEM.top \
          -o ${STAGE}-$i.tpr -t ${STAGE}-$((i-1)).cpt
-       mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN \
-         -deffnm ${STAGE}-$i -cpi ${STAGE}-$((i-1)).cpt
+       $MPI_COMMAND $MDRUN -deffnm ${STAGE}-$i -cpi ${STAGE}-$((i-1)).cpt
      fi
    done
    ```
