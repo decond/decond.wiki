@@ -510,7 +510,8 @@ In this phase, we work under the same directory as in phase 3-1.
    ```
    > Th content is basically the same as `eq-npt-par.mdp`. Simply change `nsteps` to 1 ns
 
-2. Create `run_md-npt.sh`
+2. Create `run_md-npt.sh`  
+   The `gmx-grompp` command is included in the job script so that we do not have to manually run `grompp` many times.
 
    ```shell
    #PBS -l nodes=1:ppn=12
