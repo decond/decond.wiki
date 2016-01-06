@@ -674,4 +674,8 @@ There are many ways to design the job workflow for running multiple _NVE_ simula
    cp -r md-template/* $tdir/
    ```
 
+5. Make `make-nve.sh` an executable
+   ```shell
+   chmod +x make-nve.sh
+   ```
    
