@@ -542,3 +542,16 @@ In this phase, we work under the same directory as in phase 3-1.
    done
    ```
    Notice the for-loop line `for i in {0..9}`. The numbers in the braces means the start and end of the simulations. In the script above, it means to run 10 loops from 0th ns to 9th ns. Each loop generates a `.cpt` file, which will be used as the initial configuration for each _NVE_ run later.
+
+   Usually we do not want to submit a job that takes too long, such as an 100-ns job. So this job script is designed so that we can run, say, 10 ns at a time. For the first job, we use
+   ```
+   for i in {0..9}
+   ```
+   and for the 2nd job, we change the loop numbers to
+   ```
+   for i in {10..19}
+   ```
+   Similarly, for the 3rd job it becomes
+   ```
+   for i in {20..29}
+   ```
