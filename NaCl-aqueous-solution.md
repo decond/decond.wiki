@@ -544,7 +544,7 @@ In this phase, we work under the same directory as in phase 3-1.
      else
        $GROMPP -f $STAGE.mdp -c ${STAGE}-$((i-1)).tpr -p $SYSTEM.top \
          -o ${STAGE}-$i.tpr -t ${STAGE}-$((i-1)).cpt
-       $MPI_COMMAND $MDRUN -deffnm ${STAGE}-$i -cpi ${STAGE}-$((i-1)).cpt
+       $MPI_COMMAND $MDRUN -deffnm ${STAGE}-$i
      fi
    done
    ```
