@@ -435,3 +435,29 @@ In this phase, we work under the same directory as in phase 3-1.
    ```
    qsub run_eq-npt-par.sh
    ```
+
+5. When job is finished, check `eq-npt-par-0.log` to see if everything is fine
+
+6. Check the total energy, see if it is stable
+
+   ```
+   gmx_d energy -f eq-npt-par-0.edr
+   ```
+   When prompted, select `Total-Energy`. Examine the output `energy.xvg` as before. You may see something like this:  
+   ![nacl-eq-npt-ber-pressure](./assets/nacl-eq-npt-ber-volume.png)
+
+   If the total energy is stable, you can skip the next step and enter the next stage.
+
+7. If the total energy is increasing or decreasing, you may have to run one or more `eq-npt-par` runs. Similar to step 3-1-8, the procedures are:
+
+   1. You may choose to use the same `eq-npt-par.mdp` or modify its `nsteps` to run longer or shorter.
+
+   2. Get `eq-npt-par-1.tpr` (or `eq-npt-par-<i>.tpr`) by reading the previous `eq-npt-par-0.cpt` (or `eq-npt-par-<i-1>.tpr`)
+
+      ```
+      gmx_d grompp -f eq-npt-par.mdp -c ../0-prep/solution.gro -t ../3-eq-npt/eq-npt-par-0.cpt -p ../0-prep/solution.top -o eq-npt-par-1.tpr
+      ```
+
+   3. Modify the `STAGE` variable in `run_eq-npt-par.sh` and submit the job script.
+
+   4. Repeat step 6. and 7. to see if more `eq-npt-par` runs are needed.
