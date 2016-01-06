@@ -743,7 +743,7 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    ./make-nve.sh 0
    ```
 
-7. Submit `run_md-nve.sh`
+7. Submit `run_md-nve.sh` in each directory `md<i>/`
    ```
    cd md0
    qsub run_md-nve.sh
