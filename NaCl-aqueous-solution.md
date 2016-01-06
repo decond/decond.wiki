@@ -475,4 +475,71 @@ In this phase, we work under the same directory as in phase 3-1.
    cd ~/nacl-tutorial/4-md-npt
    ```
 
-2. Create `md-npt.mdp`  
+2. Create `md-npt.mdp`
+
+   ```
+   integrator = md
+   dt         = 0.002  ;2 fs
+   nsteps     = 500000  ;1 ns
+
+   cutoff-scheme = Verlet
+   ns_type       = grid
+   pbc           = xyz
+
+   coulombtype      = PME
+   coulomb-modifier = Potential-shift-Verlet
+   rcoulomb         = 1.2
+
+   vdwtype      = Cut-off
+   vdw-modifier = Potential-shift-Verlet
+   rvdw         = 1.2
+   DispCorr     = no
+
+   constraints = hbonds
+
+   tcoupl  = nose-hoover
+   tau-t   = 1.0
+   ref-t   = 298
+   tc-grps = System
+
+   pcoupl          = Parrinello-Rahman
+   tau-p           = 1.0
+   ref-p           = 1.0
+   compressibility = 4.5e-5
+
+   gen-vel      = no
+   continuation = yes
+   ```
+
+   > Only `nsteps` is changed to 1 ns
+
+2. Create `run_md-npt.sh`
+
+   ```shell
+   #PBS -l nodes=1:ppn=12
+   #PBS -N md-npt
+
+   cd $PBS_O_WORKDIR
+   NPROCS=`wc -l <$PBS_NODEFILE`
+
+   GMDIR=$HOME/local/gromacs-5.1.1/bin
+   MDRUN=$GMDIR/mdrun_mpi_d
+   GMX=$GMDIR/gmx_d
+   GROMPP="$GMX grompp"
+
+   SYSTEM=../0-prep/solution
+   START=../3-eq-npt/eq-npt-par-0
+   STAGE=md-npt
+
+   for i in {0..9}  # change the simulation start and end here
+   do
+     if [ $i == 0 ]; then
+       ln -s $START.cpt ${STAGE}-$i.cpt
+     else
+       $GROMPP -f $STAGE.mdp -c $SYSTEM.gro -p $SYSTEM.top \
+         -o ${STAGE}-$i.tpr -t ${STAGE}-$((i-1)).cpt
+       mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN \
+         -deffnm ${STAGE}-$i -cpi ${STAGE}-$((i-1)).cpt
+     fi
+   done
+   ```
