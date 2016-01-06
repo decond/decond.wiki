@@ -738,7 +738,7 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    chmod +x make-nve.sh
    ```
    
-6. Run `./make-nve.sh` for each index that has corresponding `md-npt-<i>.tpr` and `md-npt-<i>.cpt`
+6. Run `./make-nve.sh` for each index that has corresponding `md-npt-<i>.tpr` and `md-npt-<i>.cpt` in `~/nacl-tutorial/4-md-npt`
    ```
    ./make-nve.sh 0
    ```
