@@ -529,7 +529,7 @@ In this phase, we work under the same directory as in phase 3-1.
    GROMPP="$GMX grompp"
    
    SYSTEM=../0-prep/solution
-   START=../3-eq-npt/eq-npt-par-0
+   INIT=../3-eq-npt/eq-npt-par-0
    STAGE=md-npt
 
    set -e   
@@ -537,7 +537,7 @@ In this phase, we work under the same directory as in phase 3-1.
    for i in {0..9}  # change the simulation start and end here
    do
      if [ $i == 0 ]; then
-       ln -s $START.cpt ${STAGE}-$i.cpt
+       ln -s $INIT.cpt ${STAGE}-$i.cpt
      else
        $GROMPP -f $STAGE.mdp -c $SYSTEM.gro -p $SYSTEM.top \
          -o ${STAGE}-$i.tpr -t ${STAGE}-$((i-1)).cpt
