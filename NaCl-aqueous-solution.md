@@ -565,7 +565,7 @@ In this phase, we work under the same directory as in phase 3-1.
    qsub run_md-npt.sh
    ```
 
-5. When job is finished, check all the `md-npt-*.log` files to see if they finished successfully
+5. When the job is finished, check all the `md-npt-*.log` files to see if they finished successfully
    ```
    tail -n 1 md-npt-*.log
    ```
