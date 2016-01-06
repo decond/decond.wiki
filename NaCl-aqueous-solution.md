@@ -14,6 +14,8 @@ In this tutorial, 1 _m_ NaCl aqueous solution (18 NaCl and 1000 water molecules)
 
 * [4. Production - _NPT_](#4-production---npt)
 
+* [5. Production - _NVE_](#5-production---nve)
+
 
 0. Preparing the system
 ====================
@@ -576,3 +578,17 @@ If you follow the above steps, you should now have 10 `md-npt-*.cpt` files. You 
 - run both `md-npt` and _NVE_ jobs simultaneously.
 
 It simply depends on your computing resources.
+
+
+5. Production - _NVE_
+========================
+
+1. Create a sub-directory for production _NVE_
+
+   ```shell
+   mkdir ~/nacl-tutorial/5-md-nve
+   cd ~/nacl-tutorial/5-md-nve
+   ```
+
+2. Create `md-nve.mdp`
+
