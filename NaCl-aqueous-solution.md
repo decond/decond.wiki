@@ -571,7 +571,7 @@ In this phase, we work under the same directory as in phase 3-1.
    ```
 
 If you follow the above steps, you should now have 10 `md-npt-*.cpt` files. You can choose to
-- do more `md-npt` runs (by modifying the for-loop numbers in `run_md-npt.sh`)
+- do more `md-npt` runs (by modifying the for-loop numbers in `run_md-npt.sh`),
 - enter the next stage to run _NVE_ jobs, or
 - run both `md-npt` and _NVE_ jobs simultaneously.
 
