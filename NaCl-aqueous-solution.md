@@ -558,4 +558,4 @@ In this phase, we work under the same directory as in phase 3-1.
    for i in {20..29}
    ```
 
-   > The `set -e` in the script makes the job terminated whenever a command in the script goes wrong.
+   > The [`set -e`](http://stackoverflow.com/questions/821396/aborting-a-shell-script-if-any-command-returns-a-non-zero-value) in the script makes the job terminated whenever a command in the script goes wrong.
