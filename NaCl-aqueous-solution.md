@@ -769,8 +769,7 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    chmod +x make-nve.sh
    ```
    
-6. Run `./make-nve.sh` for each index that has corresponding `md-npt-<i>.tpr` and `md-npt-<i>.cpt` in `~/nacl-tutorial/4-md-npt`  
-   For example
+6. Run `./make-nve.sh` for each index that has corresponding `md-npt-<i>.tpr` and `md-npt-<i>.cpt` in `~/nacl-tutorial/4-md-npt`. For example
    ```
    ./make-nve.sh 0
    ```
@@ -783,15 +782,16 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    cd ..
    ```
 
-8. Check each finished `md-nve.log` file to see if the job runs successfully
+8. When jobs are finished, check `md-nve.log` file in each `md<i>/` to see if the job runs successfully
 
 9. Generate `solution.cpp.top` before running `decond`
-   `decond` needs a self-contained topology file, so `solution.top` needs to be processed first. This step only needs to be done once.
+   `decond` needs a self-contained topology file, so `solution.top` needs to be preprocessed first. This step only needs to be done once.
    ```
    cd ~/nacl-tutorial/0-prep
    cpp -I $HOME/local/gromacs-5.1.1/share/gromacs/top solution.top > solution.cpp.top
    cd ~/nacl-tutorial/5-md-nve
    ```
+   > About the preprocessing of topology file, please read the [Prepare MD files](https://github.com/decond/decond/wiki#prepare-md-files) section.
 
 10. Run `decond`
    For each `md<i>/`, we need `md-nve.log` and `md-nve.trr` to run `decond`. Once we have them, we can submit `decond` job for that `md<i>/`.
