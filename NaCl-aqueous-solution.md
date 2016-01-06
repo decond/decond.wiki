@@ -529,7 +529,9 @@ In this phase, we work under the same directory as in phase 3-1.
    SYSTEM=../0-prep/solution
    START=../3-eq-npt/eq-npt-par-0
    STAGE=md-npt
-   
+
+   set -e   
+
    for i in {0..9}  # change the simulation start and end here
    do
      if [ $i == 0 ]; then
@@ -555,3 +557,5 @@ In this phase, we work under the same directory as in phase 3-1.
    ```
    for i in {20..29}
    ```
+
+   > The `set -e` in the script makes the job terminated whenever a command in the script goes wrong.
