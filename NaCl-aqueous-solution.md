@@ -222,7 +222,7 @@ Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fi
 3. Get `eq-nvt.tpr`
 
    ```
-   gmx_d grompp -f eq-nvt.mdp -c ../0-prep/solution.gro -t ../1-em/em.trr -p ../0-prep/solution.top -o eq-nvt.tpr
+   gmx_d grompp -f eq-nvt.mdp -c ../1-em/em.tpr -t ../1-em/em.trr -p ../0-prep/solution.top -o eq-nvt.tpr
    ```
 
 4. Create `run_eq-nvt.sh`
@@ -306,7 +306,7 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
 3. Get `eq-npt-ber-0.tpr`
 
    ```
-   gmx_d grompp -f eq-npt-ber.mdp -c ../0-prep/solution.gro -t ../2-eq-nvt/eq-nvt.cpt -p ../0-prep/solution.top -o eq-npt-ber-0.tpr
+   gmx_d grompp -f eq-npt-ber.mdp -c ../2-eq-nvt/eq-nvt.tpr -t ../2-eq-nvt/eq-nvt.cpt -p ../0-prep/solution.top -o eq-npt-ber-0.tpr
    ```
 
    > The reason that there is `-0` appended in the `tpr` filename is that, there may need several runs before the system reaches a desired state, so the appended index gives us the flexibility in the naming for future runs.
@@ -356,10 +356,10 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
 
    1. You may choose to use the same `eq-npt-ber.mdp` or modify its `nsteps` to run longer or shorter.
 
-   2. Get `eq-npt-ber-1.tpr` (or `eq-npt-ber-<i>.tpr`) by reading the previous `eq-npt-ber-0.cpt` (or `eq-npt-ber-<i-1>.tpr`)
+   2. Get `eq-npt-ber-1.tpr` (or `eq-npt-ber-<i>.tpr`) by reading the previous `eq-npt-ber-0.cpt` (or `eq-npt-ber-<i-1>.cpt`) and `eq-npt-ber-0.tpr` (or `eq-npt-ber-<i-1>.tpr`)
 
       ```
-      gmx_d grompp -f eq-npt-ber.mdp -c ../0-prep/solution.gro -t ../3-eq-npt/eq-npt-ber-0.cpt -p ../0-prep/solution.top -o eq-npt-ber-1.tpr
+      gmx_d grompp -f eq-npt-ber.mdp -c ../3-eq-npt/eq-npt-ber-0.tpr -t ../3-eq-npt/eq-npt-ber-0.cpt -p ../0-prep/solution.top -o eq-npt-ber-1.tpr
       ```
 
    3. Modify the `STAGE` variable in `run_eq-npt-ber.sh` and submit the job script.
@@ -413,9 +413,9 @@ In this phase, we work under the same directory as in phase 3-1.
 2. Get `eq-npt-par-0.tpr`
 
    ```
-   gmx_d grompp -f eq-npt-par.mdp -c ../0-prep/solution.gro -t ./eq-npt-ber-0.cpt -p ../0-prep/solution.top -o eq-npt-par-0.tpr
+   gmx_d grompp -f eq-npt-par.mdp -c eq-npt-ber-0.tpr -t eq-npt-ber-0.cpt -p ../0-prep/solution.top -o eq-npt-par-0.tpr
    ```
-   > Note that the `cpt` file used in `-t` option should be the last one from the `eq-npt-ber` runs if you have multiple `eq-npt-ber-*.cpt` files.
+   > Note that the `tpr` and `cpt` files used in `-c` and `-t` options, respectively, should be the last ones from the `eq-npt-ber` runs if you have multiple `eq-npt-ber-*.cpt/tpr` files.
 
 
 3. Create `run_eq-npt-par.sh`
@@ -456,10 +456,10 @@ In this phase, we work under the same directory as in phase 3-1.
 
    1. You may choose to use the same `eq-npt-par.mdp` or modify its `nsteps` to run longer or shorter.
 
-   2. Get `eq-npt-par-1.tpr` (or `eq-npt-par-<i>.tpr`) by reading the previous `eq-npt-par-0.cpt` (or `eq-npt-par-<i-1>.tpr`)
+   2. Get `eq-npt-par-1.tpr` (or `eq-npt-par-<i>.tpr`) by reading the previous `eq-npt-par-0.cpt` (or `eq-npt-par-<i-1>.cpt`) and `eq-npt-par-0.tpr` (or `eq-npt-par-<i-1>.tpr`)
 
       ```
-      gmx_d grompp -f eq-npt-par.mdp -c ../0-prep/solution.gro -t ../3-eq-npt/eq-npt-par-0.cpt -p ../0-prep/solution.top -o eq-npt-par-1.tpr
+      gmx_d grompp -f eq-npt-par.mdp -c ../3-eq-npt/eq-npt-par-0.tpr -t ../3-eq-npt/eq-npt-par-0.cpt -p ../0-prep/solution.top -o eq-npt-par-1.tpr
       ```
 
    3. Modify the `STAGE` variable in `run_eq-npt-par.sh` and submit the job script.
@@ -520,28 +520,29 @@ In this phase, we work under the same directory as in phase 3-1.
    ```shell
    #PBS -l nodes=1:ppn=12
    #PBS -N md-npt
-   
+
    cd $PBS_O_WORKDIR
    NPROCS=`wc -l <$PBS_NODEFILE`
    MPI_COMMAND="mpirun -machinefile $PBS_NODEFILE -n $NPROCS"
-   
+
    GMDIR=$HOME/local/gromacs-5.1.1/bin
    MDRUN=$GMDIR/mdrun_mpi_d
    GMX=$GMDIR/gmx_d
    GROMPP="$GMX grompp"
-   
+
    SYSTEM=../0-prep/solution
-   INIT=../3-eq-npt/eq-npt-par-0
+   START=../3-eq-npt/eq-npt-par-0
    STAGE=md-npt
 
-   set -e   
+   set -e
 
    for i in {0..9}  # change the simulation start and end here
    do
      if [ $i == 0 ]; then
-       ln -s $INIT.cpt ${STAGE}-$i.cpt
+       ln -s $START.cpt ${STAGE}-$i.cpt
+       ln -s $START.tpr ${STAGE}-$i.tpr
      else
-       $GROMPP -f $STAGE.mdp -c $SYSTEM.gro -p $SYSTEM.top \
+       $GROMPP -f $STAGE.mdp -c ${STAGE}-$((i-1)).tpr -p $SYSTEM.top \
          -o ${STAGE}-$i.tpr -t ${STAGE}-$((i-1)).cpt
        $MPI_COMMAND $MDRUN -deffnm ${STAGE}-$i -cpi ${STAGE}-$((i-1)).cpt
      fi
