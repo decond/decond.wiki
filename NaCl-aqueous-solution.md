@@ -574,8 +574,39 @@ In this phase, we work under the same directory as in phase 3-1.
    ```
    tail -n 1 md-npt-*.log
    ```
+   You should see something like this:
+   ```
+$ tail -n 1 md-npt-*.log
+==> md-npt-1.log <==
+Finished mdrun on rank 0 Wed Jan  6 20:04:12 2016
 
-If you follow the above steps, you should now have 10 `md-npt-*.cpt` files. You can choose to
+==> md-npt-2.log <==
+Finished mdrun on rank 0 Wed Jan  6 20:18:27 2016
+
+==> md-npt-3.log <==
+Finished mdrun on rank 0 Wed Jan  6 20:32:44 2016
+
+==> md-npt-4.log <==
+Finished mdrun on rank 0 Wed Jan  6 20:46:59 2016
+
+==> md-npt-5.log <==
+Finished mdrun on rank 0 Wed Jan  6 21:01:16 2016
+
+==> md-npt-6.log <==
+Finished mdrun on rank 0 Wed Jan  6 21:15:32 2016
+
+==> md-npt-7.log <==
+Finished mdrun on rank 0 Wed Jan  6 21:29:48 2016
+
+==> md-npt-8.log <==
+Finished mdrun on rank 0 Wed Jan  6 21:44:06 2016
+
+==> md-npt-9.log <==
+Finished mdrun on rank 0 Wed Jan  6 21:58:21 2016
+   ```
+
+
+If you follow the above steps, you should now have 10 pairs of `md-npt-*.cpt` and `md-npt-*.tpr` files. You can choose to
 - do more `md-npt` runs (by modifying the for-loop numbers in `run_md-npt.sh`),
 - enter the next stage to run _NVE_ jobs, or
 - run both `md-npt` and _NVE_ jobs simultaneously.
@@ -748,4 +779,21 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    cd md0
    qsub run_md-nve.sh
    cd ..
+   ```
+
+8. Check each finished `md-nve.log` file to see if the job runs successfully
+
+9. Generate `solution.cpp.top` before running `decond`
+   `decond` needs a self-contained topology file, so `solution.top` needs to be processed first. This step only needs to be done once.
+   ```
+   cd ~/nacl-tutorial/0-prep
+   cpp -I $HOME/local/gromacs-5.1.1/share/gromacs/top solution.top > solution.cpp.top
+   cd ~/nacl-tutorial/5-md-nve
+   ```
+
+10. Run `decond`
+   For each `md<i>/`, we need `md-nve.log` and `md-nve.trr` to run `decond`. Once we have them, we can submit `decond` job for that `md<i>/`.
+   ```
+   cd md0
+   qsub run_decond.sh
    ```
