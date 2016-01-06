@@ -210,7 +210,7 @@ Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fi
    gen_vel  = yes
    gen_temp = 298
    ```
-   > integrator is changed to `md`; add timestep `dt`, small timestep (1 fs) is used for the initial run of the un-equilibrated system; set `nsteps` to 100 ps; add temperature coupling `tcoupl` and related parameters; add generation of velocities `gen_vel`
+   > `integrator` is changed to `md`; add timestep `dt`, small timestep (1 fs) is used for the initial run of the un-equilibrated system; set `nsteps` to 100 ps; add temperature coupling `tcoupl` and related parameters; add generation of velocities `gen_vel`
 
    
 3. Get `eq-nvt.tpr`
