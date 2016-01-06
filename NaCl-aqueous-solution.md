@@ -570,4 +570,9 @@ In this phase, we work under the same directory as in phase 3-1.
    tail -n 1 md-npt-*.log
    ```
 
-6. If you follow the above steps, you should now have 10 `md-npt-*.cpt` files. You can choose to do more `md-npt` runs, enter the next stage to run _NVE_ jobs, or do both `md-npt` and _NVE_ simultaneously. It simply depends on your computing resources.
+If you follow the above steps, you should now have 10 `md-npt-*.cpt` files. You can choose to
+- do more `md-npt` runs (by modifying the for-loop numbers in `run_md-npt.sh`)
+- enter the next stage to run _NVE_ jobs, or
+- run both `md-npt` and _NVE_ jobs simultaneously.
+
+It simply depends on your computing resources.
