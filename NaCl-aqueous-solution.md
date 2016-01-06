@@ -541,3 +541,4 @@ In this phase, we work under the same directory as in phase 3-1.
      fi
    done
    ```
+   Notice the for-loop line `for i in {0..9}`. The numbers in the braces means the start and end of the simulations. In the script above, it means to run 10 loops from 0th ns to 9th ns. Each loop generates a `.cpt` file, which will be used as the initial configuration for each _NVE_ run later.
