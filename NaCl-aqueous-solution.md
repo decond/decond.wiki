@@ -632,10 +632,24 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
 
    nstcomm = 1
    nstcalcenergy = 1
-   ????? verlet-buffer-tolerance = 5.0e-5 ?????
-   lincs-iter = 2  ;increase to 2 for NVE
+   lincs-iter = 2             ; increase to 2 for NVE
+   verlet-buffer-tolerance =  ; to be set later, refer to the NOTE message from grompp
    ```
-   > Add `nstxout` and `nstvout`, their values depend on the system; add `nstcomm` and `nstcalcenergy`, set both to 1 so that the motion of center of mass is removed every step; Set `verlet-buffer-tolerance` and `lincs-iter` for energy conservation in _NVE_ simulations.
+   > Add `nstxout` and `nstvout`, their values depend on the system; add `nstcomm` and `nstcalcenergy`, set both to 1 so that the motion of center of mass is removed every step; Set [`lincs-iter`](http://manual.gromacs.org/documentation/5.1.1/user-guide/mdp-options.html#mdp-lincs-iter) to 2 for energy conservation in _NVE_ simulations
+
+   The value of `verlet-buffer-tolerance` should be set according to the NOTE message of grompp. First run
+   ```
+   gmx_d grompp -f md-nve.mdp -c ../4-md-npt/md-npt-0.tpr -p ../0-prep/solution.top -o md-nve-test.tpr -t ../4-md-npt/md-npt-0.cpt
+   ```
+   You should see some NOTE messages, find this one
+   ```
+   NOTE 2 [file md-nve.mdp]:
+     You are using a Verlet buffer tolerance of 0.005 kJ/mol/ps for an NVE
+     simulation of length 1000 ps, which can give a final drift of 99%. For
+     conserving energy to 1% when using constraints, you might need to set
+     verlet-buffer-tolerance to 5.1e-05.
+   ```
+   Note that the value in the end `5.1e-05` is the number we want. Fill that value to `verlet-buffer-tolerance` in `md-nve.mdp`.
 
 3. Create `md-template` directory that contains all the needed jobs scripts
    ```shell
