@@ -346,7 +346,7 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
    and you may see something like this  
    ![nacl-eq-npt-ber-pressure](./assets/nacl-eq-npt-ber-volume.png)
 
-   This picture shows that the volume has become stable. There is no ascending nor descending trend. So we can skip the next step and proceed to the next phase 3-2.
+   This picture shows that the volume has become stable. There is no ascending nor descending trend. So we can skip the next step and proceed to the next phase 3-2. It also shows that we actually only need to run `eq-npt-ber` for about 100 ps to reach the stable volume.
 
    > X-window is needed when using `xmgrace`
 
