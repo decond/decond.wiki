@@ -833,6 +833,6 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    md9/corr.c5
    ```
 
-Now [[NaCl aqueous solution: Part 2|NaCl-aqueous-solution:-Part-2]]
+Now is time to proceed to the next part [[NaCl aqueous solution: Part 2|NaCl-aqueous-solution:-Part-2]].
 
 > In practice, part 2 can be performed in parallel with part 1. That is, you can start to analyze the `corr.c5` files you currently have, and at the same time continue to produce more `corr.c5` to improve the final results.
