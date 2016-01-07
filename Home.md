@@ -145,7 +145,7 @@ Tutorial
 
 Citing
 ==========
-Please cite the work with the following publications:  
+Please cite Decond with the following publications:  
 \[1\] [J. Chem. Phys. 141, 044126 (2014)][Tu2014]  
 \[2\] [J. Chem. Phys. 141, 244507 (2014)][Tu2014a]
 
