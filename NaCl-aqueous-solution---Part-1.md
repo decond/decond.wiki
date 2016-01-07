@@ -1,6 +1,4 @@
-In this tutorial, 1 _m_ NaCl aqueous solution (18 NaCl and 1000 water molecules) simulated with GROMACS 5.1.x in double precision will be used for demonstration to show how the spatial decomposition is done through Decond step by step.
-
-The tutorial is divided to several stages:  
+The tutorial part 1 is divided to the following stages:  
 
 * [0. Preparing the system](#0-preparing-the-system)
 
@@ -19,8 +17,11 @@ The tutorial is divided to several stages:
 * [5. Production - _NVE_](#5-production---nve)
 
 
+Part 1
+======
+
 0. Preparing the system
-====================
+-----------------------
 In this preparation stage, the goal is to obtain the `.gro` (initial configuration) and `.top` (forcefield) files for the system. If these files are already available to you, you can skip to the next stage.
 
 1. Create a working directory
@@ -94,7 +95,7 @@ Now, we have finished preparing the system and obtained the `solution.gro` and `
 
 
 1. Energy minimization
-===================
+-----------------------
 1. Create a sub-directory for energy minimization
 
    ```shell
@@ -174,7 +175,7 @@ You should now have obtained the trajectory file `em.trr`, which will be used as
 
 
 2. Equilibration - _NVT_
-===================
+-----------------------
 Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fill the space more evenly.
 
 1. Create a sub-directory for _NVT_ equilibration
@@ -254,7 +255,7 @@ You should now have the [checkpoint file](http://manual.gromacs.org/documentatio
 
 
 3. Equilibration - _NPT_
-========================
+-----------------------
 Two phases are needed for this stage, each with different methods of pressure coupling.
 
 ### 3-1. Berendsen barostat
@@ -468,7 +469,7 @@ In this phase, we work under the same directory as in phase 3-1.
 
 
 4. Production - _NPT_
-========================
+-----------------------
 
 1. Create a sub-directory for production _NPT_
 
@@ -615,7 +616,7 @@ It simply depends on your computing resources.
 
 
 5. Production - _NVE_
-========================
+-----------------------
 There are many ways to design the workflow for running multiple _NVE_ simulations. Here shows only one example. Once you understand the concept, please feel free to modify the workflow to suit your own needs.
 
 1. Create a sub-directory for production _NVE_
@@ -788,13 +789,15 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    >   ```
 
 8. Submit `run_md-nve.sh` in each directory `md<i>`
+
+   _e.g._ To submit the job for `md0`
    ```
    cd md0
    qsub run_md-nve.sh
    cd ..
    ```
 
-9. When jobs are finished, check `md-nve.log` file in each `md<i>` to see if the job runs successfully
+9. When jobs are finished, check `md-nve.log` file in each `md<i>` to see if the job runs successfully. You should also obtain `md-nve.trr` in each finished `md<i>`.
 
 10. Generate `solution.cpp.top` before running `decond`  
    `decond` needs a self-contained topology file, so `solution.top` needs to be preprocessed first. This step only needs to be done once.
@@ -807,10 +810,26 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
 
 11. Run `decond`  
    For each `md<i>`, we need `md-nve.log` and `md-nve.trr` to run `decond`. Once we have them, we can submit `decond` job for that `md<i>`.
+
+   _e.g._ To submit the job for `md0`
    ```
    cd md0
    qsub run_decond.sh
    cd ..
    ```
 
-12. Repeat step 8 and 11 for each `md<i>`
+12. Once all the `decond` jobs are finished, we should have `corr.c5` in each `md<i>` directory
+
+   ```shell
+   $ ls -1 md*/corr.c5
+   md0/corr.c5
+   md1/corr.c5
+   md2/corr.c5
+   md3/corr.c5
+   md4/corr.c5
+   md5/corr.c5
+   md6/corr.c5
+   md7/corr.c5
+   md8/corr.c5
+   md9/corr.c5
+   ```
