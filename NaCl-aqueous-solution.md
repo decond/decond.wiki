@@ -688,7 +688,7 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    cd ~/nacl-tutorial/5-md-nve/md-template
    ```
    
-   In this tutorial we create two job scripts here, one for producing the _NVE_ trajectory, the other for running decond
+   In this tutorial we create two job scripts here, one for producing the _NVE_ trajectory, the other for running decond with spatial decomposition
    1. `run_md-nve.sh`
       ```shell
       #PBS -l nodes=1:ppn=12
