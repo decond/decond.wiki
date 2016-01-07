@@ -1,3 +1,5 @@
+Part 1
+======
 The tutorial part 1 is divided to the following stages:  
 
 * [0. Preparing the system](#0-preparing-the-system)
@@ -16,9 +18,6 @@ The tutorial part 1 is divided to the following stages:
 
 * [5. Production - _NVE_](#5-production---nve)
 
-
-Part 1
-======
 
 0. Preparing the system
 -----------------------
