@@ -784,7 +784,7 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
 
 8. When jobs are finished, check `md-nve.log` file in each `md<i>` to see if the job runs successfully
 
-9. Generate `solution.cpp.top` before running `decond`
+9. Generate `solution.cpp.top` before running `decond`  
    `decond` needs a self-contained topology file, so `solution.top` needs to be preprocessed first. This step only needs to be done once.
    ```
    cd ~/nacl-tutorial/0-prep
@@ -798,4 +798,5 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    ```
    cd md0
    qsub run_decond.sh
+   cd ..
    ```
