@@ -737,7 +737,7 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    cd ~/nacl-tutorial/5-md-nve
    ``` 
 
-4. Create `make-nve.sh`
+5. Create `make-nve.sh`
    ```shell
    #!/bin/bash
    set -e
@@ -764,27 +764,39 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    cp -r md-template/* $tdir/
    ```
 
-5. Make `make-nve.sh` an executable
+6. Make `make-nve.sh` an executable
    ```shell
    chmod +x make-nve.sh
    ```
    
-6. Run `./make-nve.sh` for each index that has corresponding `md-npt-<i>.tpr` and `md-npt-<i>.cpt` in `~/nacl-tutorial/4-md-npt`. For example
+7. Run `./make-nve.sh` for each index that has corresponding `md-npt-<i>.tpr` and `md-npt-<i>.cpt` in `~/nacl-tutorial/4-md-npt`.
    ```
    ./make-nve.sh 0
+   ./make-nve.sh 1
+   ./make-nve.sh 2
+   ...
+   ...
+   ./make-nve.sh 9
    ```
    The corresponding directory `md<i>` will then be created.
 
-7. Submit `run_md-nve.sh` in each directory `md<i>`
+   > - Note that `md-npt-0.tpr` and `md-npt-0.cpt` should already be available without running any `md-npt` simulation, since they are simply symbolic links to the last `eq-npt-par-<i>` files.
+   >
+   > - Other than running through all the indexes one by one, you can make use of the for-loop of shell script
+   >   ```
+   >   for i in {0..9}; do ./make-nve.sh $i; done
+   >   ```
+
+8. Submit `run_md-nve.sh` in each directory `md<i>`
    ```
    cd md0
    qsub run_md-nve.sh
    cd ..
    ```
 
-8. When jobs are finished, check `md-nve.log` file in each `md<i>` to see if the job runs successfully
+9. When jobs are finished, check `md-nve.log` file in each `md<i>` to see if the job runs successfully
 
-9. Generate `solution.cpp.top` before running `decond`  
+10. Generate `solution.cpp.top` before running `decond`  
    `decond` needs a self-contained topology file, so `solution.top` needs to be preprocessed first. This step only needs to be done once.
    ```
    cd ~/nacl-tutorial/0-prep
@@ -793,10 +805,12 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    ```
    > About the preprocessing of topology file, please read the [Prepare MD files](https://github.com/decond/decond/wiki#prepare-md-files) section.
 
-10. Run `decond`  
+11. Run `decond`  
    For each `md<i>`, we need `md-nve.log` and `md-nve.trr` to run `decond`. Once we have them, we can submit `decond` job for that `md<i>`.
    ```
    cd md0
    qsub run_decond.sh
    cd ..
    ```
+
+12. Repeat step 8 and 11 for each `md<i>`
