@@ -46,6 +46,17 @@ Users are suggested to use these scripts (`plot-*.py`) with the following steps:
 \[1\] [J. Chem. Phys. 141, 044126 (2014)][Tu2014]  
 \[2\] [J. Chem. Phys. 141, 244507 (2014)][Tu2014a]
 
-
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
 [Tu2014a]: http://dx.doi.org/10.1063/1.4904382
+
+## Note
+If this error message shows up
+```
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc5 in position 43: invalid continuation byte
+```
+it is likely that the Tex distribution is too old on the machine. In that case please set `usetex` to False as described in the script:
+```
+# ======= customization ========
+# set usetex to False if UnicodeDecodeError occurred
+usetex = True
+```
