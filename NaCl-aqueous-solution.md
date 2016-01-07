@@ -2,7 +2,7 @@ In this tutorial, 1 _m_ NaCl aqueous solution (18 NaCl and 1000 water molecules)
 
 The tutorial is divided to two parts:  
 
-Part 1
+[Part 1](https://github.com/decond/decond/wiki/NaCl-aqueous-solution:-Part-1)
 ------
 * [0. Preparing the system](https://github.com/decond/decond/wiki/NaCl-aqueous-solution:-Part-1#0-preparing-the-system)
 
@@ -20,5 +20,6 @@ Part 1
 
 * [5. Production - _NVE_](https://github.com/decond/decond/wiki/NaCl-aqueous-solution:-Part-1#5-production---nve)
 
-Part 2
+
+[Part 2](https://github.com/decond/decond/wiki/NaCl-aqueous-solution:-Part-2)
 -------
