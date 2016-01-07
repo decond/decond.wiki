@@ -54,7 +54,7 @@ If this error message shows up
 ```
 UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc5 in position 43: invalid continuation byte
 ```
-it is likely that the Tex distribution is too old on the machine. In that case please set `usetex` to False as described in the script:
+it is likely that the TeX distribution is too old on the machine. In that case please set `usetex` to False as described in the script:
 ```
 # ======= customization ========
 # set usetex to False if UnicodeDecodeError occurred
