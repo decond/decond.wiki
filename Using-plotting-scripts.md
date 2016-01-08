@@ -53,15 +53,3 @@ label = None
 
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
 [Tu2014a]: http://dx.doi.org/10.1063/1.4904382
-
-## Note
-If this error message shows up
-```
-UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc5 in position 43: invalid continuation byte
-```
-it is likely that the TeX distribution is too old on the machine. In that case please set `usetex` to False as described in the script:
-```
-# ======= customization ========
-# set usetex to False if UnicodeDecodeError occurred
-usetex = True
-```
