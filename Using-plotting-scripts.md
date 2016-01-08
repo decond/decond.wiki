@@ -43,9 +43,9 @@ label = None
       ``` 
       This block is the starting place for the users to do some customization, such as the plotting label, color, and axis range. The scripts utilize the Python package [Matplotlib](http://matplotlib.org/). Thus users may do more advanced modification by referring to the [Matplotlib documents](http://matplotlib.org/devdocs/contents.html).
 
-   4. After the customization, run the script again with the option `-c`, which tells the script to use the conditions provided in the `customization` code block to plot the figure
+   4. After the customization, run the script again to see the customized plot.
       ```
-      plot-*.py <corr.c5 or decond.d5> -c
+      plot-*.py <corr.c5 or decond.d5>
       ```
 
 \[1\] [J. Chem. Phys. 141, 044126 (2014)][Tu2014]  
