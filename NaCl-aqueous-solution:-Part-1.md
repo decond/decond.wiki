@@ -666,7 +666,7 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
    lincs-iter = 2             ; increase to 2 for NVE
    verlet-buffer-tolerance =  ; to be set later, refer to the NOTE message from grompp
    ```
-   > Add `nstxout` and `nstvout`, their values depend on the system; add `nstcomm` and `nstcalcenergy`, set both to 1 so that the motion of center of mass is removed every step; Set [`lincs-iter`](http://manual.gromacs.org/documentation/5.1.1/user-guide/mdp-options.html#mdp-lincs-iter) to 2 for energy conservation in _NVE_ simulations
+   > Add `nstxout` and `nstvout`, their values depend on the system; add `nstcomm` and `nstcalcenergy`, set both to 1 so that the motion of center of mass is removed every step; set [`lincs-iter`](http://manual.gromacs.org/documentation/5.1.1/user-guide/mdp-options.html#mdp-lincs-iter) to 2 for energy conservation in _NVE_ simulations
 
    The value of `verlet-buffer-tolerance` should be set according to the NOTE message of grompp. First run
    ```
