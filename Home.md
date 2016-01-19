@@ -30,6 +30,8 @@ git clone https://github.com/decond/decond.git <Decond>
 
 
 ### Compile the Fortran binary `decond`
+> One can skip compiling `decond` if only `dec` is needed. On a personal computer, for example, one usually does not run `decond` but may want to analyze the data with `dec`.
+
 1. Prepare the dependent libraries
    - Customized XTC library  
      The source is included at `<Decond>/fortran/lib/xdrfile-1.1.4-d`. ([[Details...|XTC Library]])
