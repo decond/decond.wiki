@@ -15,18 +15,18 @@ In addition, several Python scripts that demonstrate how to read and plot the an
 Installing
 ==========
 ### Download the package
-Download the latest Decond from https://github.com/decond/decond/releases and extract the files to the directory where you want Decond to be installed, let's call the directory `<Decond>`. For example,
+If you know [Git](https://git-scm.com/), you can simply run `git clone` to clone the whole repository to the directory where you want Decond to be installed, let's call the directory `<Decond>`.
+```shell
+git clone https://github.com/decond/decond.git <Decond>
+```
+
+Or you can download Decond from https://github.com/decond/decond/releases and extract the files to `<Decond>`. For example,
 ```
 wget https://github.com/decond/decond/archive/v0.4.3.tar.gz
 tar -zxvf v0.4.3
 mv decond-0.4.3/* <Decond>/
 ```
-> Note that `<Decond>` should be replaced with the real directory path that the user chose, such as `$HOME/Decond`.
-
-Or if you know [Git](https://git-scm.com/), you can simply run `git clone` to clone the whole repository to `<Decond>`.
-```shell
-git clone https://github.com/decond/decond.git <Decond>
-```
+> Note that `<Decond>` should be replaced with the real directory path that the user chose, such as `$HOME/decond`.
 
 
 ### Compile the Fortran binary `decond`
