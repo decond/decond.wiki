@@ -25,6 +25,7 @@ cd ~/nacl-tutorial/5-md-nve
    ```
 
    You should now obtain a file called `corr.eps`, which looks like this:  
+
    ![nacl-corr1.png](assets/nacl-corr1.png)
 
 
