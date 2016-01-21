@@ -21,15 +21,20 @@ cd ~/nacl-tutorial/5-md-nve
 2. Plot `md0/corr.c5` with `plot-corr.py`  
    Run the plotting script by
    ```
-   ~/local/decond/python/plot/plot-corr.py corr.c5
+   ./plot-corr.py corr.c5
    ```
 
    You should now obtain a file called `corr.eps`, which looks like this:  
    ![nacl-corr1.png](assets/nacl-corr1.png)
 
-   > Don't forget you can read the help message of `plot-corr.py` by
+   > **NOTE:**
+   > If error occurs or the `corr.eps` is blank, it is likely that the problem is from TeX. So please modify the plotting script by changing  
    > ```
-   > ./plot-corr.py -h
+   > usetex = True
+   > ```
+   > to
+   > ```
+   > usetex = False
    > ```
 
 
