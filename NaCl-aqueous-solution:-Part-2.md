@@ -103,7 +103,31 @@ cd ~/nacl-tutorial/5-md-nve
    ![nacl-rdf-D-ecdec-1.png](assets/nacl-rdf-D-ecdec-1.png)
 
 
-4. [`plot-rdf-D-ecdec.py`](https://github.com/decond/decond/blob/master/python/plot/plot-rdf-D-ecdec.py)
+8. Customize `plot-rdf-D-ecdec.py`
+   Improve the previous figure by modifying the following variables in `plot-rdf-D-ecdec.py`
+
+   ```
+   label = ['Na$^+$', 'Cl$^-$']
+   color = ['b', 'g', 'b', 'r', 'g']
+   threshold = 0.1
+   rdf_top = 6
+   D_top = 0.3
+   D_bottom = -0.1
+   sig_top = 12
+   sig_bottom = 2
+   D_yticks = np.arange(-0.1, 0.31, 0.1)
+   sig_yticks = np.arange(2, 12.1, 2)
+   ylabel_coord = (-0.15, 0.5)
+   ```
+
+   Run the script again
+   ```
+   ./plot-rdf-D-ecdec.py decond-0-9.d5
+   ```
+
+   The new `rdf-D-ecdec.eps` should look like:  
+   ![nacl-rdf-D-ecdec-2.png](assets/nacl-rdf-D-ecdec-2.png)
+
 
 5. [`plot-sdcorr.py`](https://github.com/decond/decond/blob/master/python/plot/plot-sdcorr.py)
 
