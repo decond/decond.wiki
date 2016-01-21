@@ -42,7 +42,7 @@ cd ~/nacl-tutorial/5-md-nve
 
 
 3. Customize `plot-corr.py`  
-   Change the three variables `label`, `color`, and `xmax` from `None` to
+   Edit the file `plot-corr.py` and change the three variables `label`, `color`, and `xmax` from `None` to
    ```
    label = ['Na$^+$', 'Cl$^-$']
    color = ['b', 'g', 'b', 'r', 'g']
