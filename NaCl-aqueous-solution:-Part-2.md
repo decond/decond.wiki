@@ -9,7 +9,7 @@ Before we start, let's make sure we are in the `~/nacl-tutorial/5-md-nve` direct
 cd ~/nacl-tutorial/5-md-nve
 ```
 
-1. Copy the `plot-corr.py` script  
+1. Copy `plot-corr.py`  
    It is recommended to copy the plotting script out first, so that we can modify it freely without losing the original one. In this tutorial, let's copy the script to our current directory
 
    ```
@@ -86,6 +86,21 @@ cd ~/nacl-tutorial/5-md-nve
                    +/-[ 0.04382065  0.04456293  0.12871413  0.11096887  0.24601412]
                    Total: 9.68016048199 +/- 0.178669087836
    ```
+
+
+6. Copy `plot-rdf-D-ecdec.py`
+   Similar to step 1
+   ```
+   cp ~/local/decond/python/plot/plot-rdf-D-ecdec.py .
+   ```
+
+
+7. Run `plot-rdf-D-ecdec.py`  
+   ```
+   ./plot-rdf-D-ecdec.py decond-0-9.d5
+   ```
+   The output file is `nacl-rdf-D-ecdec-1.png` and looks like  
+   ![nacl-rdf-D-ecdec-1.png](assets/nacl-rdf-D-ecdec-1.png)
 
 
 4. [`plot-rdf-D-ecdec.py`](https://github.com/decond/decond/blob/master/python/plot/plot-rdf-D-ecdec.py)
