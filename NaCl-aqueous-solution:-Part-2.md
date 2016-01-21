@@ -18,6 +18,7 @@ cd ~/nacl-tutorial/5-md-nve
 
    > If you installed Decond in a different place, remember to change the path accordingly.
    
+
 2. Plot `md0/corr.c5` with `plot-corr.py`  
    Run the plotting script by
    ```
@@ -39,6 +40,7 @@ cd ~/nacl-tutorial/5-md-nve
    > usetex = False
    > ```
 
+
 3. Customize `plot-corr.py`  
    Change the three variables `label`, `color`, and `xmax` from `None` to
    ```
@@ -55,9 +57,36 @@ cd ~/nacl-tutorial/5-md-nve
    ![nacl-corr2.png](assets/nacl-corr2.png)
 
 
-2. [`dec new`](Using dec#new)
+4. Get `.d5` file
+   From the `corr.eps` obtained in the previous steps, we know the strong correlation persists for only a few 0.1 ps. So it is safe to choose the fitting range as, say, 80 to 100 ps. Run [`dec new`](Using dec#new) to fit the data and get `.d5` file
+   ```
+   dec new -f 80 100 md[0-9]/corr.c5 -o decond-0-9.d5
+   ```
+   Here we explicitly set the output filename as `decond-0-9.d5`.
 
-3. [`dec report`](Using dec#report)
+
+5. Get diffusion constant and conductivity
+   With the `d5` file, it is easy to get the diffusion constant and conductivity by running [`dec report`](Using dec#report)
+   ```
+   dec report decond-0-9.d5
+   ```
+   You should see the results in the standard output:
+   ```
+   Diffusion
+   =========
+   Fit (ps)        Diffusion (m$^2$ s$^{-1}$)
+   [  80.  100.]      [  1.88536636e-09   2.18164519e-09]
+                   +/-[  1.23301379e-11   1.25389984e-11]
+
+
+   Electrical conductivity
+   =======================
+   Fit (ps)        Electrical conductivity (S m$^{-1}$)
+   [  80.  100.]      [ 6.70049071  7.75344976 -0.51314763 -2.18849956  0.1176902 ]
+                   +/-[ 0.04382065  0.04456293  0.12871413  0.11096887  0.24601412]
+                   Total: 9.68016048199 +/- 0.178669087836
+   ```
+
 
 4. [`plot-rdf-D-ecdec.py`](https://github.com/decond/decond/blob/master/python/plot/plot-rdf-D-ecdec.py)
 
