@@ -99,7 +99,7 @@ cd ~/nacl-tutorial/5-md-nve
    ```
    ./plot-rdf-D-ecdec.py decond-0-9.d5
    ```
-   The output file is `nacl-rdf-D-ecdec-1.png` and looks like  
+   The output file is `rdf-D-ecdec.png` and looks like  
    ![nacl-rdf-D-ecdec-1.png](assets/nacl-rdf-D-ecdec-1.png)
 
 
