@@ -27,6 +27,8 @@ cd ~/nacl-tutorial/5-md-nve
    You should now obtain a file called `corr.eps`, which looks like this:  
    ![nacl-corr1.png](assets/nacl-corr1.png)
 
+   This figure shows the correlation for the whole time range. However, the strong correlation only persists for a short time, so it is not informative to plot like this. Let's do some modification in the next step.
+
    > **NOTE:**
    > If error occurs or the `corr.eps` is blank, it is likely that the problem is from TeX. So please modify the plotting script by changing  
    > ```
@@ -36,6 +38,21 @@ cd ~/nacl-tutorial/5-md-nve
    > ```
    > usetex = False
    > ```
+
+3. Customize `plot-corr.py`  
+   Change the three variables `label`, `color`, and `xmax` from `None` to
+   ```
+   label = ['Na$^+$', 'Cl$^-$']
+   color = ['b', 'g', 'b', 'r', 'g']
+   xmax = 1
+   ```
+   and run the script again
+   ```
+   ./plot-corr.py corr.c5
+   ```
+
+   You should now see the new `corr.eps` look like this  
+   ![nacl-corr2.png](assets/nacl-corr2.png)
 
 
 2. [`dec new`](Using dec#new)
