@@ -103,7 +103,7 @@ cd ~/nacl-tutorial/5-md-nve
    ![nacl-rdf-D-ecdec-1.png](assets/nacl-rdf-D-ecdec-1.png)
 
 
-8. Customize `plot-rdf-D-ecdec.py`
+8. Customize `plot-rdf-D-ecdec.py`  
    Improve the previous figure by modifying the following variables in `plot-rdf-D-ecdec.py`
 
    ```
