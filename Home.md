@@ -9,6 +9,7 @@
   - **[Analyze with dec](#analyze-with-dec)**
   - **[Visualize results](#visualize-results)**
 - **[Tutorial](#tutorial)**
+  - **[[NaCl aqueous solution]]**
 - **[Citing](#citing)**
 
 
