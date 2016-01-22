@@ -1,5 +1,6 @@
-### [Installing](#installing)
-### [Using](#using)
+- **[Overview](#overview)**
+- **[Installing](#installing)**
+- **[Using](#using)**
 
 
 Overview
