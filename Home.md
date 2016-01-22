@@ -1,4 +1,4 @@
-[Installing](#Installing)
+[Installing](#installing)
 
 Overview
 ==========
