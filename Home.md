@@ -1,3 +1,5 @@
+[[Installing|#Installing]]
+
 Overview
 ==========
 Decond calculates the decomposed electrical conductivity of ionic systems by decomposing the [Green-Kubo formula](https://www.wikiwand.com/en/Green%E2%80%93Kubo_relations), as described in [J. Chem. Phys. 141, 044126 (2014)][Tu2014]. The time correlation functions of velocities of ions needed by the formula is provided by molecular dynamics simulations (MD). Currently only the trajectories from [GROMACS](http://www.gromacs.org/) are supported.
