@@ -31,7 +31,7 @@ cd ~/nacl-tutorial/5-md-nve
    This figure shows the correlation for the whole time range. However, the strong correlation only persists for a short time, so it is not informative to plot like this. Let's do some modification in the next step.
 
    > **NOTE:**
-   > If error occurs or the `corr.eps` is blank, it is likely that the problem is from TeX. So please modify the plotting script by changing  
+   > If error occurs or the `corr.eps` is blank, it is likely that the TeX system on your machine does not behave nicely with Python. In that case, please modify the plotting script by changing  
    > ```
    > usetex = True
    > ```
@@ -39,7 +39,8 @@ cd ~/nacl-tutorial/5-md-nve
    > ```
    > usetex = False
    > ```
-
+   > 
+   > However, it is just a workaround. It is recommended to find another machine, such as your own laptop, to run the plotting scripts for production purpose.
 
 3. Customize `plot-corr.py`  
    Edit the file `plot-corr.py` and change the three variables `label`, `color`, and `xmax` from `None` to
