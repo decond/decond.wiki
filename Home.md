@@ -142,7 +142,7 @@ The data in `decond.d5` can be visualized in several ways.
 
 Tutorial
 ==========
-- [[NaCl aqueous solution]] ... _work in progress_
+- [[NaCl aqueous solution]]
 
 
 Citing
