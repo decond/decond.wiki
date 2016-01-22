@@ -21,7 +21,7 @@ The goal of part 1 is to obtain the [`corr.c5`](https://github.com/decond/decond
 
 0. Preparing the system
 -----------------------
-In this preparation stage, the goal is to obtain the `.gro` (initial configuration) and `.top` (forcefield) files for the system. If these files are already available to you, you can skip to the next stage.
+In this preparation stage, the goal is to obtain the `.gro` (initial configuration) and `.top` (forcefield) files for the system. If these files are already available to you, you can skip to the [next stage](#1-energy-minimization).
 
 1. Create a working directory
 
