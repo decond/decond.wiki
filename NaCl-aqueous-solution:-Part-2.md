@@ -129,7 +129,44 @@ cd ~/nacl-tutorial/5-md-nve
    ![nacl-rdf-D-ecdec-2.png](assets/nacl-rdf-D-ecdec-2.png)
 
 
-5. [`plot-sdcorr.py`](https://github.com/decond/decond/blob/master/python/plot/plot-sdcorr.py)
+9. Copy `plot-sdcorr.py`
+   Similarly
+   ```
+   cp ~/local/decond/python/plot/plot-sdcorr.py .
+   ```
+
+
+7. Run `plot-sdcorr.py`  
+   ```
+   ./plot-sdcorr.py decond-0-9.d5
+   ```
+   The output file is `sdcorr.eps` and looks like  
+   ![nacl-sdcorr-1.png](assets/nacl-sdcorr-1.png)
+
+   The figure does not give us much information, because the strong correlation occurs within only several 0.1 ps as shown in step 3. We have to customize the script to plot only the relevant data.
+
+8. Customize `plot-sdcorr.py`  
+   Improve the previous figure by modifying the following variables in `plot-sdcorr.py`
+
+   ```
+   label = ['Na$^+$', 'Cl$^-$']
+   threshold = 0.1  # e.g. threshold = 0.1
+   tmin, tmax = 0, 0.8
+   rmin, rmax = 2, 8
+   xticks = np.arange(0, 0.8, 0.2)
+   cbounds = np.arange(-0.2, 2.001, 0.05)
+   colorbar_ticks = np.arange(0, 2.001, 0.5)
+   crange = 2
+   ```
+
+   Run the script again
+   ```
+   ./plot-sdcorr.py decond-0-9.d5
+   ```
+
+   The new `sdcorr.eps` should look like:  
+   ![nacl-sdcorr-2.png](assets/nacl-sdcorr-2.png)
+
 
 6. [`dec add`](Using dec#add)
 
