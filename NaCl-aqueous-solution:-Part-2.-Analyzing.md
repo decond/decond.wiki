@@ -130,14 +130,14 @@ cd ~/nacl-tutorial/5-md-nve
    ![nacl-rdf-D-ecdec-2.png](assets/nacl-rdf-D-ecdec-2.png)
 
 
-9. Copy `plot-sdcorr.py`
+9. Copy `plot-sdcorr.py`  
    Similarly
    ```
    cp ~/local/decond/python/plot/plot-sdcorr.py .
    ```
 
 
-7. Run `plot-sdcorr.py`  
+10. Run `plot-sdcorr.py`  
    ```
    ./plot-sdcorr.py decond-0-9.d5
    ```
@@ -146,7 +146,7 @@ cd ~/nacl-tutorial/5-md-nve
 
    The figure does not give us much information, because the strong correlation occurs within only several 0.1 ps as shown in step 3. We have to customize the script to plot only the relevant data.
 
-8. Customize `plot-sdcorr.py`  
+11. Customize `plot-sdcorr.py`  
    Improve the previous figure by modifying the following variables in `plot-sdcorr.py`
 
    ```
