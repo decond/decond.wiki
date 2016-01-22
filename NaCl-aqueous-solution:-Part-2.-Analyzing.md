@@ -66,7 +66,7 @@ cd ~/nacl-tutorial/5-md-nve
    Here we explicitly set the output filename as `decond-0-9.d5`.
 
 
-5. Get diffusion constant and conductivity
+5. Get diffusion constant and conductivity  
    With the `d5` file, it is easy to get the diffusion constant and conductivity by running [`dec report`](Using dec#report)
    ```
    dec report decond-0-9.d5
