@@ -34,7 +34,7 @@ If one knows [Git](https://git-scm.com/), one can simply run `git clone` to clon
 git clone https://github.com/decond/decond.git <Decond>
 ```
 
-Or, if Git is not a choice, one can download Decond from https://github.com/decond/decond/releases and extract the files to `<Decond>`. For example,
+Or, if Git is not an option, one can download Decond from https://github.com/decond/decond/releases and extract the files to `<Decond>`. For example,
 ```
 wget https://github.com/decond/decond/archive/v0.4.3.tar.gz
 tar -zxvf v0.4.3
