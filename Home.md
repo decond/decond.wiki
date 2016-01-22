@@ -1,6 +1,15 @@
 - **[Overview](#overview)**
 - **[Installing](#installing)**
+  - **[Download the package](#download-the-package)**
+  - **[Compile the Fortran binary decond](#compile-the-fortran-binary-decond)**
+  - **[Prepare Python environment for dec](#prepare-python-environment-for-dec)**
 - **[Using](#using)**
+  - **[Prepare MD files](#prepare-md-files)**
+  - **[Run decond](#run-decond)**
+  - **[Analyze with dec](#analyze-with-dec)**
+  - **[Visualize results](#visualize-results)**
+- **[Tutorial](#tutorial)**
+- **[Citing](#citing)**
 
 
 Overview
