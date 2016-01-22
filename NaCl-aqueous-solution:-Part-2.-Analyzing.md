@@ -58,7 +58,7 @@ cd ~/nacl-tutorial/5-md-nve
    ![nacl-corr2.png](assets/nacl-corr2.png)
 
 
-4. Get `.d5` file
+4. Get `.d5` file  
    From the `corr.eps` obtained in the previous steps, we know the strong correlation persists for only a few 0.1 ps. So it is safe to choose the fitting range as, say, 80 to 100 ps. Run [`dec new`](Using dec#new) to fit the data and get `.d5` file
    ```
    dec new -f 80 100 md[0-9]/corr.c5 -o decond-0-9.d5
