@@ -88,7 +88,7 @@ cd ~/nacl-tutorial/5-md-nve
    ```
 
 
-6. Copy `plot-rdf-D-ecdec.py`
+6. Copy `plot-rdf-D-ecdec.py`  
    Similar to step 1
    ```
    cp ~/local/decond/python/plot/plot-rdf-D-ecdec.py .
@@ -168,8 +168,9 @@ cd ~/nacl-tutorial/5-md-nve
    ![nacl-sdcorr-2.png](assets/nacl-sdcorr-2.png)
 
 
-6. [`dec add`](Using dec#add)
+### Exercise
+- Run more simulations and `decond` to get more `md*/corr.c5`, and then use [`dec add`](Using dec#add) to add those new data into existing `decond-0-9.d5`.
 
-7. [`dec fit`](Using dec#fit)
+- Use [`dec fit`](Using dec#fit) to change/add fitting ranges, and then run `dec report` to see the differences.
 
-8. [`dec window`](Using dec#window)
+- Use [`dec window`](Using dec#window) to enlarge the spatial bin size of `decond-0-9.d5`, and then plot `rdf-D-ecdec.eps` to see the difference.
