@@ -1,5 +1,5 @@
 Part 1. Sampling
-======
+================
 The goal of part 1 is to obtain the [`corr.c5`](https://github.com/decond/decond/wiki/Correlation-data-file-(corr.c5)) files, which will be further analyzed by [`dec`](https://github.com/decond/decond/wiki/Using-dec) in [[part 2|NaCl-aqueous-solution:-Part-2.-Analyzing]]. Part 1 is divided into the following stages:  
 
 * [0. Preparing the system](#0-preparing-the-system)
