@@ -1,66 +1,101 @@
-`decond` accepts the following arguments:
-
+The `decond` command has the following structure:
 ```
-$ decond <trrfile> <logfile> <numFrameToRead> <-pa | -pm ...> [options]
-options:
-  -pa <topfile.top> <molecule1> <start_index1> [<molecule2> <start_index2>...]:
-   read charges automatically from topology file. ignored when -pm is given
+$ decond <mode arguments> <parameters> <optional arguments>
+```
+where `<mode arguments>` and `<parameters>` are necessary arguments.
 
-  -pm <molecule1> <charge1> <number1> [<molecule2> <charge2> <number2>...]:
-   manually assign charges for single-atom-molecule system
+Below lists all the available arguments:
+```
+Necessary arguments
+==================================================================
 
-  -o <outfile>: output filename. default = corr.c5
+Mode arguments (select only one of the modes and provide the corresponding arguments)
+--------------------------------
+-ec0 <trajectory.trr> <topfile.top> <molecule1> <start_index1> [<molecule2> <start_index2>...]:
+     calculate the electrical conductivity with the system topology file provided
 
-  -l <maxlag>: maximum time lag in frames. default = <numFrameToRead - 1>
+-ec1 <trajectory.trr> <molecule1> <charge1> <number1> [<molecule2> <charge2> <number2>...]:
+     calculate the electrical conductivity with the molecule charges and numbers specified manually
 
-  -skiptrr <skip>: skip every <skip>th frame when reading trr.
-                   skip=1 means no frames are skipped, which is default.
-                   skip=2 means reading every 2nd frame.
+-vsc <trajectory.xyz> <molecule1> <number1> [<molecule2> <number2>...]:
+     calculate the viscosity
 
-  -skipeng <skip>: skip every <skip>th frame when reading energy trajectory.
-                   skip=1 means no frames are skipped, which is default.
-                   skip=2 means reading every 2nd frame.
+Parameters
+--------------------------------
+-T <temperature> or <GROMACS logfile>: either manually input the temperature value or provide a GROMACS logfile
 
-  -sd: do spatial decomposition if this flag is given. default no sd.
+-n <numFrameToRead>: the number of frames to read in the trajectory file
 
-  -ed <engtraj> <engtraj> ...:
-   do energy decomposition with the given energy trajectories. default no ed.
 
-  -sbwidth <sBinWidth(nm)>: spatial-decomposition bin width. default = 0.01.
-                            only meaningful when -sd is given.
+Optional arguments
+==================================================================
+-v: show version number
 
-  -ebwidth <eBinWidth(kcal/mol)>: energy-decomposition bin width. default = 0.1
-                                  only meaningful when -ed is given.
+-o <outfile>: output filename. default = corr.h5
 
-  -d <numDomain_r> <numDomain_c>:
+-l <maxlag>: maximum time lag in frames. default = <numFrameToRead - 1>
+
+-skiptrj <skip>: skip=1 means no frames are skipped, which is default.
+                 skip=2 means reading every 2nd frame.
+
+-skipeng <skip>: skip=1 means no frames are skipped, which is default.
+                 skip=2 means reading every 2nd frame.
+
+-sd: do spatial decomposition.
+
+-ed <engtraj> <engtraj> ...: do energy decomposition.
+
+-sbwidth <sBinWidth(nm)>:
+         spatial-decomposition bin width. default = 0.01.
+         only meaningful when -sd is given.
+
+-ebwidth <ebinwidth(kcal/mol)>:
+         energy-decomposition bin width. default = 0.1
+         only meaningful when -ed is given.
+
+-d <num_domain_r> <num_domain_c>:
    manually assign the MPI decomposition pattern
 ```
 
-### Necessary positional arguments
-`decond` takes three necessary positional arguments `<trrfile>`, `<logfile>` and `<numFrameToRead>`, which are the MD trajectory file, GROMACS log file, and the number of frames to read, respectively. They are followed by the last set of necessary arguments, which must be either `-pa ...` or `-pm ...`.
+## Mode arguments
+The mode arguments tell `decond` which physical quantity to calculate and what the necessary parameters are. Only one mode should be given at a time. Each mode has a similar argument structure:
+```
+-mode <trajectory file> <arguments for 1st molecule> [arguments for 2nd molecule] ...
+```
 
-`-pa` and `-pm` are the two modes for `decond` to read the topology and charges of the system. `-pa` means automatic mode; in such a mode, `decond` reads the topology and charges from the given topology file automatically. `-pm` means manual mode, which makes `decond` read only the charges from the user input commands with the assumption that the ions are all monoatomic ions. They are mutually exclusive; only one can be given at a time. Each of them takes different set of arguments.
+- In `ec0` mode, `decond` reads the number of molecules in the system and the mass and charge of each atom from the given topology file automatically.
 
-- **-pa** `<topfile.top> <molecule1> <start_index1> [<molecule2> <start_index2>...]`  
-  * In this mode, the program reads the topology file `<topfile.top>` for the number of molecules in the system and the mass and charge of each atom.  
-  * `<molecule1>` is the name of the first molecule of which the velocity correlation is going to be calculated, and it must be consistent with one of the molecule names listed at the end of `<topfile.top>`.  
-  * `<start_index1>` is the starting _**atom index**_ of the first atom of `<molecule1>`; it can be obtained by looking at the `gro` file of the system.
-  * Multiple sets of `<molecule> <start_index>` pair can be given.
+- In `ec1` mode, `decond` reads the number of molecules and the charges from the user input with the assumption that the ions are all monoatomic ions.
 
-  Example:
-  - `-pa topfile.top Na 1 Cl 11`: For a system composed of 10 NaCl (atoms 1 to 10 are Na, 11 to 20 are Cl)
-  - `-pa topfile.top c4 1 ntf2 5401`: For a system composed of 216 [C4mim][NTf2] \(atoms 1 to 5400 are [C4mim], 5401 to 8640 are [NTf2])
+- In `vsc` mode, `decond` reads the arguments in a similar way as `ec1` with the difference that no charges are needed.
 
-- **-pm** `<molecule1> <charge1> <number1> [<molecule2> <charge2> <number2>...]`  
-  * In this mode, users specify the molecule names, charges, and the number of molecules for each molecule type.
+### Note:
+- `<molecule1>` is the name of the first molecule of which the correlation is going to be calculated, and it must be consistent with one of the molecule names listed at the end of `<topfile.top>` in `ec0` mode.
 
-  Example:
-  * `-pm topfile.top Na 1 10 Cl -1 10`: For a system composed of 10 NaCl
-  * `-pm topfile.top c4 1 216 ntf2 -1 216`: For a system composed of 216 [C4mim][NTf2] with its trajectory being transformed to the **center-of-mass trajectory**.
+- `<start_index1>` in `ec0` mode is the starting _**atom index**_ of the first atom of `<molecule1>`; it can be obtained by looking at the `gro` file of the system.
 
+- Currently, `ec0` and `ec1` support only `trr` trajectory file and `vsc` supports only [`xyz`](http://www.ks.uiuc.edu/Research/vmd/plugins/molfile/xyzplugin.html) trajectory file.
 
-### Optional arguments
-`decond` also accepts several optional arguments, which are explained below.
+### Example:
+- `-ec0 trrfile.trr topfile.top Na 1 Cl 11`:  
+   For a system composed of 10 NaCl (atoms 1 to 10 are Na, 11 to 20 are Cl)
+
+- `-ec0 trrfile.trr topfile.top c4 1 ntf2 5401`:  
+   For a system composed of 216 [C4mim][NTf2] \(atoms 1 to 5400 are [C4mim], 5401 to 8640 are [NTf2])
+
+- `-ec1 trrfile.trr Na 1 10 Cl -1 10`:  
+   For a system composed of 10 NaCl
+
+- `-ec1 trrfile.trr c4 1 216 ntf2 -1 216`:  
+   For a system composed of 216 [C4mim][NTf2] with its trajectory being transformed to the **center-of-mass trajectory**.
+
+- `-vsc xyzfile.xyz LJ 1000`:  
+   For a system of 1000 LJ particles
+
+## Parameters
+Parameters should already be quite self-explanatory in the argument list.
+
+## Optional arguments
 - **-o** `<outfile>`  
   One can choose whatever output filename. Default is `corr.c5`. Note that `decond` will refuse to overwrite any existing HDF5 data file. Therefore when running `decond` for multiple times in the same directory, one has to either rename the old file first or use this option to change the output filename.
 
