@@ -729,7 +729,7 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
       numframe=100001
       maxlag=10000
 
-      $MPI_COMMAND $decond $trrfile $logfile $numframe -l $maxlag -pa $topfile NA 3001 CL 3019 -sd
+      $MPI_COMMAND $decond -ec0 $trrfile $topfile NA 3001 CL 3019 -T $logfile -n $numframe -l $maxlag -sd
       ```
 
 4. Go back to the parent directory `5-md-nve`
