@@ -2,7 +2,7 @@ The following plotting Python scripts are included in the [`<Decond>/python/plot
    * [`plot-corr.py`](https://github.com/decond/decond/blob/master/python/plot/plot-corr.py):  
      plots [`/nCorr`](Correlation-data-file-(corr.c5)#explaining-the-datasets) data, that is Fig. 2 of the paper [\[1\]][Tu2014].
 
-   * [`plot-rdf-D-ecdec.py`](https://github.com/decond/decond/blob/master/python/plot/plot-rdf-D-ecdec.py):  
+   * [`plot-rdf-D-decqnt.py`](https://github.com/decond/decond/blob/master/python/plot/plot-rdf-D-decqnt.py):  
      plots Fig. 1 of the paper [\[1\]][Tu2014].
 
    * [`plot-sdcorr.py`](https://github.com/decond/decond/blob/master/python/plot/plot-sdcorr.py):  
