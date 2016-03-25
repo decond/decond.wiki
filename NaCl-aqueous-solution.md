@@ -1,4 +1,4 @@
-In this tutorial, 1 _m_ NaCl aqueous solution (18 NaCl and 1000 water molecules) simulated with GROMACS 5.1.x in double precision will be used for demonstration to show how the spatial decomposition is done through Decond step by step.
+In this tutorial, 1 _m_ NaCl aqueous solution (18 NaCl and 1000 water molecules) simulated with GROMACS 5.1.x in double precision will be used for demonstrating how the spatial decomposition is done through Decond (v0.4.6) step by step.
 
 The tutorial is divided into two parts, please click the header to enter the corresponding part:
 
