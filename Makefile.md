@@ -1,22 +1,23 @@
-Currently, users have to manually modify the [Makefile](https://github.com/decond/decond/blob/master/fortran/Makefile) at `<Decond>/fortran/Makefile` for compiling `decond`. One can read the [Make manual](https://www.gnu.org/software/make/manual/) for thorough understanding of the Makefile syntax. Basically, users only have to modify the top section of the Makefile marked as "Essential modification":
+Currently, users have to manually modify the [Makefile](https://github.com/decond/decond/blob/master/fortran/Makefile) at `<Decond>/fortran/Makefile` for compiling `decond`. One can read the [Make manual](https://www.gnu.org/software/make/manual/) for thorough understanding of the Makefile syntax. Basically, users only have to modify the top section of the Makefile marked as "Basic modification":
 
 ```Makefile
-# ===== Essential modification =====
-FC = ifort
-H5PFC = h5pfc
-FCMPI = mpiifort   # FCMPI must be the same compiler that was used to compile h5pfc
-MODFLAG = -module  # -module for Intel ifort, -J for GNU gfortran, -M for Fujitsu frt
+# ===== Basic modification =====
+# Hopefully it will be enough by just modifying this block
 
-## XTC Library
-XDRFILEDIR = $(HOME)/local
-XDRFILELINK = -L$(XDRFILEDIR)/lib -lxdrfile
+# MPI Fortran compiler, use h5pfc if available
+FC = h5pfc
 
-## HDF5 Library
-HDF5_INCLUDE_DIR = $(HOME)/local/include
+# -module for Intel ifort, -J for GNU gfortran, -M for Fujitsu frt
+MODFLAG = -module
 
-## FFTW3 Library
-FFTWDIR = $(HOME)/local
-FFTWLINK = $(FFTWDIR)/lib/libfftw3.a
+# XTC Library directory (where lib/ and include/ are located inside)
+XDRFILE_DIR = $(HOME)/local/xdrfile-1.1.1-d
+
+# HDF5 Library directory (where lib/ and include/ are located inside)
+HDF5_DIR = $(HOME)/local/hdf5-1.8.15
+
+# FFTW3 Library directory (where lib/ and include/ are located inside)
+FFTW_DIR = $(HOME)/local/fftw-3.3.4
 ```
 
 ### Compiling `decond` with `make`
