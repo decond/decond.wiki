@@ -22,9 +22,11 @@ Mode arguments (select only one of the modes and provide the corresponding argum
 
 Parameters
 --------------------------------
--T <temperature> or <GROMACS logfile>: either manually input the temperature value or provide a GROMACS logfile
+-T <temperature> or <GROMACS logfile>:
+   either manually input the temperature value or provide a GROMACS logfile
 
--n <numFrameToRead>: the number of frames to read in the trajectory file
+-n <numFrameToRead>:
+   the number of frames to read in the trajectory file
 
 
 Optional arguments
