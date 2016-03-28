@@ -15,11 +15,11 @@
 
 Overview
 ==========
-Decond calculates the decomposed electrical conductivity of ionic systems by decomposing the [Green-Kubo formula](https://www.wikiwand.com/en/Green%E2%80%93Kubo_relations), as described in [J. Chem. Phys. 141, 044126 (2014)][Tu2014]. The time correlation functions of velocities of ions needed by the formula is provided by molecular dynamics simulations (MD). Currently only the trajectories from [GROMACS](http://www.gromacs.org/) are supported.
+Decond calculates the decomposed transport quantity of fluid systems by decomposing the [Green-Kubo formula](https://www.wikiwand.com/en/Green%E2%80%93Kubo_relations) as described in [J. Chem. Phys. 141, 044126 (2014)][Tu2014]. The time correlation functions in the formula is provided by the molecular dynamics simulations (MD).
 
-The Decond package mainly consists of two parts:
+Decond package mainly consists of two parts:
 
-1. A Fortran binary (`decond`) that reads in an MD trajectory and outputs the decomposed velocity correlation.
+1. A Fortran program (`decond`) that reads in an MD trajectory and outputs the decomposed correlation data.
 2. A Python script (`dec`) that reads in the decomposed velocity correlation and outputs the analysis results.
 
 In addition, several Python scripts that demonstrate how to read and plot the analysis results are included in the `python/plot/` directory. Users can create their own plotting scripts based on these examples.
