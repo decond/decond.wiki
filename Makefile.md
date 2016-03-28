@@ -11,13 +11,13 @@ FC = h5pfc
 MODFLAG = -module
 
 # XTC Library directory (where lib/ and include/ are located inside)
-XDRFILE_DIR = $(HOME)/local/xdrfile-1.1.4-d
+XDRFILE_DIR = $(HOME)/local
 
 # HDF5 Library directory (where lib/ and include/ are located inside)
-HDF5_DIR = $(HOME)/local/hdf5-1.8.15
+HDF5_DIR = $(HOME)/local
 
 # FFTW3 Library directory (where lib/ and include/ are located inside)
-FFTW_DIR = $(HOME)/local/fftw-3.3.4
+FFTW_DIR = $(HOME)/local
 ```
 
 ### Compiling `decond` with `make`
