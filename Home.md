@@ -104,8 +104,8 @@ Before running `decond`, one needs to prepare the necessary MD files for input. 
 
 [mdp_out]: http://manual.gromacs.org/online/mdp_opt.html#out
 
-- Log file  
-  `decond` reads `.log` file just for the system temperature, which will be recorded in the output for `dec` to calculate the conductivity.
+- Log file _(optional)_
+  `decond` reads `.log` file just for the system temperature, which will be recorded in the output for `dec` to calculate the transport quantity. Optionally, one can choose to input the temperature value manually.
 
 - Topology _(optional for monoatomic ionic systems)_  
   `decond` reads the topology file for the ion charges and for calculating the center of mass of each ion molecule. If the ionic system only consists of monoatomic ions (*e.g.* NaCl), one can choose not to use the topology file but manually specify the charges and indexes of ions, instead.
