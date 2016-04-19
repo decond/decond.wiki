@@ -23,4 +23,5 @@ Decond provides a slightly customized version of [XTC Library](http://www.gromac
 
 5. `make test 2> /dev/null`  
    Test the install; you should see `Testing basic xdrfile library: PASSED`.
+   > This is an optional step. Skip this step when cross-compiling.
 
