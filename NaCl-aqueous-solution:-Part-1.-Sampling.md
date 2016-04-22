@@ -88,7 +88,7 @@ In this preparation stage, the goal is to obtain the `.gro` (initial configurati
       3.80000   3.80000   3.80000
    ```
 
-   > How much to enlarge is quite arbitrary. Trail and error is our faithful friend. Just remember the goal here is to avoid the system [blowing up](http://www.gromacs.org/Documentation/Terminology/Blowing_Up). If something goes wrong later when doing energy minimization or equilibration, try to come back here and enlarge the system more.
+   > How much to enlarge is quite arbitrary. Trial and error is our faithful friend. Just remember the goal here is to avoid the system [blowing up](http://www.gromacs.org/Documentation/Terminology/Blowing_Up). If something goes wrong later when doing energy minimization or equilibration, try to come back here and enlarge the system more.
 
 Now, we have finished preparing the system and obtained the `solution.gro` and `solution.top`.
 
