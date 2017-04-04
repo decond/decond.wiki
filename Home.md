@@ -156,6 +156,11 @@ Tutorial
 - [[NaCl aqueous solution]]
 
 
+Developing
+==========
+[[Package structure]]
+
+
 Citing
 ==========
 Please cite Decond with the following publications:  
