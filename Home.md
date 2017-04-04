@@ -10,6 +10,7 @@
   - **[Visualize results](#visualize-results)**
 - **[Tutorial](#tutorial)**
   - **[[NaCl aqueous solution]]**
+- **[Developing](#developing)**
 - **[Citing](#citing)**
 
 
