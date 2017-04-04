@@ -159,7 +159,7 @@ Tutorial
 
 Developing
 ==========
-[[Package structure]]
+[[File structure]]
 
 
 Citing
