@@ -172,6 +172,6 @@ cd ~/nacl-tutorial/5-md-nve
 ### Exercise
 - Run more simulations and `decond` to get more `md*/corr.c5`, and then use [`dec add`](Using dec#add) to add those new data into existing `decond-0-9.d5`.
 
-- Use [`dec fit`](Using dec#fit) to change/add fitting ranges, and then run `dec report` to see the differences.
+- Use [`dec fit`](Using-dec#fit) to change/add fitting ranges, and then run `dec report` to see the differences.
 
-- Use [`dec window`](Using dec#window) to enlarge the spatial bin size of `decond-0-9.d5`, and then plot `rdf-D-ecdec.eps` to see the difference.
+- Use [`dec window`](Using-dec#window) to enlarge the spatial bin size of `decond-0-9.d5`, and then plot `rdf-D-ecdec.eps` to see the difference.
