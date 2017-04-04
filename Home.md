@@ -15,7 +15,7 @@
 
 Overview
 ==========
-Decond calculates the decomposed transport quantity of fluid systems by decomposing the [Green-Kubo formula](https://www.wikiwand.com/en/Green%E2%80%93Kubo_relations) as described in [J. Chem. Phys. 141, 044126 (2014)][Tu2014]. The time correlation functions in the formula is provided by the molecular dynamics simulations (MD).
+Decond calculates the decomposed transport quantity of fluid by decomposing the [Green-Kubo formula](https://www.wikiwand.com/en/Green%E2%80%93Kubo_relations) as described in [J. Chem. Phys. 141, 044126 (2014)][Tu2014]. The data for calculating the time correlation functions in the formula are provided by the molecular dynamics simulations (MD).
 
 Decond package mainly consists of two parts:
 
