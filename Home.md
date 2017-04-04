@@ -17,10 +17,10 @@ Overview
 ==========
 Decond calculates the decomposed transport quantity of fluid by decomposing the [Green-Kubo formula](https://www.wikiwand.com/en/Green%E2%80%93Kubo_relations) as described in [J. Chem. Phys. 141, 044126 (2014)][Tu2014]. The data for calculating the time correlation functions in the formula are provided by the molecular dynamics simulations (MD).
 
-Decond package mainly consists of two parts:
+Decond package consists of two parts:
 
 1. A Fortran program (`decond`) that reads in an MD trajectory and outputs the decomposed correlation data.
-2. A Python script (`dec`) that reads in the decomposed velocity correlation and outputs the analysis results.
+2. A Python script (`dec`) that reads in the decomposed correlation and outputs the analysis results.
 
 In addition, several Python scripts that demonstrate how to read and plot the analysis results are included in the `python/plot/` directory. Users can create their own plotting scripts based on these examples.
 
