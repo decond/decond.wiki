@@ -19,8 +19,7 @@ The goal of part 1 is to obtain the [`corr.c5`](https://github.com/decond/decond
 * [5. Production - _NVE_](#5-production---nve)
 
 
-0. Preparing the system
------------------------
+## 0. Preparing the system
 In this preparation stage, the goal is to obtain the `.gro` (initial configuration) and `.top` (forcefield) files for the system. If these files are already available to you, you can skip to the [next stage](#1-energy-minimization).
 
 1. Create a working directory
@@ -94,8 +93,7 @@ In this preparation stage, the goal is to obtain the `.gro` (initial configurati
 Now, we have finished preparing the system and obtained the `solution.gro` and `solution.top`.
 
 
-1. Energy minimization
------------------------
+## 1. Energy minimization
 1. Create a sub-directory for energy minimization
 
    ```shell
@@ -174,8 +172,7 @@ Now, we have finished preparing the system and obtained the `solution.gro` and `
 You should now have obtained the trajectory file `em.trr`, which will be used as the initial configuration for the next stage.
 
 
-2. Equilibration - _NVT_
------------------------
+## 2. Equilibration - _NVT_
 Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fill the space more evenly.
 
 1. Create a sub-directory for _NVT_ equilibration
@@ -254,8 +251,7 @@ Run _NVT_ simulation to roughly mix the solute and solvent and make the atoms fi
 You should now have the [checkpoint file](http://manual.gromacs.org/documentation/5.1.1/user-guide/file-formats.html?highlight=cpt%20file#cpt) `eq-nvt.cpt`, which will be used as the initial configuration in the next stage.
 
 
-3. Equilibration - _NPT_
------------------------
+## 3. Equilibration - _NPT_
 Two phases are needed for this stage, each with different methods of pressure coupling.
 
 ### 3-1. Berendsen barostat
@@ -468,9 +464,7 @@ In this phase, we work under the same directory as in phase 3-1.
    4. Repeat step 6. and 7. to see if more `eq-npt-par` runs are needed.
 
 
-4. Production - _NPT_
------------------------
-
+## 4. Production - _NPT_
 1. Create a sub-directory for production _NPT_
 
    ```shell
@@ -615,8 +609,7 @@ If you follow the above steps, you should now have 10 pairs of `md-npt-*.cpt` an
 It simply depends on your computing resources.
 
 
-5. Production - _NVE_
------------------------
+## 5. Production - _NVE_
 There are many ways to design the workflow for running multiple _NVE_ simulations. Here shows only one example. Once you understand the concept, please feel free to modify the workflow to suit your own needs.
 
 1. Create a sub-directory for production _NVE_
