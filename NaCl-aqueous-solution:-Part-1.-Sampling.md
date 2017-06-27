@@ -58,6 +58,7 @@ In this preparation stage, the goal is to obtain the `.gro` (initial configurati
    ```
    integrator = steep
    ```
+   > This can be done through a one-line script `echo "integrator = steep" > water.mdp`
 
 5. Get `water.tpr`  
    Run `gmx-grompp` to obtain the `tpr` file
