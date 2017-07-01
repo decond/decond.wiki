@@ -571,33 +571,33 @@ In this phase, we work under the same directory as in phase 3-1.
    ```
    You should see something like this:
    ```
-$ tail -n 1 md-npt-*.log
-==> md-npt-1.log <==
-Finished mdrun on rank 0 Wed Jan  6 20:04:12 2016
+   $ tail -n 1 md-npt-*.log
+   ==> md-npt-1.log <==
+   Finished mdrun on rank 0 Wed Jan  6 20:04:12 2016
 
-==> md-npt-2.log <==
-Finished mdrun on rank 0 Wed Jan  6 20:18:27 2016
+   ==> md-npt-2.log <==
+   Finished mdrun on rank 0 Wed Jan  6 20:18:27 2016
 
-==> md-npt-3.log <==
-Finished mdrun on rank 0 Wed Jan  6 20:32:44 2016
+   ==> md-npt-3.log <==
+   Finished mdrun on rank 0 Wed Jan  6 20:32:44 2016
 
-==> md-npt-4.log <==
-Finished mdrun on rank 0 Wed Jan  6 20:46:59 2016
+   ==> md-npt-4.log <==
+   Finished mdrun on rank 0 Wed Jan  6 20:46:59 2016
 
-==> md-npt-5.log <==
-Finished mdrun on rank 0 Wed Jan  6 21:01:16 2016
+   ==> md-npt-5.log <==
+   Finished mdrun on rank 0 Wed Jan  6 21:01:16 2016
 
-==> md-npt-6.log <==
-Finished mdrun on rank 0 Wed Jan  6 21:15:32 2016
+   ==> md-npt-6.log <==
+   Finished mdrun on rank 0 Wed Jan  6 21:15:32 2016
 
-==> md-npt-7.log <==
-Finished mdrun on rank 0 Wed Jan  6 21:29:48 2016
+   ==> md-npt-7.log <==
+   Finished mdrun on rank 0 Wed Jan  6 21:29:48 2016
 
-==> md-npt-8.log <==
-Finished mdrun on rank 0 Wed Jan  6 21:44:06 2016
+   ==> md-npt-8.log <==
+   Finished mdrun on rank 0 Wed Jan  6 21:44:06 2016
 
-==> md-npt-9.log <==
-Finished mdrun on rank 0 Wed Jan  6 21:58:21 2016
+   ==> md-npt-9.log <==
+   Finished mdrun on rank 0 Wed Jan  6 21:58:21 2016
    ```
 
 
