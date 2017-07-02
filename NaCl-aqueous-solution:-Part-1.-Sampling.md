@@ -642,15 +642,8 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
 
    constraints = hbonds
 
-   tcoupl  = nose-hoover
-   tau-t   = 1.0
-   ref-t   = 298
-   tc-grps = System
-
-   pcoupl          = Parrinello-Rahman
-   tau-p           = 1.0
-   ref-p           = 1.0
-   compressibility = 4.5e-5
+   tcoupl  = no
+   pcoupl  = no
 
    gen-vel      = no
    continuation = yes
