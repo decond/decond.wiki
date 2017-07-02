@@ -786,39 +786,39 @@ There are many ways to design the workflow for running multiple _NVE_ simulation
 9. When jobs are finished, check `md-nve.log` file in each `md<i>` to see if the job runs successfully. You should also obtain `md-nve.trr` in each finished `md<i>`.
 
 10. Generate `solution.cpp.top` before running `decond`  
-   `decond` needs a self-contained topology file, so `solution.top` needs to be preprocessed first. This step only needs to be done once.
-   ```
-   cd ~/nacl-tutorial/0-prep
-   cpp -I $HOME/local/gromacs-5.1.1/share/gromacs/top solution.top > solution.cpp.top
-   cd ~/nacl-tutorial/5-md-nve
-   ```
-   > About the preprocessing of topology file, please read the [Prepare MD files](https://github.com/decond/decond/wiki#prepare-md-files) section.
+    `decond` needs a self-contained topology file, so `solution.top` needs to be preprocessed first. This step only needs to be done once.
+    ```
+    cd ~/nacl-tutorial/0-prep
+    cpp -I $HOME/local/gromacs-5.1.1/share/gromacs/top solution.top > solution.cpp.top
+    cd ~/nacl-tutorial/5-md-nve
+    ```
+    > About the preprocessing of topology file, please read the [Prepare MD files](https://github.com/decond/decond/wiki#prepare-md-files) section.
 
 11. Run `decond`  
-   For each `md<i>`, we need `md-nve.log` and `md-nve.trr` to run `decond`. Once we have them, we can submit `decond` job for that `md<i>`.
+    For each `md<i>`, we need `md-nve.log` and `md-nve.trr` to run `decond`. Once we have them, we can submit `decond` job for that `md<i>`.
 
-   _e.g._ To submit the job for `md0`
-   ```
-   cd md0
-   qsub run_decond.sh
-   cd ..
-   ```
+    _e.g._ To submit the job for `md0`
+    ```
+    cd md0
+    qsub run_decond.sh
+    cd ..
+    ```
 
 12. Once all the `decond` jobs are finished, we should have `corr.c5` in each `md<i>` directory
 
-   ```shell
-   $ ls -1 md*/corr.c5
-   md0/corr.c5
-   md1/corr.c5
-   md2/corr.c5
-   md3/corr.c5
-   md4/corr.c5
-   md5/corr.c5
-   md6/corr.c5
-   md7/corr.c5
-   md8/corr.c5
-   md9/corr.c5
-   ```
+    ```shell
+    $ ls -1 md*/corr.c5
+    md0/corr.c5
+    md1/corr.c5
+    md2/corr.c5
+    md3/corr.c5
+    md4/corr.c5
+    md5/corr.c5
+    md6/corr.c5
+    md7/corr.c5
+    md8/corr.c5
+    md9/corr.c5
+    ```
 
 Now is time to proceed to the next part [[NaCl aqueous solution: Part 2. Analyzing|NaCl-aqueous-solution:-Part-2.-Analyzing]] to analyze the data.
 
