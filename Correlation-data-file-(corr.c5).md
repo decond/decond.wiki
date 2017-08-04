@@ -125,6 +125,7 @@ The `unit` attribute stores the string of unit for the corresponding Dataset. Fo
 
 ### Reference:
 \[1\]: [J. Chem. Phys. 141, 044126 (2014)][Tu2014]
+
 [Tu2014]: http://dx.doi.org/10.1063/1.4890741
 
 
