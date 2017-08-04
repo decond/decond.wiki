@@ -1,6 +1,6 @@
 The Fortran binary `decond` and the Python script `dec` writes out and reads in the correlation data in HDF5 format, respectively. Since `decond` utilizes MPI technique, [PHDF5](https://www.hdfgroup.org/HDF5/PHDF5/) library (Parallel HDF5) is needed. Many supercomputers have built-in PHDF5 support, users do not need to install it by themselves. For Python, [Anaconda](https://www.continuum.io/downloads) is recommended in which the [h5py](http://www.h5py.org/) library is already included.
 
-If the server does not have PHDF5 installed already, users have to install it. One can tests if PHDF5 is available by typing `h5pfc --version`. If it says `h5pfc: command not found`, it is likely that PHDF5 is not installed in the current environment.
+If the server does not have PHDF5 installed already, users have to install it. One can test if PHDF5 is available by typing `h5pfc --version`. If it says `h5pfc: command not found`, it is likely that PHDF5 is not installed in the current environment.
 
 ### Installing
 1. Download the [HDF5 source](http://www.hdfgroup.org/HDF5/release/obtainsrc.html).
