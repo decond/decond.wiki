@@ -101,7 +101,7 @@ Using
 Before running `decond`, one needs to prepare the necessary MD files for input. Currently, `decond` supports the trajectory files of `.trr` format and any [XYZ](http://www.ks.uiuc.edu/Research/vmd/plugins/molfile/xyzplugin.html)-compatible trajectory (`.xyz`).
 
 - Trajectory  
-  `decond` reads GROMACS `.trr` file for both positions and velocities. So don't forget to set both [nstxout][mdp_out] and [nstvout][mdp_out] when generating trajectories. Please refer to the paper [\[1\]][Tu2014] and [\[2\]][Tu2014a] for the details of MD procedures.
+  `decond` reads GROMACS `.trr` file for both positions and velocities. So don't forget to set both [nstxout][mdp_out] and [nstvout][mdp_out] when generating trajectories. Please refer to Refs. [\[1\]][Tu2014] and [\[2\]][Tu2014a] for the details of MD procedures.
 
 [mdp_out]: http://manual.gromacs.org/online/mdp_opt.html#out
 
