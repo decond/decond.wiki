@@ -325,9 +325,9 @@ Use the [Berendsen barostat](http://manual.gromacs.org/documentation/5.1.1/user-
    mpirun -machinefile $PBS_NODEFILE -n $NPROCS $MDRUN -deffnm $STAGE   
    ```
 
-5. Submit `run_eq-npt-ber-0.sh`  
+5. Submit `run_eq-npt-ber.sh`  
    ```
-   qsub run_eq-npt-ber-0.sh
+   qsub run_eq-npt-ber.sh
    ```
 
 6. Check `eq-npt-ber-0.log`  
