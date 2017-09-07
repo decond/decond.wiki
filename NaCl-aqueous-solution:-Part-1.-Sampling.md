@@ -530,7 +530,8 @@ In this phase, we work under the same directory as in phase 3-1.
    STAGE=md-npt
 
    set -e
-
+   
+   GMX_MAXBACKKUP=999 
    for i in {0..9}  # change the simulation start and end here
    do
      if [ $i == 0 ]; then
