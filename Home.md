@@ -159,7 +159,7 @@ Tutorial
 
 Developing
 ==========
-[[File structure]]
+[[Program structure]]
 
 
 Citing
